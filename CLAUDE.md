@@ -38,3 +38,25 @@ dokument `Latdelar-ordlista.docx` – texterna är återgivna ordagrant i `DELAR
   med ❓-knappen. Skriv därför aldrig spelregler som BARA står i `p.info`.
 - Öka versionsnumret i `<title>` vid varje leverans.
 - Filen heter `index.html` för att GitHub Pages ska servera den på repots rot-URL.
+
+# Övningsappen – ovning.html
+
+Dannes personliga övningsapp (elgitarr, bas, trummor). **Fristående från elevspelet**: delar
+ingen kod med `index.html`. Reglerna ovan (Chromebook-layout, ljud av osv.) gäller inte här.
+
+- En självbärande HTML-fil, svenska, tonnamn **B/Bb** (aldrig H). Målskärm: iPad i Safari.
+- Vyer: Idag, Pass, Moment, Mer. Innehållet ligger i `FARD`, `MOMENT` och `DELMAL`.
+- Passet är alltid 25 + 5 + 25 + 5 min. Klockan räknas från tidsstämplar (`fasTid`), aldrig
+  med en räknare, eftersom Safari fryser sidan när iPaden låses.
+- Ett moment blir "säkrat" först vid godkänt omtest **en annan dag**. `nastaLage()` räknar ut
+  nästa steg, `utfall()` sparar det. Omtestets nästa steg ska synas i nästa passförslag (`folj`).
+- Ackordmoment med `foljd:1` bedöms som hel följd: flyt, jämn rytm, byten.
+- Startprofilen läggs in **en gång** (`S.profil`), fyller bara tomma fält och är preliminär (`S.prel`).
+- `spara(true)` används i bakgrunden och får aldrig skriva över en annan fliks ändringar.
+- All data ligger i localStorage-nyckeln `ovning_v1`. Allt som läses in går genom `tvatta()`:
+  lägg till nya fält där, annars försvinner de vid omladdning och import.
+- Repot är publikt: **skriv aldrig in Dannes nivå eller logg i filen**. Startnivån läggs in via
+  adressens `#profil=`-del.
+- Låttempon med `cirka:1` är ungefärliga och ska stämmas av av användaren.
+- Tabbarnas toner ska ligga i den skala som anges i `tab.sk`. Kontrollera vid ändring.
+- Väntar till efter provpassen: greppbräda, låtsegment, uppspelning av övningar, statistik.
