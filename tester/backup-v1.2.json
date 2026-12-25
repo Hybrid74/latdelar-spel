@@ -1,0 +1,2311 @@
+{
+ "v": 1,
+ "inst": {
+  "startPct": 65,
+  "rena": 3,
+  "steg": 5,
+  "intervall": [
+   7,
+   21,
+   56
+  ],
+  "las": null
+ },
+ "mal": {
+  "gitarr": "Testmål gitarr",
+  "bas": "",
+  "trummor": "Testmål trummor"
+ },
+ "fard": {
+  "g-byte": 2,
+  "b-puls": 2,
+  "t-komp": 3,
+  "g-fras": 2,
+  "b-damp": 2,
+  "g-leg": 2,
+  "t-fill": 2,
+  "b-pos": 2,
+  "g-tap": 2,
+  "b-tekn": 2,
+  "t-puls": 2,
+  "t-hand": 2,
+  "g-skala": 2,
+  "g-ack": 2
+ },
+ "prel": {},
+ "profil": "2027-01-11",
+ "mom": {
+  "g4": {
+   "bpm": null,
+   "mal": null,
+   "test": null,
+   "status": "ny",
+   "redo": false,
+   "steg": 0,
+   "nasta": null,
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "",
+   "rikta": "",
+   "not": "",
+   "lankar": [
+    {
+     "n": "Länk",
+     "u": "https://example.com/"
+    }
+   ],
+   "logg": []
+  },
+  "b1": {
+   "bpm": 67,
+   "mal": null,
+   "test": 67,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-21",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i det lägre tempot, 67 BPM.",
+   "rikta": "",
+   "not": "Min anteckning",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "b1",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 72,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.5",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 67 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "b1",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 67,
+     "ny": 72,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.0",
+     "stopp": [],
+     "nast": "Höj till 72 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "ovas",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": "b1",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 72,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 67 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "vantar",
+     "d": "2027-01-20"
+    }
+   ]
+  },
+  "t2": {
+   "bpm": null,
+   "mal": null,
+   "test": null,
+   "status": "ny",
+   "redo": false,
+   "steg": 0,
+   "nasta": null,
+   "variant": "normal",
+   "behar": true,
+   "klar": false,
+   "folj": false,
+   "nast": "",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": []
+  },
+  "g5": {
+   "bpm": 82,
+   "mal": 110,
+   "test": 77,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-27",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 77 BPM. Håller det höjs tempot till 82.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "g5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 72,
+     "ny": 72,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.1",
+     "stopp": [],
+     "nast": "Omtest i 72 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "g5",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 72,
+     "ny": 77,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.4",
+     "stopp": [],
+     "nast": "Höj till 77 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "ovas",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": "g5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 77,
+     "ny": 82,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.6",
+     "stopp": [],
+     "nast": "Omtest i 77 BPM. Håller det höjs tempot till 82.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    }
+   ]
+  },
+  "g2": {
+   "bpm": 57,
+   "mal": null,
+   "test": 52,
+   "status": "ovas",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-30",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": true,
+   "nast": "Höj till 57 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "g2",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 52,
+     "ny": 47,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 47 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "g2",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 47,
+     "ny": 52,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.0",
+     "stopp": [],
+     "nast": "Höj till 52 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "ovas",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "g2",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 52,
+     "ny": 57,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.6",
+     "stopp": [],
+     "nast": "Omtest i 52 BPM. Håller det höjs tempot till 57.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "vantar",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": "g2",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 52,
+     "ny": 57,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 6.0",
+     "stopp": [],
+     "nast": "Höj till 57 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-30",
+     "status": "ovas",
+     "d": "2027-01-29"
+    }
+   ]
+  },
+  "g17": {
+   "bpm": 89,
+   "mal": null,
+   "test": 89,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-27",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 89 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "g17",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 79,
+     "ny": 84,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.3",
+     "stopp": [],
+     "nast": "Omtest i 79 BPM. Håller det höjs tempot till 84.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "g17",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 84,
+     "ny": 89,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.3",
+     "stopp": [],
+     "nast": "Omtest i 84 BPM. Håller det höjs tempot till 89.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "g17",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 89,
+     "ny": 89,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.7",
+     "stopp": [],
+     "nast": "Omtest i 89 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    }
+   ]
+  },
+  "b5": {
+   "bpm": 72,
+   "mal": null,
+   "test": 67,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-24",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 67 BPM. Håller det höjs tempot till 72.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "b5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 62,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.6",
+     "stopp": [],
+     "nast": "Omtest i 62 BPM. Håller det höjs tempot till 67.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "b5",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 62,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.0",
+     "stopp": [],
+     "nast": "Höj till 67 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "ovas",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "b5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 67,
+     "ny": 72,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.6",
+     "stopp": [],
+     "nast": "Omtest i 67 BPM. Håller det höjs tempot till 72.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "vantar",
+     "d": "2027-01-23"
+    }
+   ]
+  },
+  "b15": {
+   "bpm": 75,
+   "mal": null,
+   "test": 75,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-12",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 75 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "b15",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 75,
+     "ny": 75,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.7",
+     "stopp": [],
+     "nast": "Omtest i 75 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    }
+   ]
+  },
+  "g21": {
+   "bpm": 59,
+   "mal": null,
+   "test": 54,
+   "status": "ovas",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-27",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": true,
+   "nast": "Höj till 59 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "g21",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 59,
+     "ny": 54,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 54 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "g21",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 54,
+     "ny": 59,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.4",
+     "stopp": [],
+     "nast": "Höj till 59 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "ovas",
+     "d": "2027-01-26"
+    }
+   ]
+  },
+  "t3": {
+   "bpm": 60,
+   "mal": null,
+   "test": 60,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-24",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i det lägre tempot, 60 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "t3",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 65,
+     "ny": 60,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.5",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 60 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "t3",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 60,
+     "ny": 65,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.4",
+     "stopp": [],
+     "nast": "Höj till 65 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "ovas",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "t3",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 65,
+     "ny": 60,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 60 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "vantar",
+     "d": "2027-01-23"
+    }
+   ]
+  },
+  "t8": {
+   "bpm": 64,
+   "mal": null,
+   "test": 64,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-27",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 64 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "t8",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 59,
+     "ny": 64,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.6",
+     "stopp": [],
+     "nast": "Omtest i 59 BPM. Håller det höjs tempot till 64.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "t8",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 59,
+     "ny": 64,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.0",
+     "stopp": [],
+     "nast": "Höj till 64 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "ovas",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": "t8",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 64,
+     "ny": 64,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.1",
+     "stopp": [],
+     "nast": "Omtest i 64 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    }
+   ]
+  },
+  "t16": {
+   "bpm": 95,
+   "mal": null,
+   "test": 90,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-27",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 90 BPM. Håller det höjs tempot till 95.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "t16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 85,
+     "ny": 85,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.7",
+     "stopp": [],
+     "nast": "Omtest i 85 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "t16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 85,
+     "ny": 85,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.7",
+     "stopp": [],
+     "nast": "Omtest i 85 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "vantar",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "t16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 85,
+     "ny": 90,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.3",
+     "stopp": [],
+     "nast": "Omtest i 85 BPM. Håller det höjs tempot till 90.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "vantar",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": "t16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 90,
+     "ny": 95,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.3",
+     "stopp": [],
+     "nast": "Omtest i 90 BPM. Håller det höjs tempot till 95.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    }
+   ]
+  },
+  "b8": {
+   "bpm": 60,
+   "mal": null,
+   "test": 60,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-18",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i det lägre tempot, 60 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "b8",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 65,
+     "ny": 60,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 60 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "vantar",
+     "d": "2027-01-17"
+    }
+   ]
+  },
+  "b14": {
+   "bpm": 84,
+   "mal": null,
+   "test": 79,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-18",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 79 BPM. Håller det höjs tempot till 84.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "b14",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 79,
+     "ny": 84,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.3",
+     "stopp": [],
+     "nast": "Omtest i 79 BPM. Håller det höjs tempot till 84.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "vantar",
+     "d": "2027-01-17"
+    }
+   ]
+  },
+  "g18": {
+   "bpm": 85,
+   "mal": null,
+   "test": 85,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-18",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 85 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "g18",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 85,
+     "ny": 85,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.7",
+     "stopp": [],
+     "nast": "Omtest i 85 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "vantar",
+     "d": "2027-01-17"
+    }
+   ]
+  },
+  "b16": {
+   "bpm": null,
+   "mal": null,
+   "test": null,
+   "status": "sakrad",
+   "redo": false,
+   "steg": 1,
+   "nasta": "2027-01-30",
+   "variant": "normal",
+   "behar": false,
+   "klar": true,
+   "folj": false,
+   "nast": "Säkrat. Testas igen lör 30 jan.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "b16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": null,
+     "ny": null,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.3",
+     "stopp": [],
+     "nast": "Omtest. Håller det är momentet säkrat.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "vantar",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "b16",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": null,
+     "ny": null,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.4",
+     "stopp": [],
+     "nast": "Säkrat. Testas igen lör 30 jan.",
+     "variant": "normal",
+     "nasta": "2027-01-30",
+     "status": "sakrad",
+     "d": "2027-01-23"
+    }
+   ]
+  },
+  "t5": {
+   "bpm": 67,
+   "mal": null,
+   "test": 62,
+   "status": "ovas",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-27",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": true,
+   "nast": "Höj till 67 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "t5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 62,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.6",
+     "stopp": [],
+     "nast": "Omtest i 62 BPM. Håller det höjs tempot till 67.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "vantar",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "t5",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 62,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.0",
+     "stopp": [],
+     "nast": "Höj till 67 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "ovas",
+     "d": "2027-01-26"
+    }
+   ]
+  },
+  "b13": {
+   "bpm": 72,
+   "mal": null,
+   "test": 72,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-24",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i 72 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "b13",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 72,
+     "ny": 72,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.7",
+     "stopp": [],
+     "nast": "Omtest i 72 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "vantar",
+     "d": "2027-01-23"
+    }
+   ]
+  },
+  "t11": {
+   "bpm": 50,
+   "mal": null,
+   "test": 50,
+   "status": "vantar",
+   "redo": false,
+   "steg": 0,
+   "nasta": "2027-01-27",
+   "variant": "normal",
+   "behar": false,
+   "klar": false,
+   "folj": false,
+   "nast": "Omtest i det lägre tempot, 50 BPM.",
+   "rikta": "",
+   "not": "",
+   "lankar": [],
+   "logg": [
+    {
+     "mid": "t11",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 55,
+     "ny": 50,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 50 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    }
+   ]
+  }
+ },
+ "pass": [
+  {
+   "id": "1799690400000",
+   "typ": "A",
+   "datum": "2027-01-11",
+   "fokus": "gitarr",
+   "instr": [
+    "gitarr",
+    "bas"
+   ],
+   "sek": 480,
+   "not": "",
+   "poster": [
+    {
+     "mid": null,
+     "fid": "g-fras",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 0.0",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "g5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 72,
+     "ny": 72,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.1",
+     "stopp": [],
+     "nast": "Omtest i 72 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "g2",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 52,
+     "ny": 47,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 47 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "g17",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 79,
+     "ny": 84,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.3",
+     "stopp": [],
+     "nast": "Omtest i 79 BPM. Håller det höjs tempot till 84.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": null,
+     "fid": "b-damp",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 0.4",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "b1",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 72,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.5",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 67 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "b5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 62,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.6",
+     "stopp": [],
+     "nast": "Omtest i 62 BPM. Håller det höjs tempot till 67.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    },
+    {
+     "mid": "b15",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 75,
+     "ny": 75,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 0.7",
+     "stopp": [],
+     "nast": "Omtest i 75 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-12",
+     "status": "vantar",
+     "d": "2027-01-11"
+    }
+   ]
+  },
+  {
+   "id": "1799950080000",
+   "typ": "B",
+   "datum": "2027-01-14",
+   "fokus": "gitarr",
+   "instr": [
+    "gitarr",
+    "trummor"
+   ],
+   "sek": 480,
+   "not": "",
+   "poster": [
+    {
+     "mid": "g2",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 47,
+     "ny": 52,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.0",
+     "stopp": [],
+     "nast": "Höj till 52 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "ovas",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": null,
+     "fid": "g-leg",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 1.1",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "g21",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 59,
+     "ny": 54,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 54 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "g17",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 84,
+     "ny": 89,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.3",
+     "stopp": [],
+     "nast": "Omtest i 84 BPM. Håller det höjs tempot till 89.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": null,
+     "fid": "t-fill",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 1.4",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "t3",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 65,
+     "ny": 60,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.5",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 60 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "t8",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 59,
+     "ny": 64,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.6",
+     "stopp": [],
+     "nast": "Omtest i 59 BPM. Håller det höjs tempot till 64.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    },
+    {
+     "mid": "t16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 85,
+     "ny": 85,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 1.7",
+     "stopp": [],
+     "nast": "Omtest i 85 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-15",
+     "status": "vantar",
+     "d": "2027-01-14"
+    }
+   ]
+  },
+  {
+   "id": "1800209760000",
+   "typ": "A",
+   "datum": "2027-01-17",
+   "fokus": "bas",
+   "instr": [
+    "bas",
+    "gitarr"
+   ],
+   "sek": 480,
+   "not": "",
+   "poster": [
+    {
+     "mid": "b1",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 67,
+     "ny": 72,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.0",
+     "stopp": [],
+     "nast": "Höj till 72 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "ovas",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": null,
+     "fid": "b-pos",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 2.1",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": "b8",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 65,
+     "ny": 60,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 60 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "vantar",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": "b14",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 79,
+     "ny": 84,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.3",
+     "stopp": [],
+     "nast": "Omtest i 79 BPM. Håller det höjs tempot till 84.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "vantar",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": "g5",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 72,
+     "ny": 77,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.4",
+     "stopp": [],
+     "nast": "Höj till 77 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "ovas",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": null,
+     "fid": "g-tap",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 2.5",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": "g2",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 52,
+     "ny": 57,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.6",
+     "stopp": [],
+     "nast": "Omtest i 52 BPM. Håller det höjs tempot till 57.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "vantar",
+     "d": "2027-01-17"
+    },
+    {
+     "mid": "g18",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 85,
+     "ny": 85,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 2.7",
+     "stopp": [],
+     "nast": "Omtest i 85 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-18",
+     "status": "vantar",
+     "d": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "id": "1800469440000",
+   "typ": "B",
+   "datum": "2027-01-20",
+   "fokus": "bas",
+   "instr": [
+    "bas",
+    "trummor"
+   ],
+   "sek": 480,
+   "not": "",
+   "poster": [
+    {
+     "mid": "b5",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 62,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.0",
+     "stopp": [],
+     "nast": "Höj till 67 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "ovas",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": null,
+     "fid": "b-tekn",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 3.1",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "b1",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 72,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 67 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "vantar",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "b16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": null,
+     "ny": null,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.3",
+     "stopp": [],
+     "nast": "Omtest. Håller det är momentet säkrat.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "vantar",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "t3",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 60,
+     "ny": 65,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.4",
+     "stopp": [],
+     "nast": "Höj till 65 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "ovas",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": null,
+     "fid": "t-puls",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 3.5",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "t5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 62,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.6",
+     "stopp": [],
+     "nast": "Omtest i 62 BPM. Håller det höjs tempot till 67.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "vantar",
+     "d": "2027-01-20"
+    },
+    {
+     "mid": "t16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 85,
+     "ny": 85,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 3.7",
+     "stopp": [],
+     "nast": "Omtest i 85 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-21",
+     "status": "vantar",
+     "d": "2027-01-20"
+    }
+   ]
+  },
+  {
+   "id": "1800729120000",
+   "typ": "A",
+   "datum": "2027-01-23",
+   "fokus": "trummor",
+   "instr": [
+    "trummor",
+    "bas"
+   ],
+   "sek": 480,
+   "not": "",
+   "poster": [
+    {
+     "mid": "t8",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 59,
+     "ny": 64,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.0",
+     "stopp": [],
+     "nast": "Höj till 64 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "ovas",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": null,
+     "fid": "t-hand",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 4.1",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": "t3",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 65,
+     "ny": 60,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 60 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "vantar",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": "t16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 85,
+     "ny": 90,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.3",
+     "stopp": [],
+     "nast": "Omtest i 85 BPM. Håller det höjs tempot till 90.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "vantar",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": "b16",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": null,
+     "ny": null,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.4",
+     "stopp": [],
+     "nast": "Säkrat. Testas igen lör 30 jan.",
+     "variant": "normal",
+     "nasta": "2027-01-30",
+     "status": "sakrad",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": null,
+     "fid": "b-puls",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 4.5",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": "b5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 67,
+     "ny": 72,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.6",
+     "stopp": [],
+     "nast": "Omtest i 67 BPM. Håller det höjs tempot till 72.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "vantar",
+     "d": "2027-01-23"
+    },
+    {
+     "mid": "b13",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 72,
+     "ny": 72,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 4.7",
+     "stopp": [],
+     "nast": "Omtest i 72 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-24",
+     "status": "vantar",
+     "d": "2027-01-23"
+    }
+   ]
+  },
+  {
+   "id": "1800988800000",
+   "typ": "B",
+   "datum": "2027-01-26",
+   "fokus": "trummor",
+   "instr": [
+    "trummor",
+    "gitarr"
+   ],
+   "sek": 480,
+   "not": "",
+   "poster": [
+    {
+     "mid": "t5",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 62,
+     "ny": 67,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.0",
+     "stopp": [],
+     "nast": "Höj till 67 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "ovas",
+     "d": "2027-01-26"
+    },
+    {
+     "mid": "t8",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 64,
+     "ny": 64,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.1",
+     "stopp": [],
+     "nast": "Omtest i 64 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    },
+    {
+     "mid": "t11",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "sank",
+     "bpm": 55,
+     "ny": 50,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.2",
+     "stopp": [],
+     "nast": "Omtest i det lägre tempot, 50 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    },
+    {
+     "mid": "t16",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 90,
+     "ny": 95,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.3",
+     "stopp": [],
+     "nast": "Omtest i 90 BPM. Håller det höjs tempot till 95.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    },
+    {
+     "mid": "g21",
+     "fid": null,
+     "typ": "omtest",
+     "utfall": "ok",
+     "bpm": 54,
+     "ny": 59,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.4",
+     "stopp": [],
+     "nast": "Höj till 59 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "ovas",
+     "d": "2027-01-26"
+    },
+    {
+     "mid": null,
+     "fid": "g-skala",
+     "typ": "prov",
+     "utfall": "p2",
+     "bpm": null,
+     "ny": null,
+     "kval": {},
+     "not": "Not 5.5",
+     "stopp": [],
+     "nast": "",
+     "variant": "normal",
+     "nasta": null,
+     "status": "",
+     "d": "2027-01-26"
+    },
+    {
+     "mid": "g5",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "hoj",
+     "bpm": 77,
+     "ny": 82,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.6",
+     "stopp": [],
+     "nast": "Omtest i 77 BPM. Håller det höjs tempot till 82.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    },
+    {
+     "mid": "g17",
+     "fid": null,
+     "typ": "traning",
+     "utfall": "behall",
+     "bpm": 89,
+     "ny": 89,
+     "kval": {
+      "tajming": 2
+     },
+     "not": "Not 5.7",
+     "stopp": [],
+     "nast": "Omtest i 89 BPM.",
+     "variant": "normal",
+     "nasta": "2027-01-27",
+     "status": "vantar",
+     "d": "2027-01-26"
+    }
+   ]
+  }
+ ],
+ "aktivt": {
+  "id": "1801248480000",
+  "typ": "A",
+  "datum": "2027-01-29",
+  "fokus": "gitarr",
+  "instr": [
+   "gitarr",
+   "trummor"
+  ],
+  "fas": 0,
+  "ix": 2,
+  "ack": 0,
+  "tot": 0,
+  "sedan": 1801248480000,
+  "itemStart": 120,
+  "itemTid": 730.5882352941177,
+  "sett": 1801248480000,
+  "not": "",
+  "block": [
+   [
+    {
+     "typ": "omtest",
+     "mid": "g2",
+     "fid": null,
+     "min": 4,
+     "rena": 0,
+     "bpm": 52,
+     "ut": {
+      "val": "ok",
+      "kval": {
+       "tajming": 2
+      },
+      "not": "Not 6.0",
+      "stopp": [],
+      "atg": null
+     },
+     "sparad": true,
+     "fore": {
+      "bpm": 57,
+      "mal": null,
+      "test": 52,
+      "status": "vantar",
+      "redo": false,
+      "steg": 0,
+      "nasta": "2027-01-18",
+      "variant": "normal",
+      "behar": false,
+      "klar": false,
+      "folj": false,
+      "nast": "Omtest i 52 BPM. Håller det höjs tempot till 57.",
+      "rikta": "",
+      "not": "",
+      "lankar": [],
+      "logg": [
+       {
+        "mid": "g2",
+        "fid": null,
+        "typ": "traning",
+        "utfall": "sank",
+        "bpm": 52,
+        "ny": 47,
+        "kval": {
+         "tajming": 2
+        },
+        "not": "Not 0.2",
+        "stopp": [],
+        "nast": "Omtest i det lägre tempot, 47 BPM.",
+        "variant": "normal",
+        "nasta": "2027-01-12",
+        "status": "vantar",
+        "d": "2027-01-11"
+       },
+       {
+        "mid": "g2",
+        "fid": null,
+        "typ": "omtest",
+        "utfall": "ok",
+        "bpm": 47,
+        "ny": 52,
+        "kval": {
+         "tajming": 2
+        },
+        "not": "Not 1.0",
+        "stopp": [],
+        "nast": "Höj till 52 BPM.",
+        "variant": "normal",
+        "nasta": "2027-01-15",
+        "status": "ovas",
+        "d": "2027-01-14"
+       },
+       {
+        "mid": "g2",
+        "fid": null,
+        "typ": "traning",
+        "utfall": "hoj",
+        "bpm": 52,
+        "ny": 57,
+        "kval": {
+         "tajming": 2
+        },
+        "not": "Not 2.6",
+        "stopp": [],
+        "nast": "Omtest i 52 BPM. Håller det höjs tempot till 57.",
+        "variant": "normal",
+        "nasta": "2027-01-18",
+        "status": "vantar",
+        "d": "2027-01-17"
+       }
+      ]
+     },
+     "post": {
+      "mid": "g2",
+      "fid": null,
+      "typ": "omtest",
+      "utfall": "ok",
+      "bpm": 52,
+      "ny": 57,
+      "kval": {
+       "tajming": 2
+      },
+      "not": "Not 6.0",
+      "stopp": [],
+      "nast": "Höj till 57 BPM.",
+      "variant": "normal",
+      "nasta": "2027-01-30",
+      "status": "ovas",
+      "d": "2027-01-29"
+     },
+     "plan": 52
+    },
+    {
+     "typ": "prov",
+     "mid": null,
+     "fid": "g-ack",
+     "min": 4,
+     "rena": 0,
+     "bpm": null,
+     "ut": {
+      "val": "p2",
+      "kval": {},
+      "not": "Not 6.1",
+      "stopp": [],
+      "atg": null
+     },
+     "sparad": true,
+     "fore": {
+      "fard": null,
+      "prel": false
+     },
+     "post": {
+      "mid": null,
+      "fid": "g-ack",
+      "typ": "prov",
+      "utfall": "p2",
+      "bpm": null,
+      "ny": null,
+      "kval": {},
+      "not": "Not 6.1",
+      "stopp": [],
+      "nast": "",
+      "variant": "normal",
+      "nasta": null,
+      "status": "",
+      "d": "2027-01-29"
+     },
+     "plan": null
+    },
+    {
+     "typ": "teknik",
+     "mid": "g21",
+     "fid": null,
+     "min": 9,
+     "rena": 0,
+     "bpm": 59,
+     "ut": {
+      "val": null,
+      "kval": {},
+      "not": "",
+      "stopp": [],
+      "atg": null
+     },
+     "sparad": false,
+     "fore": null,
+     "post": null,
+     "plan": 59
+    },
+    {
+     "typ": "till",
+     "mid": "g20",
+     "fid": null,
+     "min": 8,
+     "rena": 0,
+     "bpm": null,
+     "ut": {
+      "val": null,
+      "kval": {},
+      "not": "",
+      "stopp": [],
+      "atg": null
+     },
+     "sparad": false,
+     "fore": null,
+     "post": null,
+     "plan": null
+    }
+   ],
+   [
+    {
+     "typ": "omtest",
+     "mid": "t3",
+     "fid": null,
+     "min": 4,
+     "rena": 0,
+     "bpm": 60,
+     "ut": {
+      "val": null,
+      "kval": {},
+      "not": "",
+      "stopp": [],
+      "atg": null
+     },
+     "sparad": false,
+     "fore": null,
+     "post": null,
+     "plan": 60
+    },
+    {
+     "typ": "teknik",
+     "mid": "t5",
+     "fid": null,
+     "min": 7,
+     "rena": 0,
+     "bpm": 67,
+     "ut": {
+      "val": null,
+      "kval": {},
+      "not": "",
+      "stopp": [],
+      "atg": null
+     },
+     "sparad": false,
+     "fore": null,
+     "post": null,
+     "plan": 67
+    },
+    {
+     "typ": "teknik",
+     "mid": "t8",
+     "fid": null,
+     "min": 6,
+     "rena": 0,
+     "bpm": 64,
+     "ut": {
+      "val": null,
+      "kval": {},
+      "not": "",
+      "stopp": [],
+      "atg": null
+     },
+     "sparad": false,
+     "fore": null,
+     "post": null,
+     "plan": 64
+    },
+    {
+     "typ": "till",
+     "mid": "t16",
+     "fid": null,
+     "min": 8,
+     "rena": 0,
+     "bpm": 95,
+     "ut": {
+      "val": null,
+      "kval": {},
+      "not": "",
+      "stopp": [],
+      "atg": null
+     },
+     "sparad": false,
+     "fore": null,
+     "post": null,
+     "plan": 95
+    }
+   ]
+  ]
+ },
+ "byten": {
+  "nr": 6,
+  "map": {},
+  "boost": []
+ },
+ "backup": null,
+ "metro": {
+  "bpm": 59,
+  "lage": "alla"
+ }
+}

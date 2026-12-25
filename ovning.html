@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#12110f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Övning v1.2 – gitarr, bas och trummor</title>
+<title>Övning v1.2.1 – gitarr, bas och trummor</title>
 <style>
 /* Personlig övningsapp. En självbärande fil: inga externa filer, ingen server.
    Fristående från elevspelet i index.html. */
@@ -367,7 +367,7 @@ const instrAv=m=>F(m.f).instr;
 function dag(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function plusDag(s,n){const [a,b,c]=s.split('-').map(Number);return dag(new Date(a,b-1,c+n,12))}
 function visaDag(s){if(!s)return'';const [a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12).toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}).replace(/\.$/,'')}
-const grund=()=>({v:1,inst:{startPct:65,rena:3,steg:4,intervall:[7,21,56],las:null},mal:{gitarr:'',bas:'',trummor:''},fard:{},prel:{},profil:null,mom:{},pass:[],aktivt:null,byten:{nr:0,map:{},boost:[]},backup:null,metro:{bpm:90,lage:'alla'}});
+const grund=()=>({v:1,inst:{startPct:65,rena:3,steg:4,intervall:[7,21,56],las:null},mal:{gitarr:'',bas:'',trummor:''},fard:{},prel:{},profil:null,mom:{},pass:[],aktivt:null,byten:{nr:0,map:{},boost:[]},egen:{gitarr:'',bas:'',trummor:''},backup:null,metro:{bpm:90,lage:'alla'}});
 
 /* Tvättar data vid laddning och import så att en trasig eller främmande fil inte kan krascha appen */
 function tvatta(r){
@@ -378,34 +378,37 @@ function tvatta(r){
   g.inst.startPct=num(i.startPct,30,100,65);g.inst.rena=Math.round(num(i.rena,1,10,3));g.inst.steg=Math.round(num(i.steg,1,20,4));
   if(Array.isArray(i.intervall)&&i.intervall.length===3)g.inst.intervall=i.intervall.map((x,k)=>Math.round(num(x,1,365,[7,21,56][k])));
   if(i.las&&INSTR[i.las.instr]&&dat(i.las.till))g.inst.las={instr:i.las.instr,till:i.las.till};
-  for(const k in INSTR)g.mal[k]=str(obj(r.mal)[k],500);
+  for(const k in INSTR){g.mal[k]=str(obj(r.mal)[k],500);g.egen[k]=str(obj(r.egen)[k],120)}
   for(const f of FARD){const n=obj(r.fard)[f.id];if([1,2,3,4].includes(n)){g.fard[f.id]=n;if(obj(r.prel)[f.id]===true)g.prel[f.id]=true}}
   g.profil=dat(r.profil);
   const heltal=x=>lst(x).filter(n=>Number.isInteger(n)&&n>=0&&n<12);
   const kv=o=>{const u={};for(const k in KVAL)if([1,2,3].includes(obj(o)[k]))u[k]=o[k];return u};
-  const post=p=>{p=obj(p);return{mid:M(p.mid)?p.mid:null,fid:F(p.fid)?p.fid:null,typ:['traning','omtest','prov'].includes(p.typ)?p.typ:'traning',utfall:str(p.utfall,20),bpm:num(p.bpm,20,300,null),ny:num(p.ny,20,300,null),kval:kv(p.kval),not:str(p.not),variant:['latt','svar'].includes(p.variant)?p.variant:'normal',nasta:dat(p.nasta),status:str(p.status,20),nast:str(p.nast),stopp:heltal(p.stopp),d:dat(p.d)}};
+  const post=p=>{p=obj(p);return{mid:M(p.mid)?p.mid:null,fid:F(p.fid)?p.fid:null,typ:['traning','omtest','prov','egen'].includes(p.typ)?p.typ:'traning',...(p.typ==='egen'?{namn:str(p.namn,120)}:{}),utfall:str(p.utfall,20),bpm:num(p.bpm,20,300,null),ny:num(p.ny,20,300,null),kval:kv(p.kval),not:str(p.not),variant:['latt','svar'].includes(p.variant)?p.variant:'normal',nasta:dat(p.nasta),status:str(p.status,20),nast:str(p.nast),stopp:heltal(p.stopp),d:dat(p.d)}};
   const mo=o=>{o=obj(o);return{bpm:num(o.bpm,20,300,null),mal:num(o.mal,20,300,null),test:num(o.test,20,300,null),status:['ny','ovas','vantar','sakrad'].includes(o.status)?o.status:'ny',redo:!!o.redo,steg:Math.round(num(o.steg,0,9,0)),nasta:dat(o.nasta),variant:['latt','svar'].includes(o.variant)?o.variant:'normal',behar:!!o.behar,klar:!!o.klar,folj:!!o.folj,nast:str(o.nast),rikta:str(o.rikta),not:str(o.not),lankar:lst(o.lankar).slice(0,30).map(l=>({n:str(l?.n,120),u:url(str(l?.u,600))})).filter(l=>l.u),logg:lst(o.logg).slice(-200).map(post)}};
   for(const m of MOMENT)if(obj(r.mom)[m.id])g.mom[m.id]=mo(r.mom[m.id]);
   const pa=p=>{p=obj(p);const instr=lst(p.instr).filter(x=>INSTR[x]);if(instr.length!==2||!dat(p.datum))return null;return{id:str(p.id,40),typ:p.typ==='B'?'B':'A',datum:p.datum,fokus:INSTR[p.fokus]?p.fokus:instr[0],instr,sek:num(p.sek,0,86400,0),not:str(p.not),poster:lst(p.poster).slice(0,40).map(post)}};
   g.pass=lst(r.pass).map(pa).filter(Boolean);
-  const b=obj(r.byten);g.byten={nr:num(b.nr,0,1e6,0),map:{},boost:lst(b.boost).filter(x=>M(x))};for(const k in obj(b.map))if(M(k)&&M(b.map[k]))g.byten.map[k]=b.map[k];
-  g.backup=dat(r.backup);const me=obj(r.metro);g.metro={bpm:Math.round(num(me.bpm,30,260,90)),lage:LAGEN[me.lage]?me.lage:'alla'};
+  const b=obj(r.byten);g.byten={nr:num(b.nr,0,1e6,0),map:{},boost:lst(b.boost).filter(x=>M(x))};for(const k in obj(b.map))if(M(k)&&(M(b.map[k])||b.map[k]==='egen'))g.byten.map[k]=b.map[k];
+  g.backup=dat(r.backup);const me=obj(r.metro);g.metro={bpm:Math.round(num(me.bpm,30,300,90)),lage:LAGEN[me.lage]?me.lage:'alla'};
   /* pågående pass: strikt kontroll, annars släpps det */
   const a=r.aktivt;
   if(a&&INSTR[a.instr?.[0]]&&INSTR[a.instr?.[1]]&&dat(a.datum)&&Array.isArray(a.block)&&a.block.length===2){
-    const it=x=>{x=obj(x);const ok=x.typ==='prov'?F(x.fid):M(x.mid);if(!ok)return null;const u=obj(x.ut);
-      return{typ:['omtest','prov','teknik','till'].includes(x.typ)?x.typ:'teknik',mid:M(x.mid)?x.mid:null,fid:F(x.fid)?x.fid:null,min:num(x.min,1,25,8),
-        rena:Math.round(num(x.rena,0,20,0)),bpm:num(x.bpm,20,300,null),plan:num(x.plan,20,300,null),ut:{val:['hoj','behall','sank','ok','inte','p1','p2','p3'].includes(u.val)?u.val:null,kval:kv(u.kval),not:str(u.not),stopp:heltal(u.stopp),atg:ATG.includes(u.atg)?u.atg:null},sparad:!!x.sparad,fore:x.fore?(x.typ==='prov'?{fard:[1,2,3,4].includes(x.fore.fard)?x.fore.fard:null,prel:!!x.fore.prel}:mo(x.fore)):null,post:x.post?post(x.post):null}};
+    const it=x=>{x=obj(x);const ok=x.typ==='prov'?F(x.fid):x.typ==='egen'?INSTR[x.instr]:M(x.mid);if(!ok)return null;const u=obj(x.ut);
+      return{typ:['omtest','prov','teknik','till','egen'].includes(x.typ)?x.typ:'teknik',...(x.typ==='egen'?{instr:x.instr,namn:str(x.namn,120)}:{}),mid:M(x.mid)?x.mid:null,fid:F(x.fid)?x.fid:null,min:num(x.min,1,25,8),
+        rena:Math.round(num(x.rena,0,20,0)),bpm:num(x.bpm,20,300,null),plan:num(x.plan,20,300,null),ut:{val:['hoj','behall','sank','ok','inte','p1','p2','p3'].includes(u.val)?u.val:null,kval:kv(u.kval),not:str(u.not),stopp:heltal(u.stopp),atg:ATG.includes(u.atg)?u.atg:null},sparad:!!x.sparad,fore:x.fore?(x.typ==='prov'?{fard:[1,2,3,4].includes(x.fore.fard)?x.fore.fard:null,prel:!!x.fore.prel}:x.typ==='egen'?{egen:str(x.fore.egen,120)}:mo(x.fore)):null,post:x.post?post(x.post):null}};
     const bl=a.block.map(b=>lst(b).map(it).filter(Boolean));
     if(bl.every(b=>b.length))g.aktivt={id:str(a.id,40),typ:a.typ==='B'?'B':'A',datum:a.datum,fokus:INSTR[a.fokus]?a.fokus:a.instr[0],instr:[a.instr[0],a.instr[1]],block:bl,
       fas:Math.round(num(a.fas,0,3,0)),ix:0,ack:num(a.ack,0,1e6,0),tot:num(a.tot,0,1e6,0),sedan:num(a.sedan,0,1e15,null),itemStart:num(a.itemStart,0,1e6,0),itemTid:num(a.itemTid,0,1e5,0),sett:num(a.sett,0,1e15,Date.now()),not:str(a.not)};
     if(g.aktivt&&(g.aktivt.fas===0||g.aktivt.fas===2))g.aktivt.ix=Math.round(num(a.ix,0,g.aktivt.block[g.aktivt.fas/2].length-1,0));
   }
+  const nu=g.aktivt&&g.aktivt.fas%2===0?g.aktivt.block[g.aktivt.fas/2][g.aktivt.ix]:null;
+  if(g.aktivt)g.aktivt.block.flat().forEach(x=>{if(x.bpm&&!x.plan)x.plan=x.bpm});
+  if(nu&&nu.bpm&&!nu.sparad&&nu.bpm!==g.metro.bpm){nu.bpm=g.metro.bpm;nu.ut.val=null;nu.ut.atg=null}
   return g;
 }
 function url(u){try{const x=new URL(/^[a-z]+:/i.test(u)?u:'https://'+u);return['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}}
 
-const ATG=['hoj','sakra','svar','normal','igen','sank','rikta','latt'];
+const ATG=['omtest','hoj','sakra','svar','normal','igen','sank','rikta','latt'];
 const LAGEN={alla:'Klick på alla slag',tva:'Klick på 2 och 4',ett:'Klick på ettan',tyst:'2 takter på, 2 av',atton:'Åttondelar',triol:'Trioler',sexton:'Sextondelar'};
 let S,senast=null; // senast = det den här fliken själv skrev eller läste
 try{const r=localStorage.getItem(NYCKEL);senast=r;S=r?tvatta(JSON.parse(r)):grund()}catch(e){try{localStorage.setItem(NYCKEL+'_trasig',localStorage.getItem(NYCKEL)||'')}catch{}S=grund();setTimeout(()=>toast('Sparad data gick inte att läsa. Återställ från backup.'),300)}
@@ -438,24 +441,32 @@ function riktaText(id,u){const l=stallen(M(id)),v=u.stopp.map(i=>l[i]).filter(Bo
   if(v.length)return v.map(x=>`${x[0]}: ${x[1]}`).join(' ');
   if(u.not.trim())return`Utgå från din anteckning ”${u.not.trim().slice(0,160)}”. ${slut}`;
   const k=Object.entries(u.kval).sort((a,b)=>a[1]-b[1])[0];return(k&&k[1]<3?`Svagast var ${KVAL[k[0]].toLowerCase()}. `:'')+slut}
+/* Momentets läge före det här passets sparning, så att en omprövad övning räknas från rätt utgångsläge */
+const basP=it=>it.sparad&&it.fore?it.fore:lasP(it.mid);
+/* Omtestet gäller tempot i it.plan. it.bpm är alltid det tempo som faktiskt används (samma som metronomen). */
+const underTest=it=>it.typ==='omtest'&&!!it.bpm&&!!it.plan&&it.bpm<it.plan;
+/* Det som hindrar att ett moment säkras trots "Håller" */
+const brister=it=>[...Object.keys(it.ut.kval).filter(k=>it.ut.kval[k]===1).map(k=>KVAL[k]+': svagt'),...it.ut.stopp.map(i=>stallen(M(it.mid))[i]).filter(Boolean).map(x=>'Brast: '+x[0])];
 /* Möjliga nästa steg efter ett omtest. Det första är appens förslag. */
-function omVal(it){const p=lasP(it.mid),m=mal(it.mid),b=it.bpm,u=it.ut,over=m?b>=m:true,sv=p.variant==='svar'?[]:[['svar','Svårare variant']];
+function omVal(it){const p=basP(it),m=mal(it.mid),b=it.bpm,u=it.ut,over=m?b>=m:true,sv=p.variant==='svar'?[]:[['svar','Svårare variant']];
   if(u.val==='inte'){const s=m?[['sank','Sänk tempot']]:[],k=[['rikta','Riktad repetition']];return[...(u.stopp.length?[...k,...s]:[...s,...k]),['latt','Lättare variant']]}
+  if(underTest(it))return[['omtest',`Omtest i ${it.plan} BPM`],['hoj','Höj stegvis'],['rikta','Riktad repetition']];
   if(p.variant==='latt'&&over&&(m||p.redo))return[['normal','Ordinarie variant']];
-  if(p.status==='sakrad'||p.redo&&over)return[['sakra','Säkra momentet'],...sv];
+  if(over&&(p.redo||p.status==='sakrad'))return brister(it).length?[['rikta','Riktad repetition'],['omtest','Nytt omtest']]:[['sakra','Säkra momentet'],...sv];
   return[m&&b<m?['hoj','Höj tempot']:['igen','Fortsätt öva'],...sv,['rikta','Riktad repetition']]}
 const omAtg=it=>{const o=omVal(it);return(o.find(x=>x[0]===it.ut.atg)||o[0])[0]};
 const ettLattare=v=>v==='svar'?'normal':'latt';
 /* Räknar ut nästa läge och en text som säger vad som händer. Ändrar ingenting. */
 function nastaLage(it,d){
-  const id=it.mid,mo=M(id),p=lasP(id),u=it.ut,m=mal(id),st=S.inst.steg,b=it.bpm,i=(x=b)=>m?` i ${x} BPM`:'';
+  const id=it.mid,mo=M(id),p=basP(it),u=it.ut,m=mal(id),st=S.inst.steg,b=it.bpm,i=(x=b)=>m?` i ${x} BPM`:'';
   const rik=riktaText(id,u);
   if(it.typ==='omtest'){
     const a=omAtg(it),n={status:'ovas',folj:true,redo:false,steg:0,nasta:plusDag(d,1),bpm:b,test:b,rikta:u.stopp.length?rik:''};
     if(u.val==='inte'&&p.variant!=='svar')n.klar=false;
     if(a==='sakra'){n.status='sakrad';n.klar=true;n.folj=false;n.steg=Math.min((p.steg||0)+1,3);n.nasta=plusDag(d,S.inst.intervall[Math.min(p.steg||0,2)]);n.bpm=m;n.nast=`Säkrat. Testas igen ${visaDag(n.nasta)}.`}
+    if(a==='omtest'){n.status='vantar';n.folj=false;n.redo=!!p.redo||p.status==='sakrad';n.steg=p.steg||0;n.test=m?it.plan||b:null;n.nast=`Nytt omtest${i(n.test)}.`+(underTest(it)?` Idag höll det i ${b} BPM.`:'')}
     if(a==='hoj'){n.bpm=Math.min(m,b+st);n.nast=`Höj till ${n.bpm} BPM.`}
-    if(a==='igen')n.nast=`Fortsätt${i()} tills målet är nått.`;
+    if(a==='igen')n.nast=m?`Fortsätt i ${b} BPM. Välj Höj när det sitter, så följer ett sista omtest.`:'Fortsätt tills målet är nått.';
     if(a==='svar'){if(p.redo||p.status==='sakrad'){n.klar=true;if(m)n.bpm=Math.round(m*.85)}n.variant='svar';n.nast=`Svårare variant${i(n.bpm)}: ${mo.svar}`}
     if(a==='normal'){n.variant='normal';if(m)n.bpm=Math.round(m*.85);n.nast=`Ordinarie variant${i(n.bpm)}.`}
     if(a==='sank'){n.bpm=Math.max(30,b-st);n.nast=`Sänk till ${n.bpm} BPM.`}
@@ -472,7 +483,8 @@ function nastaLage(it,d){
 function utfall(it,d){
   const u=it.ut;
   if(it.typ==='prov'){S.fard[it.fid]={p3:3,p2:2,p1:1}[u.val];delete S.prel[it.fid];return{mid:null,fid:it.fid,typ:'prov',utfall:u.val,bpm:null,ny:null,kval:{},not:u.not,stopp:[],nast:'',variant:'normal',nasta:null,status:'',d}}
-  const n=nastaLage(it,d),p=P(it.mid),post={mid:it.mid,fid:null,typ:it.typ==='omtest'?'omtest':'traning',utfall:u.val,bpm:it.bpm,ny:n.bpm,kval:{...u.kval},not:u.not,stopp:[...u.stopp],nast:n.nast,variant:p.variant,nasta:n.nasta,status:n.status,d};
+  if(it.typ==='egen'){const klar=u.val==='hoj',namn=it.namn.trim()||'Egen tillämpning';S.egen[it.instr]=klar?'':it.namn.trim();return{mid:null,fid:null,typ:'egen',namn,utfall:klar?'egenklar':'egenigen',bpm:null,ny:null,kval:{...u.kval},not:u.not,stopp:[],nast:'',variant:'normal',nasta:null,status:'',d}}
+  const n=nastaLage(it,d),ok=it.typ==='omtest'&&u.val==='ok',p=P(it.mid),post={mid:it.mid,fid:null,typ:it.typ==='omtest'?'omtest':'traning',utfall:ok&&underTest(it)?'under':ok&&n.status!=='sakrad'&&brister(it).length?'brist':u.val,bpm:it.bpm,ny:n.bpm,kval:{...u.kval},not:u.not,stopp:[...u.stopp],nast:n.nast,variant:p.variant,nasta:n.nasta,status:n.status,d};
   Object.assign(p,n);p.logg.push({...post});if(p.logg.length>200)p.logg.shift();
   return post}
 function lagesText(id){const p=lasP(id);
@@ -503,6 +515,10 @@ function rang(m,d){const p=lasP(m.id),av=Math.abs(m.n-malNiva(m));let s=av*30;
   const u=niva(m.f);if(u&&u<3)s-=4;return s+MOMENT.indexOf(m)/100}
 function valjbara(instr,typ){return MOMENT.filter(m=>instrAv(m)===instr&&m.typ===typ&&!bort(m.id)&&lasP(m.id).status!=='sakrad')}
 const provFor=instr=>{const f=FARD.filter(x=>x.instr===instr);return f.find(x=>!niva(x.id))||f.find(x=>S.prel[x.id]&&niva(x.id)!==4)};
+/* När tillämpningarna är slut: en så svår teknikövning som möjligt, annars en egen tillämpning. Aldrig något som är markerat som behärskat. */
+function reserv(instr,b,d){const h=m=>{const n=antagen(m.f);return m.n>n?0:m.n===n?1:2};
+  const t=valjbara(instr,'teknik').filter(m=>!b.some(q=>q.mid===m.id)).sort((x,y)=>h(x)-h(y)||rang(x,d)-rang(y,d))[0];return t?{typ:'teknik',mid:t.id}:{typ:'egen',instr}}
+const slutPaTill=(instr,b)=>!valjbara(instr,'till').some(x=>!b.some(q=>q.mid===x.id));
 function blockFor(instr,d){
   const items=[],lagg=(typ,o,min)=>items.push({typ,mid:null,fid:null,...o,min});
   const test=MOMENT.filter(m=>instrAv(m)===instr&&!bort(m.id)&&['vantar','sakrad'].includes(lasP(m.id).status)&&lasP(m.id).nasta<=d)
@@ -516,9 +532,10 @@ function blockFor(instr,d){
   if(test&&prov)val=[tek.find(m=>lasP(m.id).folj)||tek.find(iProv)||tek[0]];
   else{const t1=tek.find(m=>!iProv(m))||tek[0],t2=tek.find(m=>m!==t1&&iProv(m))||tek.find(m=>m!==t1&&m.f!==t1.f)||tek.find(m=>m!==t1);val=[t1,t2]}
   val=val.filter(Boolean);
-  const tl=sort('till'),till=tl.find(m=>lasP(m.id).folj)||tl.filter(iProv).find(m=>m.n===malNiva(m))||tl[0]||MOMENT.filter(m=>instrAv(m)===instr&&m.typ==='till'&&m!==test).sort((a,b)=>bort(a.id)-bort(b.id)||((lasP(a.id).nasta||'')<(lasP(b.id).nasta||'')?-1:1))[0];
+  const tl=sort('till'),till=tl.find(m=>lasP(m.id).folj)||tl.filter(iProv).find(m=>m.n===malNiva(m))||tl[0]
+    ||MOMENT.filter(m=>instrAv(m)===instr&&m.typ==='till'&&m!==test&&!bort(m.id)).sort((a,b)=>(lasP(a.id).nasta||'')<(lasP(b.id).nasta||'')?-1:1)[0];
   kvar-=8;val.forEach((m,i)=>{const t=Math.ceil(kvar/(val.length-i));lagg('teknik',{mid:m.id},t);kvar-=t});
-  lagg('till',{mid:till.id},8+kvar);
+  if(till)lagg('till',{mid:till.id},8+kvar);else{const x=reserv(instr,items,d);lagg(x.typ,x,8+kvar)}
   return items}
 /* Ersättare för något man redan kan: först svårare inom samma färdighet, sedan övriga */
 function ersattare(m,b){const harf=x=>x.f===m.f&&x.n>=m.n;return valjbara(instrAv(m),m.typ).filter(x=>x.id!==m.id&&!b.some(q=>q.mid===x.id)).sort((x,y)=>harf(y)-harf(x)||(harf(x)?x.n-y.n:0)||(y.f===m.f)-(x.f===m.f)||rang(x,dag())-rang(y,dag()))}
@@ -526,7 +543,7 @@ function planera(datum){
   const typ=nastaTyp(),d=datum||dag(),i=instrumentFor(typ,d),nr=S.pass.length;
   const block=i.instr.map(x=>blockFor(x,d));
   if(S.byten.nr===nr)for(const b of block)for(const it of b){const n=S.byten.map[it.mid];
-    if(n&&it.typ!=='omtest'&&!bort(n)&&!b.some(x=>x.mid===n))it.mid=n}
+    if(!n||it.typ==='omtest')continue;if(n==='egen'){if(it===b[b.length-1])Object.assign(it,{typ:'egen',fran:it.mid,mid:null,instr:instrAv(M(it.mid))})}else if(!bort(n)&&!b.some(x=>x.mid===n)){it.mid=n;it.typ=M(n).typ}}
   return{typ,...i,block,datum:d}}
 /* Nästa pass visas som det blir tidigast dagen efter senaste passet */
 function planDatum(){const s=S.pass[S.pass.length-1],t=dag();return s&&s.datum>=t?plusDag(s.datum,1):t}
@@ -545,26 +562,32 @@ function startaPass(){
   S.aktivt={id:String(Date.now()),typ:p.typ,datum:dag(),fokus:p.fokus,instr:p.instr,fas:0,ix:0,ack:0,tot:0,sedan:Date.now(),itemStart:0,itemTid:0,sett:Date.now(),not:'',
     block:p.block.map(b=>b.map(i=>nyIt(i)))};
   gaItem(0);vy='pass';vaken();rita(true)}
-function nyIt(i){const it={typ:i.typ,mid:i.mid,fid:i.fid,min:i.min,rena:0,bpm:null,ut:{val:null,kval:{},not:'',stopp:[],atg:null},sparad:false,fore:null,post:null};
+function nyIt(i){const it={typ:i.typ,...(i.typ==='egen'?{instr:i.instr,namn:S.egen[i.instr]}:{}),mid:i.mid||null,fid:i.fid||null,min:i.min,rena:0,bpm:null,ut:{val:null,kval:{},not:'',stopp:[],atg:null},sparad:false,fore:null,post:null};
   if(i.mid&&mal(i.mid)){const p=lasP(i.mid);it.bpm=i.typ==='omtest'?(p.status==='sakrad'?mal(i.mid):p.test||arbets(i.mid)):arbets(i.mid)}it.plan=it.bpm;return it}
 /* Spelprovets tempo står i provtexten, så att text och metronom aldrig kan skilja sig */
 const provBpm=fid=>+(F(fid).prov.match(/(\d+) BPM/)||[])[1]||null;
 /* Kvarvarande blocktid delas på övningarna som är kvar */
-function gaItem(ix){const a=A();a.ix=ix;const b=a.block[a.fas/2],t=fasTid(a),kvar=Math.max(0,fasMin(a)*60-t),sum=b.slice(ix).reduce((s,x)=>s+x.min,0);
+function gaItem(ix){const a=A();a.ix=ix;rensaPass();const b=a.block[a.fas/2],t=fasTid(a),kvar=Math.max(0,fasMin(a)*60-t),sum=b.slice(ix).reduce((s,x)=>s+x.min,0);
   a.itemStart=t;a.itemTid=kvar*b[ix].min/sum;pipt=false;const it=b[ix];if(it.mid&&!it.sparad&&!lasP(it.mid).logg.length&&mal(it.mid))it.bpm=it.bpm||arbets(it.mid);
-  const tempo=it.bpm||it.fid&&provBpm(it.fid);if(tempo)sattBpm(tempo);spara()}
+  const tempo=it.bpm||it.fid&&provBpm(it.fid);if(tempo)sattBpm(tempo);if(it.bpm&&!it.sparad)it.bpm=S.metro.bpm;spara()}
 function sparaIt(it){ // kan göras om: ett ändrat utfall ersätter det förra
   if(it.typ==='prov'){if(it.sparad)aterstall(it);it.fore={fard:S.fard[it.fid]||null,prel:!!S.prel[it.fid]}}
+  else if(it.typ==='egen'){if(it.sparad)aterstall(it);it.fore={egen:S.egen[it.instr]}}
   else{if(it.sparad)aterstall(it);it.fore=JSON.parse(JSON.stringify(P(it.mid)))}
   it.post=utfall(it,A().datum);it.sparad=true;spara()}
 function aterstall(it){if(!it.fore)return;if(it.typ==='prov'){if(it.fore.fard)S.fard[it.fid]=it.fore.fard;else delete S.fard[it.fid];if(it.fore.prel)S.prel[it.fid]=true;else delete S.prel[it.fid]}
+  else if(it.typ==='egen')S.egen[it.instr]=it.fore.egen;
   else{const p=S.mom[it.mid],{not,lankar,behar,mal:mt}=p;S.mom[it.mid]={...JSON.parse(JSON.stringify(it.fore)),not,lankar,behar,mal:mt}}it.sparad=false;it.post=null}
 function nastaFas(){const a=A(),t=fasTid(a);a.tot+=t;a.ack=0;if(a.sedan)a.sedan=Date.now();a.fas=Math.min(3,a.fas+1);a.ix=0;pipt=false;
-  if(a.fas===2){const b=a.block[1];b.forEach((it,i)=>{if(!it.sparad&&it.typ!=='prov'){const ny=nyIt(it);it.bpm=ny.bpm}});gaItem(0)}
+  if(a.fas===2){const b=a.block[1];b.forEach((it,i)=>{if(!it.sparad&&it.typ!=='prov'){const ny=nyIt(it);it.bpm=ny.bpm;it.plan=ny.plan}});gaItem(0)}
   if(!arBlock(a))stoppa();spara();rita(true)}
 /* Efter ett spelprov byts blockets teknikövning till den nivå som provet visade */
 function anpassa(fid){const a=A(),b=a.block[a.fas/2];let ny=null;for(let j=a.ix+1;j<b.length;j++){const x=b[j];if(x.typ!=='teknik'||x.sparad||M(x.mid).f!==fid)continue;const n=malNiva(M(x.mid));if(M(x.mid).n===n)continue;
   const c=valjbara(instrAv(M(x.mid)),'teknik').find(m=>m.f===fid&&m.n===n&&!b.some(q=>q.mid===m.id));if(c){b[j]=nyIt({typ:'teknik',mid:c.id,min:x.min});ny=c}}return ny}
+/* Byter ut det som är markerat som behärskat i det pågående passet, även om markeringen görs under Moment */
+function rensaPass(){const a=A();if(!a)return null;let ny=null;const nu=nuIt(a);a.block.forEach((b,k)=>b.forEach((x,i)=>{
+    if(!x.mid||x.sparad||!bort(x.mid)||k*2<a.fas||k*2===a.fas&&i<a.ix)return;const m=M(x.mid),e=ersattare(m,b)[0];
+    b[i]=nyIt({...(e?{typ:m.typ,mid:e.id}:reserv(instrAv(m),b,dag())),min:x.min});if(x===nu){ny=b[i];if(ny.bpm)sattBpm(ny.bpm)}}));return ny}
 function vidare(){const a=A(),b=a.block[a.fas/2];if(a.ix<b.length-1){gaItem(a.ix+1);rita(true)}else nastaFas()}
 function pausa(){const a=A();if(a.sedan){a.ack=fasTid(a);a.sedan=null;stoppa()}else{a.sedan=Date.now();vaken()}spara();rita()}
 function klarPass(){const a=A();S.pass.push({id:a.id,typ:a.typ,datum:a.datum,fokus:a.fokus,instr:a.instr,sek:Math.round(a.tot+fasTid(a)),not:a.not,poster:a.block.flat().filter(i=>i.sparad).map(i=>i.post)});
@@ -598,9 +621,11 @@ function schema(){const c=T.ctx;if(c.state!=='running'){T.nast=c.currentTime+.08
     T.slag++;T.nast+=sp}}
 function starta(){const c=ljud();if(!c){toast('Webbläsaren saknar stöd för ljud.');return}T.pa=true;T.brots=false;T.slag=0;T.nast=c.currentTime+.08;clearInterval(T.id);T.id=setInterval(schema,25);metroUI()}
 function stoppa(){T.pa=false;clearInterval(T.id);metroUI()}
-function sattBpm(b){S.metro.bpm=klam(Math.round(b),30,260);metroUI()}
-function andraBpm(b){sattBpm(b);const it=A()&&vy==='pass'?nuIt(A()):null;
-  if(it&&it.bpm&&!it.sparad&&it.typ!=='omtest'&&it.bpm!==S.metro.bpm){it.bpm=S.metro.bpm;it.rena=0;if(it.ut.val==='hoj')it.ut.val=null;rita()}spara()}
+function sattBpm(b){S.metro.bpm=klam(Math.round(b),30,300);metroUI()}
+/* Metronomen och övningens tempo är alltid samma tal, oavsett om det ändras med +, −, Tap eller återställning.
+   Bedömningen gäller det tempo som spelades, så den måste göras om när tempot ändras. */
+function andraBpm(b){sattBpm(b);const it=A()?nuIt(A()):null;
+  if(it&&it.bpm&&it.bpm!==S.metro.bpm){it.bpm=S.metro.bpm;it.rena=0;it.ut.val=null;it.ut.atg=null;if(vy==='pass')rita()}spara()}
 function tapp(){ljud();const n=performance.now();if(tappar.length&&n-tappar[tappar.length-1]>2000)tappar=[];tappar.push(n);if(tappar.length>6)tappar.shift();
   if(tappar.length>1)andraBpm(60000*(tappar.length-1)/(n-tappar[0]))}
 function pip(){if(T.ctx&&T.ctx.state==='running')[0,.18,.36].forEach(x=>klick(T.ctx.currentTime+x,1900,.6))}
@@ -612,9 +637,9 @@ function metroUI(){const b=$('#bpm'),s=$('#mstart');if(!b)return;b.textContent=S
 let vy='idag',pipt=false,oppna=new Set(),mi='gitarr';
 const chip=i=>`<span class="instr i-${i}">${INSTR[i]}</span>`;
 const kn=(act,txt,c='',d='')=>`<button class="kn ${c}" data-a="${act}" ${d}>${txt}</button>`;
-const TYPN={omtest:'Omtest',prov:'Spelprov',teknik:'Teknik',till:'Tillämpning'};
-const UT={hoj:'Höj',behall:'Behåll',sank:'Sänk',ok:'Omtest godkänt',inte:'Omtestet höll inte',p1:'Prov: Grund',p2:'Prov: På väg',p3:'Prov: Trygg'};
-const namn=i=>i.fid?F(i.fid).namn:M(i.mid)?.namn||'';
+const TYPN={omtest:'Omtest',prov:'Spelprov',teknik:'Teknik',till:'Tillämpning',egen:'Egen tillämpning'};
+const UT={hoj:'Höj',behall:'Behåll',sank:'Sänk',ok:'Omtest godkänt',under:'Höll under testtempot',brist:'Höll, men med brister',egenigen:'Fortsätter nästa gång',egenklar:'Klar',inte:'Omtestet höll inte',p1:'Prov: Grund',p2:'Prov: På väg',p3:'Prov: Trygg'};
+const namn=i=>i.typ==='egen'?i.namn||'Egen tillämpning':i.fid?F(i.fid).namn:M(i.mid)?.namn||'';
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 
 function tabText(t,instr){const str=instr==='bas'?['G','D','A','E']:['e','B','G','D','A','E'],tk=t.s.trim().split(/\s+/),w=tk.map(x=>x==='-'?0:x.split('.')[1].length);
@@ -631,7 +656,7 @@ function visuellt(m){const i=instrAv(m);let h='';
   return h}
 function lankar(id,ta){return lasP(id).lankar.map((l,i)=>`<div class="rad"><a class="kn" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(l.n||l.u)} ↗</a>${ta?kn('lankbort','Ta bort','tunn',`data-id="${id}" data-i="${i}"`):''}</div>`).join('')}
 
-function planLista(p,byt){return p.block.map((b,k)=>`<div class="kort"><div class="rad mellan"><h3>${chip(p.instr[k])}</h3><span class="min">25 min${p.instr[k]===p.fokus?' · fokus':''}</span></div><div class="lista">${b.map(i=>`<div class="post"><div><span class="dim liten">${TYPN[i.typ]} · ${i.min} min</span><br><b>${esc(namn(i))}</b>${i.typ!=='prov'&&mal(i.mid)?`<br><span class="dim liten">${nyIt(i).bpm} BPM, mål ${M(i.mid).cirka&&!lasP(i.mid).mal?'cirka ':''}${mal(i.mid)}</span>`:''}${i.mid&&i.typ!=='omtest'&&lasP(i.mid).folj?`<br><span class="ok liten">Efter omtestet: ${esc(lasP(i.mid).nast)}</span>`:''}${i.typ==='prov'&&S.prel[i.fid]?`<br><span class="dim liten">Bekräftar din preliminära nivå, ${NIVA[niva(i.fid)].toLowerCase()}</span>`:''}</div>${byt?(i.typ==='prov'?kn('provbort','Sätt nivå','',`data-f="${i.fid}"`):i.typ==='omtest'?'':kn('byt','Byt','',`data-id="${i.mid}" aria-label="Byt ${esc(namn(i))}"`)):''}</div>`).join('')}</div></div>`).join('')}
+function planLista(p,byt){return p.block.map((b,k)=>`<div class="kort"><div class="rad mellan"><h3>${chip(p.instr[k])}</h3><span class="min">25 min${p.instr[k]===p.fokus?' · fokus':''}</span></div><div class="lista">${b.map(i=>`<div class="post"><div><span class="dim liten">${TYPN[i.typ]} · ${i.min} min</span><br><b>${esc(namn(i))}</b>${i.typ==='egen'?`<br><span class="dim liten">${S.egen[i.instr]?esc(S.egen[i.instr]):'Du väljer själv när passet startar'}</span>`:''}${i.mid&&mal(i.mid)?`<br><span class="dim liten">${nyIt(i).bpm} BPM, mål ${M(i.mid).cirka&&!lasP(i.mid).mal?'cirka ':''}${mal(i.mid)}</span>`:''}${i.mid&&i.typ!=='omtest'&&lasP(i.mid).folj?`<br><span class="ok liten">Efter omtestet: ${esc(lasP(i.mid).nast)}</span>`:''}${i.typ==='prov'&&S.prel[i.fid]?`<br><span class="dim liten">Bekräftar din preliminära nivå, ${NIVA[niva(i.fid)].toLowerCase()}</span>`:''}</div>${byt?(i.typ==='prov'?kn('provbort','Sätt nivå','',`data-f="${i.fid}"`):i.typ==='omtest'?'':i.typ==='egen'?(i.fran?kn('angraegen','Ångra','',`data-id="${i.fran}"`):''):kn('byt','Byt','',`data-id="${i.mid}" aria-label="Byt ${esc(namn(i))}"`)):''}</div>`).join('')}</div>${byt&&!b.some(i=>i.typ==='till'||i.typ==='egen')?`<p class="liten dim">Du har markerat alla tillämpningar som behärskade, så blocket slutar med en svårare övning. Tryck Byt om du hellre väljer en egen.</p>`:''}</div>`).join('')}
 
 function vIdag(){
   const d=planDatum(),t=dag(),p=planera(d),sist=S.pass[S.pass.length-1],a=A();
@@ -671,10 +696,19 @@ function vPass(){const a=A();if(!a)return vForbered();
   else h=vOvning(a,nuIt(a));
   return`${steg}${bv}<div class="pass"><div style="display:grid;gap:20px;min-width:0">${h}</div>${klo}</div><div class="rad kvarblock2">${kn('avsluta','Avsluta i förtid','tunn')}</div>`}
 
-function vOvning(a,it){
+const kvalVal=(kv,u)=>kv.map(k=>`<div class="kv"><span>${KVAL[k]}</span><div class="val">${['Svagt','Okej','Bra'].map((t,i)=>kn('kval',t,'',`data-k="${k}" data-v="${i+1}" aria-pressed="${u.kval[k]===i+1}" aria-label="${KVAL[k]}: ${t}"`)).join('')}</div></div>`).join('');
+const notOchKnappar=(a,it)=>`<label class="f">Vad begränsade dig?<textarea data-n="itnot" placeholder="Till exempel: ringfingret kommer sent">${esc(it.ut.not)}</textarea></label>
+   <div class="rad">${a.ix>0?kn('bak','Tillbaka','stor'):''}${kn('sparait','Spara och gå vidare','pri stor',it.ut.val?'':'disabled')}${kn('hoppa','Hoppa över','stor tunn')}</div>`;
+function vEgen(a,it){const u=it.ut;
+  return`<div class="kort ovn"><div class="rad mellan">${chip(it.instr)}<span class="dim">${TYPN.egen}</span></div><h1>${it.namn?esc(it.namn):'Välj något du vill kunna spela'}</h1>
+   <label class="f">Låt, parti eller övergång<input type="text" maxlength="120" data-n="egen" value="${esc(it.namn)}" placeholder="Till exempel: solot, takt 5–8"></label>
+   <ul class="spela"><li>Välj ett kort parti som är svårt för dig, högst åtta takter.</li><li>Ställ in tempot på metronomen och spela partiet i sitt sammanhang.</li></ul>
+   <div class="mal"><p class="dim">Så låter det när det är bra</p><ul><li>Du kommer igenom utan stopp</li><li>Tempot håller hela vägen</li></ul></div></div>
+   <div class="kort"><h2>Hur gick det?</h2><div class="val" style="grid-template-columns:1fr 1fr">${[['behall','Fortsätt nästa gång'],['hoj','Klar med den']].map(x=>kn('ut',x[1],'',`data-v="${x[0]}" aria-pressed="${u.val===x[0]}"`)).join('')}</div>${kvalVal(['tajming','renhet','flyt'],u)}${notOchKnappar(a,it)}</div>`}
+function vOvning(a,it){if(it.typ==='egen')return vEgen(a,it);
   const prov=it.typ==='prov',m=prov?null:M(it.mid),f=prov?F(it.fid):F(m.f),p=prov?null:lasP(m.id),om=it.typ==='omtest',v=prov?'normal':p.variant;
   let h=`<div class="kort ovn"><div class="rad mellan">${chip(f.instr)}<span class="dim">${TYPN[it.typ]}${prov?'':' · '+esc(f.namn)}</span></div><h1>${esc(prov?f.namn:m.namn)}</h1>`;
-  if(om)h+=`<p>${m.foljd?'Spela hela följden fyra varv':'Spela momentet'} kallt, utan uppvärmning på det. Håller kvaliteten${it.bpm?` i ${it.bpm} BPM`:''}?</p>`;
+  if(om)h+=`<p>${m.foljd?'Spela hela följden fyra varv':'Spela momentet'} kallt, utan uppvärmning på det. Håller kvaliteten${it.bpm?` i ${it.plan||it.bpm} BPM`:''}?</p>`+(it.bpm&&it.plan&&it.bpm!==it.plan?`<div class="not"><p>Du spelar i <b>${it.bpm} BPM</b>. ${underTest(it)?'Öva gärna vidare, men momentet säkras först när omtestet håller i '+it.plan+' BPM.':'Omtestet gäller '+it.plan+' BPM.'}</p><div>${kn('planbpm',`Tillbaka till ${it.plan} BPM`)}</div></div>`:'');
   else if(!prov&&!it.sparad&&(p.folj&&p.nast||p.rikta))h+=`<div class="not"><b>${p.folj?'Nästa steg efter omtestet':'Börja med det som brast sist'}</b><p style="font-size:21px">${esc(p.folj?p.nast:p.rikta)}</p></div>`;
   if(prov)h+=`<ul class="spela"><li>${esc(f.prov)}</li></ul>`;
   else{if(v!=='normal')h+=`<div class="not"><b>${v==='latt'?'Lättare variant':'Svårare variant'}</b><p style="font-size:22px">${esc(m[v])}</p></div>`;h+=`<ul class="spela">${m.spela.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${visuellt(m)}`}
@@ -687,15 +721,14 @@ function vOvning(a,it){
   const u=it.ut;h+=`<div class="kort"><h2>Hur gick det?</h2>`;
   if(prov)h+=`<div class="val">${[['p1','Inte än'],['p2','Nästan'],['p3','Satt direkt']].map(x=>kn('ut',x[1],'',`data-v="${x[0]}" aria-pressed="${u.val===x[0]}"`)).join('')}</div>${u.val?`<p>Nivån sätts till <b>${NIVA[+u.val[1]]}</b>. Du kan ändra den under Moment.</p>`:''}`;
   else if(om){h+=`<div class="val" style="grid-template-columns:1fr 1fr">${kn('ut','Håller','',`data-v="ok" aria-pressed="${u.val==='ok'}"`)}${kn('ut','Håller inte','',`data-v="inte" aria-pressed="${u.val==='inte'}"`)}</div>`;
-    h+=stalleVal(it);if(u.val&&!it.sparad){const o=omVal(it),v=omAtg(it);h+=`<div class="not"><b>Nästa steg</b><div class="val" style="grid-template-columns:repeat(${o.length},1fr)">${o.map(x=>kn('atg',x[1],'',`data-v="${x[0]}" aria-pressed="${v===x[0]}"`)).join('')}</div><p>${esc(nastaLage(it,a.datum).nast)}</p></div>`}}
+    h+=stalleVal(it);if(u.val){const o=omVal(it),v=omAtg(it),br=u.val==='ok'&&!underTest(it)&&o.some(x=>x[0]==='omtest')?brister(it):[];h+=`<div class="not"><b>Nästa steg</b><div class="val" style="grid-template-columns:repeat(${o.length},1fr)">${o.map(x=>kn('atg',x[1],'',`data-v="${x[0]}" aria-pressed="${v===x[0]}"`)).join('')}</div>${br.length?`<p>Säkras inte än. ${br.map(esc).join('. ')}.</p>`:''}<p>${esc(nastaLage(it,a.datum).nast)}</p></div>`}}
   else{if(it.bpm)h+=`<div class="rad mellan"><p><b id="nubpm">${it.bpm}</b> BPM, mål ${m.cirka&&!p.mal?'cirka ':''}${mal(m.id)}</p>${it.plan&&it.plan!==it.bpm?kn('planbpm',`Tillbaka till ${it.plan} BPM`):''}</div>`;
     h+=`<div class="rad"><button class="kn stor" data-a="ren" style="flex:1">${m.foljd?'Helt varv utan stopp':'Ren repetition'} · <span id="rena">${it.rena} av ${S.inst.rena}</span></button>${kn('miss',m.foljd?'Stopp, börja om':'Miss, börja om','stor')}</div>`+stalleVal(it);
     const redo=it.rena>=S.inst.rena,topp=it.bpm&&it.bpm>=mal(m.id);
     if(redo)h+=`<p class="ok"><b>${S.inst.rena} ${m.foljd?'hela varv':'rena'} i rad.</b> ${it.bpm&&!topp?`Förslag: höj till ${Math.min(mal(m.id),it.bpm+S.inst.steg)} BPM.`:'Målet är nått. Välj Höj, så testas momentet om nästa pass.'}</p>${it.bpm&&!topp?kn('hojnu',`Höj nu och fortsätt i ${Math.min(mal(m.id),it.bpm+S.inst.steg)} BPM`,'pri'):''}`;
     h+=`<div class="val">${[['hoj',topp||!it.bpm?'Höj: mål nått':'Höj'],['behall','Behåll'],['sank',it.bpm?'Sänk':'Gör lättare']].map(x=>kn('ut',x[1],'',`data-v="${x[0]}" aria-pressed="${u.val===x[0]}"`)).join('')}</div>`}
-  if(!prov)h+=m.kv.map(k=>`<div class="kv"><span>${KVAL[k]}</span><div class="val">${['Svagt','Okej','Bra'].map((t,i)=>kn('kval',t,'',`data-k="${k}" data-v="${i+1}" aria-pressed="${u.kval[k]===i+1}" aria-label="${KVAL[k]}: ${t}"`)).join('')}</div></div>`).join('');
-  h+=`<label class="f">Vad begränsade dig?<textarea data-n="itnot" placeholder="Till exempel: ringfingret kommer sent">${esc(u.not)}</textarea></label>
-   <div class="rad">${a.ix>0?kn('bak','Tillbaka','stor'):''}${kn('sparait','Spara och gå vidare','pri stor',u.val?'':'disabled')}${kn('hoppa','Hoppa över','stor tunn')}</div></div>`;
+  if(!prov)h+=kvalVal(m.kv,u);
+  h+=notOchKnappar(a,it)+'</div>';
   return h}
 
 function stalleVal(it){const m=M(it.mid),l=stallen(m);if(!l.length)return'';const u=it.ut;
@@ -749,8 +782,8 @@ const stang=()=>$('dialog').open&&$('dialog').close();
    ============================================================ */
 function bytDialog(id,iPass){const m=M(id),b=iPass?A().block[A().fas/2]:planera(dag()).block.find(x=>x.some(i=>i.mid===id))||[],l=ersattare(m,b),d=`data-id="${id}" data-p="${iPass?1:0}"`;
   const samma=x=>x.f!==m.f?esc(F(x.f).namn)+', '+NIVA[x.n].toLowerCase():x.n>m.n?'Samma färdighet, svårare':x.n<m.n?'Samma färdighet, lättare':'Samma färdighet';
-  dialog(`<h2>${esc(m.namn)}</h2><div class="rad">${kn('behardia','Behärskar redan','pri',d)}${lasP(id).variant!=='svar'?kn('svarare','Kör svårare variant','',d):''}</div><p class="liten dim">Svårare variant: ${esc(m.svar)}</p><h3>Eller välj en annan</h3><div class="lista">${l.map(x=>`<div class="post"><div><b>${esc(x.namn)}</b><br><span class="dim liten">${samma(x)}</span></div>${kn('valj','Välj','',`data-id="${id}" data-ny="${x.id}" data-p="${iPass?1:0}"`)}</div>`).join('')||'<p class="dim">Inga fler moment av den här typen.</p>'}</div>${kn('stang','Avbryt')}`)}
-function bytI(id,ny){const a=A(),b=a.block[a.fas/2],g=b[a.ix];if(g.sparad)aterstall(g);b[a.ix]=nyIt({typ:g.typ,mid:ny,min:g.min});if(b[a.ix].bpm)sattBpm(b[a.ix].bpm);spara()}
+  dialog(`<h2>${esc(m.namn)}</h2><div class="rad">${kn('behardia','Behärskar redan','pri',d)}${lasP(id).variant!=='svar'?kn('svarare','Kör svårare variant','',d):''}</div><p class="liten dim">Svårare variant: ${esc(m.svar)}</p><h3>Eller välj en annan</h3><div class="lista">${l.map(x=>`<div class="post"><div><b>${esc(x.namn)}</b><br><span class="dim liten">${samma(x)}</span></div>${kn('valj','Välj','',`data-id="${id}" data-ny="${x.id}" data-p="${iPass?1:0}"`)}</div>`).join('')||'<p class="dim">Inga fler moment av den här typen.</p>'}</div>${b.length&&b[b.length-1].mid===id&&slutPaTill(instrAv(m),b)?`<div class="not"><b>Egen tillämpning</b><p>Biblioteket har inget nytt kvar här. Välj ett eget parti att arbeta med.</p><div>${kn('valj','Välj egen','',`data-id="${id}" data-ny="egen" data-p="${iPass?1:0}"`)}</div></div>`:''}${kn('stang','Avbryt')}`)}
+function bytI(id,ny){const a=A(),b=a.block[a.fas/2],g=b[a.ix];if(g.sparad)aterstall(g);b[a.ix]=nyIt(ny==='egen'?{typ:'egen',instr:a.instr[a.fas/2],min:g.min}:{typ:M(ny).typ,mid:ny,min:g.min});if(b[a.ix].bpm)sattBpm(b[a.ix].bpm);spara()}
 function nyaByten(){if(S.byten.nr!==S.pass.length)S.byten={nr:S.pass.length,map:{},boost:[]}}
 function bytPlan(id,ny){nyaByten();const k=Object.keys(S.byten.map).find(x=>S.byten.map[x]===id);S.byten.map[k||id]=ny;spara()}
 
@@ -761,17 +794,16 @@ const H={
  las:e=>{if(lasAktivt()===e.i)return;S.inst.las={instr:e.i,till:plusDag(dag(),56)};spara();rita()},lasupp:()=>{S.inst.las=null;spara();rita()},
  byt:e=>bytDialog(e.id,false),bytpass:()=>bytDialog(nuIt(A()).mid,true),stang,
  valj:e=>{e.p==='1'?bytI(e.id,e.ny):bytPlan(e.id,e.ny);stang();rita()},
- behardia:e=>{stang();if(e.p==='1')H.beharpass();else{const m=M(e.id),n=ersattare(m,planera(dag()).block.find(x=>x.some(i=>i.mid===m.id))||[])[0];nyaByten();P(m.id).behar=true;
+ behardia:e=>{stang();if(e.p==='1')H.beharpass();else{const m=M(e.id),b=planera(dag()).block.find(x=>x.some(i=>i.mid===m.id))||[],n=ersattare(m,b)[0];nyaByten();P(m.id).behar=true;
    if(n){const k=Object.keys(S.byten.map).find(x=>S.byten.map[x]===m.id);if(k)S.byten.map[k]=n.id;else S.byten.boost.push(n.id)}spara();rita();toast('Hoppas över framöver.'+(n?' I stället: '+n.namn:''))}},
  svarare:e=>{stang();if(e.p==='1')H.variant({v:'svar'});else{P(e.id).variant='svar';spara();rita();toast('Svårare variant vald.')}},
- beharpass:()=>{const a=A(),b=a.block[a.fas/2],it=b[a.ix],m=M(it.mid);if(it.sparad)aterstall(it);P(m.id).behar=true;
-   const n=ersattare(m,b)[0];
-   if(n){bytI(m.id,n.id);toast('Hoppas över framöver. Ny övning: '+n.namn);rita()}else{spara();toast('Hoppas över framöver.');vidare()}},
+ beharpass:()=>{const a=A(),it=nuIt(a),m=M(it.mid);if(it.sparad)aterstall(it);P(m.id).behar=true;const n=rensaPass();spara();rita();toast('Hoppas över framöver. Nu: '+namn(n))},
+ angraegen:e=>{delete S.byten.map[Object.keys(S.byten.map).find(k=>k===e.id||S.byten.map[k]===e.id)];spara();rita()},
  provbort:e=>dialog(`<h2>${esc(F(e.f).namn)}</h2><p>Sätt nivån själv så hoppas spelprovet över.</p><div class="niv" style="grid-template-columns:1fr 1fr">${Object.entries(NIVA).map(x=>kn('niva',x[1],'',`data-f="${e.f}" data-v="${x[0]}"`)).join('')}</div>${kn('stang','Avbryt')}`),
  stammer:e=>{delete S.prel[e.f];spara();rita()},
  stopp:e=>{const u=nuIt(A()).ut,i=+e.i;u.stopp=u.stopp.includes(i)?u.stopp.filter(x=>x!==i):[...u.stopp,i].sort();spara();rita()},
- niva:e=>{const v=+e.v;delete S.prel[e.f];if(v)S.fard[e.f]=v;else delete S.fard[e.f];spara();stang();rita()},mi:e=>{mi=e.i;rita()},
- behar:e=>{const p=P(e.id);p.behar=!p.behar;spara();rita()},
+ niva:e=>{const v=+e.v;delete S.prel[e.f];if(v)S.fard[e.f]=v;else delete S.fard[e.f];rensaPass();spara();stang();rita()},mi:e=>{mi=e.i;rita()},
+ behar:e=>{const p=P(e.id);p.behar=!p.behar;rensaPass();spara();rita()},
  variant:e=>{const it=nuIt(A()),p=P(it.mid);if(e.v===p.variant)return;const d=(e.v==='latt'?-2:0)-(p.variant==='latt'?-2:0);p.variant=e.v;it.rena=0;if(it.bpm&&d){it.bpm=klam(it.bpm+S.inst.steg*d,30,mal(it.mid));it.plan=it.bpm;sattBpm(it.bpm)}spara();rita()},
  ren:()=>{const it=nuIt(A());it.rena=Math.min(S.inst.rena,it.rena+1);if(it.rena>=S.inst.rena&&!it.ut.val)it.ut.val='hoj';spara();rita()},
  miss:()=>{const it=nuIt(A());it.rena=0;if(it.ut.val==='hoj')it.ut.val=null;spara();rita()},
@@ -789,17 +821,17 @@ const H={
  lankbort:e=>{P(e.id).lankar.splice(+e.i,1);spara();rita()},
  export:()=>{const u=URL.createObjectURL(fil()),l=document.createElement('a');l.href=u;l.download=fil().name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);S.backup=dag();spara();if(vy==='mer')rita();toast('Backup skapad. Kontrollera att den ligger i Hämtade filer.')},
  dela:async()=>{const f=fil();if(!navigator.canShare?.({files:[f]})){H.export();return}try{await navigator.share({files:[f]});S.backup=dag();spara();rita()}catch(e){if(e.name!=='AbortError')H.export()}},
- importera:()=>{try{localStorage.setItem(FORE,JSON.stringify(S))}catch{}S=vantande;vantande=null;stoppa();spara();stang();vy='idag';rita(true);toast('Backupen är återställd.')},
+ importera:()=>{try{localStorage.setItem(FORE,JSON.stringify(S))}catch{}S=vantande;vantande=null;rensaPass();stoppa();spara();stang();vy='idag';rita(true);toast('Backupen är återställd.')},
  angra:()=>{try{S=tvatta(JSON.parse(localStorage.getItem(FORE)));localStorage.removeItem(FORE);spara();vy='idag';rita(true);toast('Återställningen är ångrad.')}catch{toast('Det gick inte att ångra.')}},
  /* Läggs in en enda gång och fyller bara det som är tomt */
- profil:()=>{if(S.profil)return stang();for(const k in vantande.fard)if(!niva(k)){S.fard[k]=vantande.fard[k];S.prel[k]=true}for(const k in INSTR)if(vantande.mal[k]&&!S.mal[k])S.mal[k]=vantande.mal[k];S.profil=dag();vantande=null;spara();stang();rita(true);toast('Startprofilen är inlagd. Nivåerna är preliminära.')},
+ profil:()=>{if(S.profil)return stang();for(const k in vantande.fard)if(!niva(k)){S.fard[k]=vantande.fard[k];S.prel[k]=true}for(const k in INSTR)if(vantande.mal[k]&&!S.mal[k])S.mal[k]=vantande.mal[k];rensaPass();S.profil=dag();vantande=null;spara();stang();rita(true);toast('Startprofilen är inlagd. Nivåerna är preliminära.')},
 };
 let vantande=null;
 function fil(){const d=dag();return new File([JSON.stringify({...S,backup:d},null,1)],`ovning-backup-${d}.json`,{type:'application/json'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)H[b.dataset.a]?.(b.dataset)});
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(!k)return;if(e.target.open){oppna.add(k);oppna.delete('-'+k)}else{oppna.delete(k);oppna.add('-'+k)}},true);
 document.addEventListener('input',e=>{const t=e.target,n=t.dataset?.n;
-  if(n==='itnot'){const it=nuIt(A());it.ut.not=t.value;spara()}else if(n==='passnot'){A().not=t.value;spara()}else if(n==='mnot'){P(t.dataset.id).not=t.value;spara()}else if(n==='mal'){S.mal[t.dataset.i]=t.value;spara()}});
+  if(n==='egen'){nuIt(A()).namn=t.value;spara()}else if(n==='itnot'){const it=nuIt(A());it.ut.not=t.value;spara()}else if(n==='passnot'){A().not=t.value;spara()}else if(n==='mnot'){P(t.dataset.id).not=t.value;spara()}else if(n==='mal'){S.mal[t.dataset.i]=t.value;spara()}});
 document.addEventListener('change',async e=>{const t=e.target,n=t.dataset?.n;
   if(t.id==='lage'){S.metro.lage=t.value;spara()}
   else if(t.id==='fil'&&t.files[0]){try{vantande=tvatta(JSON.parse(await t.files[0].text()));const p=vantande.pass;dialog(`<h2>Återställ backup?</h2><p>Filen innehåller ${p.length} pass${p.length?`, senast ${visaDag(p[p.length-1].datum)}`:''}, och nivåer för ${Object.keys(vantande.fard).length} färdigheter.</p><p>Den ersätter det som finns i appen nu (${S.pass.length} pass). Du kan ångra under Mer.</p><div class="rad">${kn('importera','Återställ','pri')}${kn('stang','Avbryt')}</div>`)}catch(x){toast(x instanceof SyntaxError?'Filen gick inte att läsa.':x.message)}t.value=''}
@@ -818,7 +850,7 @@ function lasProfil(){const m=location.hash.match(/^#profil=([\w-]+)$/);if(!m)ret
 
 $('#lage').innerHTML=Object.entries(LAGEN).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
 try{navigator.storage?.persist?.().catch(()=>{})}catch{}
-if(A()){vy='pass';aterkomst();vaken()}
+if(A()){rensaPass();vy='pass';aterkomst();vaken()}
 rita();lasProfil();addEventListener('hashchange',lasProfil);
 </script>
 </body>
