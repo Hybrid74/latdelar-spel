@@ -8,7 +8,7 @@ const utan = new Set(['export', 'dela', 'importera', 'angra', 'lankny', 'lankbor
 const knappar = h => [...h.matchAll(/<button class="[^"]*" data-a="(\w+)"([^>]*)>/g)]
   .filter(m => !/\sdisabled/.test(m[2]) && !utan.has(m[1]))
   .map(m => ({ a: m[1], d: Object.fromEntries([...m[2].matchAll(/data-(\w+)="([^"]*)"/g)].map(x => [x[1], x[2]])) }));
-const fasta = [...['bpmned', 'bpmupp', 'tapp', 'mstart'].map(a => ({ a, d: {} })), ...['idag', 'pass', 'moment', 'mer'].map(v => ({ a: 'vy', d: { v } }))];
+const fasta = [...['bpmned', 'bpmupp', 'tapp', 'mstart'].map(a => ({ a, d: {} })), ...['idag', 'pass', 'moment', 'teori', 'mer'].map(v => ({ a: 'vy', d: { v } }))];
 
 /* Utgångsläge: en blandning av moment som väntar på omtest, är säkrade eller är nya */
 const utgang = fro => `MOMENT.forEach((m,i)=>{const v=(i*7+${fro})%4,b=m.bpm||null,l={mid:m.id,fid:null,typ:'omtest',utfall:'ok',bpm:b,ny:b,kval:{},not:'',stopp:[],nast:'',variant:'normal',nasta:'2027-01-05',status:'sakrad',d:'2027-01-01'};if(v===1)Object.assign(P(m.id),{status:'vantar',redo:true,bpm:b,test:b,nasta:'2027-01-10'});if(v===2)Object.assign(P(m.id),{status:'sakrad',klar:true,steg:1,bpm:b,test:b,nasta:'2027-01-05',logg:[l]});if(v===3)Object.assign(P(m.id),{status:'vantar',bpm:b&&Math.round(b*.8),test:b&&Math.round(b*.75),nasta:'2027-01-10'})})`;

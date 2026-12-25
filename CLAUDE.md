@@ -45,7 +45,12 @@ Dannes personliga övningsapp (elgitarr, bas, trummor). **Fristående från elev
 ingen kod med `index.html`. Reglerna ovan (Chromebook-layout, ljud av osv.) gäller inte här.
 
 - En självbärande HTML-fil, svenska, tonnamn **B/Bb** (aldrig H). Målskärm: iPad i Safari.
-- Vyer: Idag, Pass, Moment, Mer. Innehållet ligger i `FARD`, `MOMENT` och `DELMAL`.
+- Vyer: Idag, Pass, Moment, Teori, Mer. Innehållet ligger i `FARD`, `MOMENT`, `DELMAL`, `TEORI` och `FORDJUP`.
+- **Teorin är egna texter.** Danne äger The Beato Book, men den är upphovsrättsskyddad och repot är
+  publikt: hänvisa till sida och lektion, kopiera aldrig text, tabeller eller diagram därifrån.
+- Teorifrågornas svar räknas ut med `ton()`, `FORMEL` och `SKAL`, aldrig för hand. Två svar som klingar
+  likadant får inte finnas i samma fråga (`klang`), utom i lektionen om enharmonik.
+- Teoripassen ligger utanför 60-minuterspasset och får inte ändra ett pågående pass.
 - Passet är alltid 25 + 5 + 25 + 5 min. Klockan räknas från tidsstämplar (`fasTid`), aldrig
   med en räknare, eftersom Safari fryser sidan när iPaden låses.
 - Ett moment blir "säkrat" först vid godkänt omtest **en annan dag**. `nastaLage()` räknar ut
@@ -65,5 +70,5 @@ ingen kod med `index.html`. Reglerna ovan (Chromebook-layout, ljud av osv.) gäl
 - Låttempon med `cirka:1` är ungefärliga och ska stämmas av av användaren.
 - Tabbarnas toner ska ligga i den skala som anges i `tab.sk`. Kontrollera vid ändring.
 - Väntar till efter provpassen: greppbräda, låtsegment, uppspelning av övningar, statistik.
-- **Kör testerna före varje leverans:** `node --test tester/ovning.test.js tester/slump.test.js`
+- **Kör testerna före varje leverans:** `node --test tester/*.test.js`
   (kräver bara Node). `tester/backup-v1.2.json` är påhittad data och ska fortsätta gå att läsa in.

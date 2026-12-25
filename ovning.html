@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#12110f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Övning v1.2.1 – gitarr, bas och trummor</title>
+<title>Övning v1.3 – gitarr, bas och trummor</title>
 <style>
 /* Personlig övningsapp. En självbärande fil: inga externa filer, ingen server.
    Fristående från elevspelet i index.html. */
@@ -67,7 +67,7 @@ label.f{display:grid;gap:6px;font-size:16px;color:var(--dim)}label.f>*{color:var
 .bpm{font-family:var(--rub);font-size:36px;font-weight:700;min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
 .metro select{width:auto;max-width:190px}
 .lampor{display:flex;gap:6px}.lampor i{width:16px;height:16px;border-radius:50%;background:var(--yta2);border:1px solid #6b6557}.lampor i.pa{background:var(--accent);border-color:var(--accent)}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 nav .kn{background:none;border-color:transparent}nav .kn[aria-current=page]{background:var(--yta2);border-color:var(--linje);color:var(--accent)}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:14px 22px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw}
 dialog{background:var(--yta);color:var(--text);border:1px solid var(--linje);border-radius:16px;padding:22px;width:min(680px,94vw);max-height:86vh;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.7)}
@@ -75,9 +75,11 @@ dialog>div{display:grid;gap:16px}
 details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:600}
 summary::before{content:"▸";color:var(--accent)}details[open]>summary::before{content:"▾"}summary::-webkit-details-marker{display:none}
 .fard{display:grid;gap:10px}.niv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.niv .kn{padding:8px 4px;font-size:16px}
+.teori p{font-size:21px;max-width:62ch}.ttab{overflow-x:auto;background:var(--bg);border-radius:10px;padding:6px 14px}.ttab table{border-collapse:collapse;width:100%;font-size:19px}.ttab th,.ttab td{text-align:left;padding:9px 18px 9px 0;border-top:1px solid var(--linje)}.ttab tr:first-child>*{border-top:0}.ttab th{white-space:nowrap;color:var(--accent)}
+.tq{font-size:38px}.talt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.talt .kn:disabled{opacity:1}.ratt{border:2px solid var(--ok)}.felval{border:2px solid var(--varn)}
 @media(max-width:900px){.pass{grid-template-columns:minmax(0,1fr)}.sida{top:0;order:-1;z-index:3}.sida .kort{padding:12px 16px;grid-template-columns:auto 1fr;align-items:center}.klocka{font-size:76px}.ovn h1{font-size:40px}.kvarblock{display:none}.kvarblock2{display:flex}}
 @media(max-width:620px){body{font-size:17px;padding-bottom:calc(190px + env(safe-area-inset-bottom))}h1{font-size:36px}main{padding:16px 12px}.sida .kort{grid-template-columns:1fr}.klocka{font-size:60px}
-.metro{gap:4px;flex-wrap:wrap}.metro .kn{padding:6px 10px;min-height:48px}.metro #mstart{min-width:90px}.lampor{display:none}.metro select{max-width:220px}.niv{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:1fr}nav .kn{padding:8px 4px}.ovn .spela{font-size:20px}.mal ul{font-size:21px}}
+.metro{gap:4px;flex-wrap:wrap}.metro .kn{padding:6px 10px;min-height:48px}.metro #mstart{min-width:90px}.lampor{display:none}.metro select{max-width:220px}.niv{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:1fr}nav .kn{padding:8px 2px;font-size:16px}.tq{font-size:29px}.talt{grid-template-columns:minmax(0,1fr)}.teori p{font-size:19px}.ttab table{font-size:17px}.ovn .spela{font-size:20px}.mal ul{font-size:21px}}
 </style>
 </head>
 <body>
@@ -90,7 +92,7 @@ summary::before{content:"▸";color:var(--accent)}details[open]>summary::before{
 <button class="kn" data-a="tapp">Tap</button>
 <select id="lage" aria-label="Klickläge"></select>
 </div>
-<nav aria-label="Vyer"><button class="kn" data-a="vy" data-v="idag">Idag</button><button class="kn" data-a="vy" data-v="pass">Pass</button><button class="kn" data-a="vy" data-v="moment">Moment</button><button class="kn" data-a="vy" data-v="mer">Mer</button></nav>
+<nav aria-label="Vyer"><button class="kn" data-a="vy" data-v="idag">Idag</button><button class="kn" data-a="vy" data-v="pass">Pass</button><button class="kn" data-a="vy" data-v="moment">Moment</button><button class="kn" data-a="vy" data-v="teori">Teori</button><button class="kn" data-a="vy" data-v="mer">Mer</button></nav>
 </footer>
 <dialog></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -355,6 +357,152 @@ const DELMAL=[
  {id:'dt3',instr:'trummor',text:"Vers till refräng i Livin' on a Prayer i tempo",krav:['t2','t5','t15']},
 ];
 /* ============================================================
+   MUSIKTEORI
+   Texterna är egna. Fakta räknas ut av funktionerna nedan, så att fråga, svar och förklaring alltid hör ihop.
+   sid = sida i The Beato Book 4.0, lek = nummer i den interaktiva kursen. Inget innehåll därifrån får kopieras hit.
+   ============================================================ */
+const BOK='CDEFGAB',SEM=[0,2,4,5,7,9,11];
+const tonNr=t=>((SEM[BOK.indexOf(t[0])]+(t.match(/#/g)||[]).length-(t.slice(1).match(/b/g)||[]).length)%12+12)%12;
+/* Tonen på ett skalsteg räknat från grundtonen: ton('D','3') = F#, ton('G','b9') = Ab */
+function ton(g,steg){const [,f,n]=steg.match(/^([#b]*)(\d+)$/),i=+n-1,b=BOK[(BOK.indexOf(g[0])+i)%7],mal=tonNr(g)+SEM[i%7]+(f.match(/#/g)||[]).length-(f.match(/b/g)||[]).length;
+  let d=((mal-SEM[BOK.indexOf(b)])%12+12)%12;if(d>6)d-=12;return b+(d<0?'b'.repeat(-d):'#'.repeat(d))}
+const INTV=[['liten sekund','b2'],['stor sekund','2'],['liten ters','b3'],['stor ters','3'],['ren kvart','4'],['överstigande kvart','#4'],['ren kvint','5'],['liten sext','b6'],['stor sext','6'],['liten septima','b7'],['stor septima','7']];
+const FORMEL={'':['1','3','5'],m:['1','b3','5'],dim:['1','b3','b5'],aug:['1','3','#5'],sus2:['1','2','5'],sus4:['1','4','5'],maj7:['1','3','5','7'],7:['1','3','5','b7'],m7:['1','b3','5','b7'],m7b5:['1','b3','b5','b7'],dim7:['1','b3','b5','bb7'],'m(maj7)':['1','b3','5','7'],6:['1','3','5','6'],m6:['1','b3','5','6']};
+const FNAMN={'':'dur',m:'moll',dim:'förminskad (dim)',aug:'överstigande (aug)',maj7:'maj7',7:'dominantseptima (7)',m7:'moll 7 (m7)',m7b5:'halvförminskad (m7b5)',dim7:'förminskad (dim7)','m(maj7)':'moll med stor septima'};
+const SKAL={jonisk:['1','2','3','4','5','6','7'],dorisk:['1','2','b3','4','5','6','b7'],frygisk:['1','b2','b3','4','5','b6','b7'],lydisk:['1','2','3','#4','5','6','7'],mixolydisk:['1','2','3','4','5','6','b7'],eolisk:['1','2','b3','4','5','b6','b7'],lokrisk:['1','b2','b3','4','b5','b6','b7'],mollharm:['1','2','b3','4','5','b6','7'],mollmel:['1','2','b3','4','5','6','7']};
+const MODI=['jonisk','dorisk','frygisk','lydisk','mixolydisk','eolisk','lokrisk'],ROM7=['Imaj7','ii7','iii7','IVmaj7','V7','vi7','vii7b5'],ROM3=['I','ii','iii','IV','V','vi','vii°'],TYP7=['maj7','m7','m7','maj7','7','m7','m7b5'],TYP3=['','m','m','','','m','dim'];
+const stor=s=>s[0].toUpperCase()+s.slice(1),rad=l=>l.join(' – '),ack=(g,t)=>rad(FORMEL[t].map(s=>ton(g,s))),skala=(g,s)=>SKAL[s].map(x=>ton(g,x));
+const DUR=['C','G','D','A','E','B','F','Bb','Eb','Ab','Db'],MOLL=['A','E','B','F#','D','G','C','F'];
+const FORT={C:0,G:1,D:2,A:3,E:4,B:5,'F#':6,F:-1,Bb:-2,Eb:-3,Ab:-4,Db:-5,Gb:-6},fort=n=>n===0?'inga förtecken':Math.abs(n)+(n>0?' #':' b');
+const diat7=(g,i)=>ton(g,String(i+1))+TYP7[i],diat3=(g,i)=>ton(g,String(i+1))+TYP3[i];
+/* Två svar som klingar likadant räknas som samma, utom i lektionen om enharmonik */
+const klang=s=>s.replace(/(^|[\s\/])([A-G])(##|bb|#|b)?(?=$|[\s\/m0-9(]|dim|aug|sus|-)/g,(_,a,b,c)=>a+'<'+tonNr(b+(c||''))+'>');
+const valj=(r,l)=>l[Math.floor(r()*l.length)];
+function blanda(r,l){l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
+function fraga(r,q,ratt,fel,f,enh){const nyckel=x=>enh?x:klang(x),sett=new Set([nyckel(ratt)]),u=[];
+  for(const x of blanda(r,fel)){if(u.length<3&&!sett.has(nyckel(x))){sett.add(nyckel(x));u.push(x)}}const alt=blanda(r,[ratt,...u]);return{q,alt,ratt:alt.indexOf(ratt),f}}
+
+const PROGR=[['I–V–vi–IV',[0,4,5,3],'Let It Be, With or Without You'],['I–vi–IV–V',[0,5,3,4],'Stand By Me'],['vi–IV–I–V',[5,3,0,4],'Save Tonight'],['I–IV–V',[0,3,4],'grunden i blues och rock'],['vi–IV–V–I',[5,3,4,0],"början av refrängen i Livin' on a Prayer"],['ii–V–I',[1,4,0],'den vanligaste vägen hem i jazz']];
+const SKVAL=[['maj7','Jonisk',['Dorisk','Mixolydisk','Lokrisk'],'maj7 behöver stor ters och stor septima.'],['maj7#11','Lydisk',['Jonisk','Mixolydisk','Dorisk'],'#11 är samma ton som #4, och den finns i lydisk.'],['m7 (som ii i dur)','Dorisk',['Jonisk','Lydisk','Lokrisk'],'ii-ackordet hör till det andra modet, dorisk.'],['7 (som V i dur)','Mixolydisk',['Jonisk','Lydisk','Eolisk'],'Dominanten har stor ters och liten septima. Det är mixolydisk.'],['m7b5','Lokrisk',['Dorisk','Eolisk','Frygisk'],'b5 finns bara i lokrisk av de sju kyrkotonarterna.'],['9b5','Lydisk dominant',['Mixolydisk','Jonisk','Dorisk'],'Skalan har #4 (samma klang som b5) och b7.'],['7(b9,#9,b5,#5)','Altererad',['Mixolydisk','Lydisk dominant','Dorisk'],'Altererad har alla fyra spänningarna: b9, #9, b5 och #5.']];
+const KAD=[['V → I','Helkadens (autentisk)'],['IV → I','Plagal kadens'],['V → vi','Bedräglig kadens'],['I → V, och frasen stannar där','Halvkadens']];
+
+const TEORI=[
+{id:'th1',steg:1,namn:'Namnge intervall',sid:'8–10',lek:'5',text:['Ett intervall får sitt nummer av bokstäverna och sin storlek av halvtonerna. C till E är en ters eftersom C–D–E är tre bokstäver.','Kvart, kvint och oktav är rena. Sekund, ters, sext och septima är stora eller små. En halvton mindre än stor blir liten.'],
+ rutor:()=>INTV.map(x=>[x[0],x[1],ton('C',x[1])]),spela:['Spela A på mörka E-strängen, band 5. Hitta alla intervall uppåt på A- och D-strängen och säg namnet högt.'],mom:'g10',
+ gen:[r=>{const g=valj(r,['C','D','E','F','G','A','Bb','Eb']),i=valj(r,INTV),t=ton(g,i[1]);return fraga(r,`Vilket intervall är ${g} upp till ${t}?`,i[0],INTV.map(x=>x[0]),`${g} till ${t} är ${(tonNr(t)-tonNr(g)+12)%12} halvtoner, alltså ${i[0]}.`)},
+  r=>{const g=valj(r,['C','D','E','F','G','A','Bb','Eb']),i=valj(r,INTV),t=ton(g,i[1]);return fraga(r,`Vilken ton ligger en ${i[0]} över ${g}?`,t,INTV.map(x=>ton(g,x[1])),`Räkna bokstäver först och halvtoner sedan. En ${i[0]} över ${g} är ${t}.`)}]},
+{id:'th2',steg:1,namn:'Enharmoniska toner och intervall',sid:'11',lek:'6',text:['Samma ton på halsen kan ha två namn, till exempel F# och Gb. Tonarten eller ackordet avgör vilket som är rätt.','Regeln: varje bokstav används en gång i en durskala. Därför heter tersen i D-dur F# och inte Gb.','En överstigande kvart och en förminskad kvint är båda sex halvtoner, en tritonus.'],
+ rutor:()=>[['C#','Db','1 halvton över C'],['D#','Eb','3 halvtoner över C'],['F#','Gb','6 halvtoner över C'],['G#','Ab','8 halvtoner över C'],['A#','Bb','10 halvtoner över C']],spela:['Spela ett D-durackord och säg tonernas namn. Gör samma sak med Ab-dur.'],
+ gen:[r=>{const p=valj(r,[['C#','Db'],['D#','Eb'],['F#','Gb'],['G#','Ab'],['A#','Bb']]),v=r()<.5?p:[p[1],p[0]];return fraga(r,`Vilken ton klingar likadant som ${v[0]}?`,v[1],['C','D','E','F','G','A','B','C#','Eb','F#','Ab','Bb'].filter(x=>tonNr(x)!==tonNr(v[0])),`${v[0]} och ${v[1]} är samma band på halsen.`,true)},
+  r=>{const [g,t]=valj(r,[['D',''],['A',''],['E',''],['Ab',''],['C','m'],['F','m'],['G','m']]),s=t?'b3':'3',x=ton(g,s),namn={'F#':'Gb','C#':'Db','G#':'Ab',C:'B#',Eb:'D#',Ab:'G#',Bb:'A#'}[x];return fraga(r,`Vad heter tersen i ${g}${t||'-dur'}?`,x,[namn,ton(g,'4'),ton(g,'2'),ton(g,'5')],`Tersen måste vara den tredje bokstaven från ${g}. Därför heter den ${x}, inte ${namn}.`,true)},
+  r=>{const p=valj(r,[['överstigande sekund','liten ters',3],['överstigande kvart','förminskad kvint',6],['överstigande kvint','liten sext',8],['förminskad septima','stor sext',9]]);return fraga(r,`Vilket intervall är lika stort som en ${p[0]}?`,p[1],['liten sekund','stor sekund','liten ters','ren kvart','förminskad kvint','ren kvint','liten sext','stor sext','stor septima'],`Båda är ${p[2]} halvtoner. Bokstäverna avgör namnet.`)}]},
+{id:'th3',steg:1,namn:'Kvintcirkeln',sid:'12',lek:'7',text:['Gå en kvint upp från C och du får ett kors till för varje steg: G, D, A, E, B. Gå en kvart upp och du får ett b till: F, Bb, Eb, Ab, Db.','Tonarter bredvid varandra skiljer sig med en enda ton. Därför låter byten mellan dem mjuka.'],
+ rutor:()=>DUR.map(g=>[g+'-dur',fort(FORT[g]),ton(g,'6')+'-moll']),spela:['Spela durackord runt cirkeln: C – F – Bb – Eb – Ab – Db – F# – B – E – A – D – G. Ett slag var, mot klick.'],
+ gen:[r=>{const g=valj(r,DUR);return fraga(r,`Hur många förtecken har ${g}-dur?`,fort(FORT[g]),[-5,-4,-3,-2,-1,0,1,2,3,4,5].filter(n=>Math.abs(Math.abs(n)-Math.abs(FORT[g]))<3).map(fort),`${g}-dur har ${fort(FORT[g])}: ${rad(skala(g,'jonisk'))}.`)},
+  r=>{const g=valj(r,DUR.filter(x=>x!=='C'));return fraga(r,`Vilken durtonart har ${fort(FORT[g])}?`,g,DUR,`${g}-dur: ${rad(skala(g,'jonisk'))}.`)},
+  r=>{const g=valj(r,['C','G','D','A','E','F','Bb','Eb']);return fraga(r,`Vilken ton ligger en ren kvint över ${g}?`,ton(g,'5'),[ton(g,'4'),ton(g,'6'),ton(g,'2'),ton(g,'3')],`${ton(g,'5')} är nästa steg i kvintcirkeln efter ${g}.`)}]},
+{id:'th4',steg:1,namn:'Treklanger och deras formler',sid:'13–14, 27',lek:'8, 13, 35',text:['En treklang är två terser på varandra. Tersen avgör dur eller moll, kvinten avgör om den är ren, förminskad eller överstigande.','Dur 1–3–5, moll 1–b3–5, dim 1–b3–b5, aug 1–3–#5.'],
+ rutor:()=>['','m','dim','aug'].map(t=>['C'+t,rad(FORMEL[t]),ack('C',t)]),spela:['Spela dur, moll, dim och aug från samma grundton på G-, B- och ljusa E-strängen. Lyssna på vilken ton som flyttar.'],
+ gen:[r=>{const g=valj(r,['C','D','E','F','G','A','Bb']),t=valj(r,['','m','dim','aug']);return fraga(r,`Vilka toner har ${g}${t}?`,ack(g,t),['','m','dim','aug'].map(x=>ack(g,x)),`${g}${t} är ${rad(FORMEL[t])}: ${ack(g,t)}.`)},
+  r=>{const g=valj(r,['C','D','E','F','G','A','Bb']),t=valj(r,['','m','dim','aug']);return fraga(r,`Vilken treklang är ${ack(g,t)}?`,g+t,['','m','dim','aug'].map(x=>g+x),`Formeln är ${rad(FORMEL[t])}, alltså ${FNAMN[t]}.`)}]},
+{id:'th5',steg:1,namn:'Septimackord',sid:'13, 15, 22',lek:'8, 28',text:['Lägg en ters till ovanpå treklangen så får du ett septimackord.','maj7 har stor septima, 7 har liten. Skillnaden mellan Cmaj7 och C7 är alltså en enda halvton: B eller Bb.','m7b5 och dim7 skiljer sig bara i septiman: b7 mot bb7.'],
+ rutor:()=>['maj7','7','m7','m7b5','dim7','m(maj7)'].map(t=>['C'+t,rad(FORMEL[t]),ack('C',t)]),spela:['Spela Cmaj7 – C7 – Cm7 – Cm7b5 – Cdim7 och flytta bara en ton i taget. Säg vilken ton som ändras.'],mom:'g13',
+ gen:[r=>{const g=valj(r,['C','D','E','F','G','A','Bb']),t=valj(r,['maj7','7','m7','m7b5']);return fraga(r,`Vilka toner har ${g}${t}?`,ack(g,t),['maj7','7','m7','m7b5'].map(x=>ack(g,x)),`${g}${t} är ${rad(FORMEL[t])}: ${ack(g,t)}.`)},
+  r=>{const g=valj(r,['C','D','E','G','A']),t=valj(r,['maj7','7','m7','m7b5','dim7','m(maj7)']);return fraga(r,`Vilket ackord har formeln ${rad(FORMEL[t])}?`,FNAMN[t],['maj7','7','m7','m7b5','dim7','m(maj7)'].map(x=>FNAMN[x]),`Från ${g} blir det ${ack(g,t)}, alltså ${g}${t}.`)},
+  r=>{const g=valj(r,['C','D','F','G','A','Bb']),t=valj(r,['maj7','7','m7']),s=FORMEL[t][3];return fraga(r,`Vilken ton är septiman i ${g}${t}?`,ton(g,s),[ton(g,s==='7'?'b7':'7'),ton(g,'6'),ton(g,'5'),ton(g,'2')],`${g}${t} har ${s==='7'?'stor':'liten'} septima: ${ton(g,s)}.`)}]},
+{id:'th6',steg:1,namn:'Durskalans ackord',sid:'14–16',lek:'9, 13',text:['Bygg ett ackord på varje ton i durskalan. Mönstret är alltid detsamma, oavsett tonart: maj7, m7, m7, maj7, 7, m7, m7b5.','Det finns bara en dominant (7) i varje durtonart, på femte tonen. Hör du ett 7-ackord vet du ofta tonarten.'],
+ rutor:()=>ROM7.map((x,i)=>[x,diat7('C',i),diat7('G',i)]),spela:['Spela alla sju septimackord i G-dur upp och ner. Säg siffran högt på varje ackord.'],
+ gen:[r=>{const g=valj(r,['C','G','D','A','E','F','Bb','Eb']),i=Math.floor(r()*7);return fraga(r,`Vilket ackord är ${ROM7[i]} i ${g}-dur?`,diat7(g,i),[0,1,2,3,4,5,6].map(k=>diat7(g,k)),`Ton nummer ${i+1} i ${g}-dur är ${ton(g,String(i+1))}, och där bygger skalan ${TYP7[i]}.`)},
+  r=>{const g=valj(r,['C','G','D','A','E','F','Bb','Eb']);return fraga(r,`${diat7(g,4)} är V7. Vilken är tonarten?`,g+'-dur',DUR.map(x=>x+'-dur'),`Dominanten ligger en kvint över grundtonen: ${ton(g,'5')} är femman i ${g}-dur.`)},
+  r=>{const i=Math.floor(r()*7);return fraga(r,`Vilken ackordtyp får ton nummer ${i+1} i durskalan?`,FNAMN[TYP7[i]],['maj7','7','m7','m7b5','dim7'].map(x=>FNAMN[x]),`Mönstret är maj7, m7, m7, maj7, 7, m7, m7b5. Nummer ${i+1} är ${TYP7[i]}.`)}]},
+{id:'th7',steg:1,namn:'Romerska siffror och låtarnas följder',sid:'36–41',lek:'45–47, 51–52',text:['Siffror beskriver en följd oberoende av tonart. Stora siffror är dur, små är moll.','Med siffror kan du byta tonart direkt på scenen. Let It Be och With or Without You är samma följd: I–V–vi–IV.'],
+ rutor:()=>PROGR.map(p=>[p[0],rad(p[1].map(i=>diat3('G',i)))+' i G',p[2]]),spela:['Spela I–V–vi–IV i G, D, A och E utan att skriva ner ackorden. Byt tonart efter varje varv.'],
+ gen:[r=>{const g=valj(r,['C','G','D','A','E','F']),p=valj(r,PROGR);return fraga(r,`Spela ${p[0]} i ${g}-dur. Vilka ackord blir det?`,rad(p[1].map(i=>diat3(g,i))),[...PROGR.filter(x=>x!==p).map(x=>rad(x[1].map(i=>diat3(g,i)))),rad(p[1].map(i=>diat3(ton(g,'5'),i))),rad(p[1].map(i=>diat3(ton(g,'4'),i)))].filter(x=>x.split(' – ').length===p[1].length),`${p[0]} i ${g}-dur: ${rad(p[1].map(i=>diat3(g,i)))}. Känns igen från: ${p[2]}.`)},
+  r=>{const g=valj(r,['C','G','D','A','E','F']),i=1+Math.floor(r()*5);return fraga(r,`I ${g}-dur, vilken siffra har ${diat3(g,i)}?`,ROM3[i],ROM3,`${ton(g,String(i+1))} är ton nummer ${i+1} i ${g}-dur, så ackordet är ${ROM3[i]}.`)}]},
+{id:'th8',steg:1,namn:'Tonika, subdominant, dominant och kadenser',sid:'36–39',lek:'48–50',text:['Ackorden har tre roller. Tonika (I, iii, vi) är hemma, subdominant (ii, IV) rör sig bort och dominant (V, vii) drar hem.','En kadens är hur en fras slutar. V till I är starkast, IV till I är mjukare och V till vi lurar örat.'],
+ rutor:()=>KAD.map(k=>[k[0],k[1],'']),spela:['Spela I–IV–V och avsluta på tre sätt: I, vi och V. Lyssna på hur olika slutet känns.'],
+ gen:[r=>{const g=valj(r,['C','G','D','A','F']),i=Math.floor(r()*7),roll=['Tonika','Subdominant','Tonika','Subdominant','Dominant','Tonika','Dominant'][i];return{q:`Vilken roll har ${diat3(g,i)} i ${g}-dur?`,alt:['Tonika','Subdominant','Dominant'],ratt:['Tonika','Subdominant','Dominant'].indexOf(roll),f:`${diat3(g,i)} är ${ROM3[i]} i ${g}-dur, alltså ${roll.toLowerCase()}.`}},
+  r=>{const k=valj(r,KAD);return fraga(r,`Vad kallas ${k[0]}?`,k[1],KAD.map(x=>x[1]),`${k[0]} är en ${k[1].toLowerCase()}.`)},
+  r=>{const g=valj(r,['C','G','D','A','F']),k=valj(r,[[4,0,0],[3,0,1],[4,5,2]]);return fraga(r,`I ${g}-dur slutar frasen ${diat3(g,k[0])} → ${diat3(g,k[1])}. Vilken kadens är det?`,KAD[k[2]][1],KAD.map(x=>x[1]),`Det är ${KAD[k[2]][0]} i ${g}-dur.`)}]},
+{id:'th9',steg:1,namn:'Parallelltonarter',sid:'23',lek:'29',text:['En parallelltonart delar alla toner men har en annan grundton. A-moll är parallell till C-dur: samma skala, annat hem.','Varianttonart är något annat: samma grundton men andra toner, som C-dur och C-moll. Se upp med engelskan: relative betyder parallell och parallel betyder variant.'],
+ rutor:()=>['C','G','D','A','E','F','Bb'].map(g=>[g+'-dur',ton(g,'6')+'-moll',fort(FORT[g])]),spela:["Spela G-durpentatonik och E-mollpentatonik. Det är samma toner: byt bara vilken ton du landar på."],
+ gen:[r=>{const g=valj(r,['C','G','D','A','E','F','Bb','Eb']);return fraga(r,`Vilken är parallelltonarten till ${g}-dur?`,ton(g,'6')+'-moll',[g+'-moll',ton(g,'2')+'-moll',ton(g,'3')+'-moll',ton(g,'5')+'-moll'],`Parallellen ligger en liten ters under ${g}, på ton nummer sex: ${ton(g,'6')}-moll.`)},
+  r=>{const g=valj(r,['C','G','D','A','E','F','Bb','Eb']),m=ton(g,'6');return fraga(r,`Vilken durtonart har samma toner som ${m}-moll?`,g+'-dur',[m+'-dur',ton(g,'4')+'-dur',ton(g,'5')+'-dur',ton(g,'2')+'-dur'],`Durparallellen ligger en liten ters över ${m}: ${g}-dur.`)},
+  r=>{const g=valj(r,['C','D','E','G','A']);return fraga(r,`Vad är ${g}-moll i förhållande till ${g}-dur?`,'Varianttonart',['Parallelltonart','Dominanttonart','Enharmonisk tonart'],`Samma grundton men andra toner är varianttonart. Parallellen till ${g}-dur är ${ton(g,'6')}-moll.`)}]},
+
+{id:'th10',steg:2,namn:'Kyrkotonarterna',sid:'16, 31',lek:'10–12',text:['Starta durskalan på en annan ton så får du ett nytt mode. D till D i C-dur är D-dorisk.','På scenen är det enklare att tänka på färgtonen. Dorisk är moll med stor sext, mixolydisk är dur med liten septima, lydisk är dur med #4.'],
+ rutor:()=>MODI.map((m,i)=>[stor(m),rad(SKAL[m]),`${ton('C',String(i+1))} till ${ton('C',String(i+1))} i C-dur`]),spela:['Spela alla modes från samma grundton A över ett liggande A i basen. Stanna på färgtonen i varje skala.'],mom:'g11',
+ gen:[r=>{const g=valj(r,['C','G','D','F','Bb']),i=1+Math.floor(r()*6),t=ton(g,String(i+1));return fraga(r,`${g}-durskalan från ${t} till ${t}. Vilket mode är det?`,stor(MODI[i]),MODI.map(stor),`${t} är ton nummer ${i+1} i ${g}-dur, och det modet heter ${MODI[i]}.`)},
+  r=>{const p=valj(r,[['dorisk','naturlig moll','stor sext (6)'],['frygisk','naturlig moll','liten sekund (b2)'],['lydisk','durskalan','överstigande kvart (#4)'],['mixolydisk','durskalan','liten septima (b7)']]);return fraga(r,`Vilken ton skiljer ${p[0]} från ${p[1]}?`,p[2],['stor sext (6)','liten sekund (b2)','överstigande kvart (#4)','liten septima (b7)','förminskad kvint (b5)'],`${stor(p[0])} är ${rad(SKAL[p[0]])}. Färgtonen är ${p[2]}.`)},
+  r=>{const m=valj(r,['dorisk','lydisk','mixolydisk']),g=valj(r,m==='lydisk'?['C','F','G','D']:['A','D','E','G']),d=ton(g,{dorisk:'b7',lydisk:'5',mixolydisk:'4'}[m]);return fraga(r,`Vilken durskala har samma toner som ${g}-${m}?`,d+'-dur',[g,ton(g,'5'),ton(g,'4'),ton(g,'b7'),ton(g,'b3')].map(x=>x+'-dur'),`${g} är ton nummer ${MODI.indexOf(m)+1} i ${d}-dur.`)}]},
+{id:'th11',steg:2,namn:'Naturlig och harmonisk moll',sid:'17, 19, 32',lek:'14–15, 20–22',text:['Naturlig moll har liten septima, så femman blir ett mollackord utan riktigt drag hem.','Höj septiman en halvton och du får harmonisk moll. Då blir femman ett dominantackord. I A-moll blir G till G#, och Em7 till E7.','Spelar du skalan från dominantens grundton heter den frygisk dur eller frygisk dominant.'],
+ rutor:()=>[['A naturlig moll',rad(skala('A','eolisk')),'V = Em7'],['A harmonisk moll',rad(skala('A','mollharm')),'V = E7']],spela:['Kompa House of the Rising Sun. Spela naturlig moll över Am, C och F, och byt till G# bara när E7 kommer.'],mom:'g12',
+ gen:[r=>{const g=valj(r,MOLL);return fraga(r,`Vilken ton höjs i ${g} harmonisk moll jämfört med naturlig moll?`,`${ton(g,'b7')} till ${ton(g,'7')}`,[`${ton(g,'b6')} till ${ton(g,'6')}`,`${ton(g,'b3')} till ${ton(g,'3')}`,`${ton(g,'4')} till ${ton(g,'#4')}`],`Septiman höjs. Då får ${g}-moll en ledton.`)},
+  r=>{const g=valj(r,['A','E','D','G','C','B','F#']),d=ton(g,'5');return fraga(r,`Vilket är V7 i ${g}-moll?`,d+'7',[d+'m7',ton(g,'4')+'7',ton(g,'b7')+'7',d+'maj7'],`Femman i ${g}-moll är ${d}. Harmonisk moll ger durtersen ${ton(d,'3')}, så ackordet blir ${d}7.`)},
+  r=>{const g=valj(r,['A','E','D','G','C']),d=ton(g,'5');return fraga(r,`Du solar i ${g}-moll och ${d}7 kommer. Vilken ton visar bytet tydligast?`,ton(d,'3'),[ton(g,'b7'),ton(g,'b3'),ton(g,'4'),g],`${ton(d,'3')} är tersen i ${d}7 och finns inte i naturlig ${g}-moll.`)}]},
+{id:'th12',steg:2,namn:'Melodisk moll och två användbara modes',sid:'18, 31',lek:'16–17',text:['Melodisk moll är en durskala med liten ters. I jazz används den likadant uppåt och nedåt.','Två modes är särskilt användbara. Från fjärde tonen får du lydisk dominant, som passar 9b5. Från sjunde får du altererad, som passar dominanter med b9, #9, b5 och #5.'],
+ rutor:()=>[['A melodisk moll',rad(skala('A','mollmel')),rad(SKAL.mollmel)],['Lydisk dominant från D',rad(['1','2','3','#4','5','6','b7'].map(s=>ton('D',s))),'fjärde tonen'],['Altererad från G#',rad(['7','1','2','b3','4','5','6'].map(s=>ton('A',s))),'sjunde tonen']],spela:['Spela C9b5 och improvisera med G melodisk moll över det.'],mom:'g15',
+ gen:[r=>{const g=valj(r,['C','D','E','G','A','F']);return fraga(r,`Vilka toner har ${g} melodisk moll?`,rad(skala(g,'mollmel')),['mollharm','eolisk','jonisk','dorisk'].map(s=>rad(skala(g,s))),`Durskala med liten ters: ${rad(SKAL.mollmel)}.`)},
+  r=>{const g=valj(r,['C','D','G','A','F','Bb']),m=ton(g,'5');return fraga(r,`Lydisk dominant på ${g}7. Vilken melodisk mollskala är det?`,m+' melodisk moll',[g,ton(g,'4'),ton(g,'2'),ton(g,'b7')].map(x=>x+' melodisk moll'),`Lydisk dominant är det fjärde modet. ${g} är ton nummer fyra i ${m} melodisk moll.`)},
+  r=>{const g=valj(r,['G','C','D','A','E','F']),m=ton(g,'b2');return fraga(r,`Altererad skala på ${g}7. Vilken melodisk mollskala är det?`,m+' melodisk moll',[g,ton(g,'4'),ton(g,'5'),ton(g,'2')].map(x=>x+' melodisk moll'),`Altererad är det sjunde modet, så gå upp en halvton från ${g}: ${m} melodisk moll.`)}]},
+{id:'th13',steg:2,namn:'Färgtoner: 9, 11 och 13',sid:'13, 33',lek:'8, 43',text:['Fortsätt stapla terser ovanför septiman så får du 9, 11 och 13. De är samma toner som 2, 4 och 6, en oktav upp.','I ett 13-ackord behövs i praktiken 3, b7 och 13. I ett 11-ackord utelämnas ofta tersen, eftersom den krockar med elvan.'],
+ rutor:()=>[['C9','1–3–5–b7–9',rad(['1','3','5','b7','9'].map(s=>ton('C',s)))],['C11','1–5–b7–9–11',rad(['1','5','b7','9','11'].map(s=>ton('C',s)))],['C13','1–3–b7–9–13',rad(['1','3','b7','9','13'].map(s=>ton('C',s)))],['C9b5','1–3–b5–b7–9',rad(['1','3','b5','b7','9'].map(s=>ton('C',s)))]],spela:['Ta C9 på A-strängen, x3233x. Byt sedan till C13, C11 och C9b5 och säg vilken ton som är ny.'],mom:'g14',
+ gen:[r=>{const g=valj(r,['C','D','E','F','G','A','Bb','Eb']),s=valj(r,['9','11','13']);return fraga(r,`Vilken ton är ${s}:an i ${g}${s}?`,ton(g,s),['9','11','13','3','b7','5'].map(x=>ton(g,x)),`${s} är samma ton som ${+s-7}, en oktav upp: ${ton(g,s)}.`)},
+  r=>{const s=valj(r,['9','11','13']);return fraga(r,`Vilket skalsteg är ${s} om du flyttar ner tonen en oktav?`,String(+s-7),['2','3','4','5','6','7'],`Dra ifrån sju: ${s} − 7 = ${+s-7}.`)},
+  r=>{const g=valj(r,['C','D','F','G','A']);return fraga(r,`Vilken ton gör ${g}9 till ${g}9b5?`,`${ton(g,'5')} blir ${ton(g,'b5')}`,[`${ton(g,'3')} blir ${ton(g,'b3')}`,`${ton(g,'9')} blir ${ton(g,'b9')}`,`${ton(g,'b7')} blir ${ton(g,'6')}`],`b5 betyder att kvinten sänks en halvton.`)}]},
+{id:'th14',steg:2,namn:'Rätt skala till rätt ackord',sid:'31–35, 43–44',lek:'40–44, 56',text:['Fråga först vad ackordet gör i tonarten, sedan vilka färger som står i symbolen. Skalan ska innehålla ackordets toner.','Flera skalor kan fungera. Här tränar du det säkraste valet.'],
+ rutor:()=>SKVAL.map(x=>[x[0],x[1],'']),spela:['Kompa G7 till Cmaj7 i en loop. Improvisera först mixolydiskt, sedan altererat, och landa på E eller B i Cmaj7.'],mom:'g11',
+ gen:[r=>{const s=valj(r,SKVAL);return fraga(r,`Vilken skala är det säkraste valet på ett ${s[0]}-ackord?`,s[1],s[2],s[3])},
+  r=>{const g=valj(r,['E','A','D','B','G']),m=ton(g,'4');return fraga(r,`${g}7 leder till ${m}m. Vilken skala innehåller alla toner i både ${g}7 och ${m}m?`,m+' harmonisk moll',[m+' naturlig moll',g+' mixolydisk',g+' dorisk'],`${m} harmonisk moll har ${ton(g,'3')}, som är tersen i ${g}7, och resten av ${m}-moll.`)}]},
+
+{id:'th15',steg:3,namn:'ii–V–I i dur och moll',sid:'336',lek:'398–405',text:['ii–V–I är subdominant, dominant och tonika i rad. Grundtonerna faller en kvint i taget.','I dur är ackorden m7 – 7 – maj7. I moll blir de m7b5 – 7 – m7.'],
+ rutor:()=>['C','F','Bb','G','D'].map(g=>[g+'-dur',rad([diat7(g,1),diat7(g,4),diat7(g,0)]),`${ton(g,'2')}m7b5 – ${ton(g,'5')}7 – ${g}m7 i moll`]),spela:['Spela ii–V–I i F: Gm7 – C9 – Fmaj7. Byt sedan C9 mot C11, C13 och C9b5.'],mom:'g15',
+ gen:[r=>{const g=valj(r,['C','F','Bb','Eb','G','D','A']);return fraga(r,`Vad är ii–V–I i ${g}-dur?`,rad([diat7(g,1),diat7(g,4),diat7(g,0)]),[rad([diat7(g,3),diat7(g,4),diat7(g,0)]),rad([diat7(g,5),diat7(g,4),diat7(g,0)]),rad([ton(g,'2')+'m7b5',ton(g,'5')+'7',g+'m7']),rad([diat7(g,1),ton(g,'4')+'7',diat7(g,0)])],`Ton två, fem och ett i ${g}-dur ger ${rad([diat7(g,1),diat7(g,4),diat7(g,0)])}.`)},
+  r=>{const g=valj(r,['C','D','E','G','A']);return fraga(r,`Vad är ii–V–i i ${g}-moll?`,rad([ton(g,'2')+'m7b5',ton(g,'5')+'7',g+'m7']),[rad([ton(g,'2')+'m7',ton(g,'5')+'7',g+'maj7']),rad([ton(g,'4')+'m7',ton(g,'5')+'7',g+'m7']),rad([ton(g,'2')+'m7b5',ton(g,'5')+'m7',g+'m7'])],`I moll blir ii halvförminskat, och V får durters från harmonisk moll.`)},
+  r=>{const g=valj(r,['C','F','Bb','Eb','G','D']);return fraga(r,`Du hör ${diat7(g,1)} – ${diat7(g,4)}. Vart vill följden?`,g+'maj7',[ton(g,'4')+'maj7',ton(g,'5')+'maj7',ton(g,'2')+'m7',ton(g,'6')+'m7'],`Det är ii–V i ${g}-dur, så hemma är ${g}maj7.`)}]},
+{id:'th16',steg:3,namn:'Sekundärdominanter och kvintfall',sid:'24–25, 42',lek:'30–31, 55',text:['Varje ackord kan få en egen dominant, en kvint ovanför. I C-dur leder A7 till Dm, trots att C# inte hör till tonarten.','Kedjar du dominanter får du ett kvintfall: E7 – A7 – D7 – G7 – C.'],
+ rutor:()=>[1,2,3,4,5].map(i=>['Till '+diat3('C',i),ton(ton('C',String(i+1)),'5')+'7',`skrivs V7/${ROM3[i]}`]),spela:['Spela C – A7 – Dm – G7 och sedan C – Am – Dm – G7. Lyssna på hur C# drar mot D.'],
+ gen:[r=>{const g=valj(r,['C','G','D','A','F']),i=1+Math.floor(r()*5),t=ton(g,String(i+1)),d=ton(t,'5');return fraga(r,`Vilket dominantackord leder starkast till ${diat3(g,i)} i ${g}-dur?`,d+'7',[ton(t,'4')+'7',ton(t,'2')+'7',ton(t,'b7')+'7',t+'7'],`Gå en kvint upp från ${t}: ${d}7.`)},
+  r=>{const g=valj(r,['C','G','D','A','F']),i=1+Math.floor(r()*5),d=ton(ton(g,String(i+1)),'5');return fraga(r,`I ${g}-dur dyker ${d}7 upp. Vilket ackord väntar örat på?`,diat3(g,i),[1,2,3,4,5].map(k=>diat3(g,k)),`${d}7 faller en kvint till ${ton(g,String(i+1))}, som är ${ROM3[i]} i ${g}-dur.`)},
+  r=>{const l=['E','A','D','G','C','F','Bb'],k=Math.floor(r()*4);return fraga(r,`Fortsätt kvintfallet: ${l[k]}7 – ${l[k+1]}7 – ${l[k+2]}7 – ?`,l[k+3]+'7',l.map(x=>x+'7'),`En kvint ner från ${l[k+2]} är ${l[k+3]}.`)}]},
+{id:'th17',steg:3,namn:'Modalt lån för låtskrivare',sid:'25–26',lek:'32–34',text:['Låna ackord från varianttonarten, alltså samma grundton i moll. Vanligast är iv, bIII, bVI och bVII.','bVII är rockens favorit. Versriffet i Highway to Hell går i A och använder G, som är lånat från A-moll.'],
+ rutor:()=>['C','G','D','A','E'].map(g=>[g+'-dur',`iv ${ton(g,'4')}m, bVII ${ton(g,'b7')}`,`bIII ${ton(g,'b3')}, bVI ${ton(g,'b6')}`]),spela:['Spela C – F – Fm – C. Ta sedan C – Ab – Bb – C. Skriv åtta takter där ett av ackorden är lånat.'],mom:'g20',
+ gen:[r=>{const g=valj(r,['C','G','D','A','E','F']),x=valj(r,[['iv','4','m'],['bVII','b7',''],['bVI','b6',''],['bIII','b3','']]);return fraga(r,`Vilket ackord är ${x[0]} i ${g}-dur?`,ton(g,x[1])+x[2],[ton(g,'4')+'m',ton(g,'b7'),ton(g,'b6'),ton(g,'b3'),ton(g,'4'),ton(g,'6')+'m'],`${x[0]} lånas från ${g}-moll: ${ton(g,x[1])}${x[2]}.`)},
+  r=>{const g=valj(r,['C','G','D','A','E']),l=valj(r,[ton(g,'4')+'m',ton(g,'b7'),ton(g,'b6'),ton(g,'b3')]);return fraga(r,`Vilket av ackorden är lånat i ${g}-dur?`,l,[1,2,3,4,5].map(i=>diat3(g,i)),`${l} hör till ${g}-moll. De andra finns i ${g}-dur.`)}]},
+{id:'th18',steg:3,namn:'Sus- och slashackord',sid:'29–30, 59–61',lek:'38–39, 54, 71',text:['I ett susackord byts tersen ut mot 2 eller 4. Ackordet är varken dur eller moll förrän tersen kommer tillbaka.','Ett slashackord visar vilken ton basen spelar. G/B är G med tersen i basen och ger en mjuk basgång mellan C och Am.','Bb/C innehåller C, Bb, D och F. Det är samma klang som C11 utan ters.'],
+ rutor:()=>[['Dsus4',ack('D','sus4'),'4 löser upp till 3'],['Dsus2',ack('D','sus2'),''],['G/B','B – D – G','ters i basen'],['C/G','G – C – E','kvint i basen'],['Bb/C','C – Bb – D – F','C11 utan ters']],spela:['Spela No Woman No Cry: C – G/B – Am – F. Låt basgången C – B – A – F höras tydligast.'],mom:'g14',
+ gen:[r=>{const g=valj(r,['C','D','E','G','A']),t=valj(r,['sus4','sus2']);return fraga(r,`Vilka toner har ${g}${t}?`,ack(g,t),['sus4','sus2','','m'].map(x=>ack(g,x)),`Tersen byts mot ${t==='sus4'?'4':'2'}: ${ack(g,t)}.`)},
+  r=>{const g=valj(r,['C','D','E','F','G','A']);return fraga(r,`${g}sus4 löses upp till ${g}. Vilken ton rör sig?`,`${ton(g,'4')} ner till ${ton(g,'3')}`,[`${ton(g,'5')} ner till ${ton(g,'4')}`,`${ton(g,'2')} upp till ${ton(g,'3')}`,`${g} ner till ${ton(g,'7')}`],`Fyran faller en halvton till tersen.`)},
+  r=>{const g=valj(r,['C','D','E','F','G','A']),s=valj(r,[['3','tersen'],['5','kvinten'],['b7','septiman']]);return fraga(r,`Vilken ackordton ligger i basen i ${g}${s[0]==='b7'?'7':''}/${ton(g,s[0])}?`,s[1],['tersen','kvinten','septiman','grundtonen'],`${ton(g,s[0])} är ${s[1]} i ${g}${s[0]==='b7'?'7':''}.`)},
+  r=>{const g=valj(r,['C','D','G','A','F']);return fraga(r,`${ton(g,'b7')}/${g} fungerar som vilket ackord?`,g+'11',[ton(g,'b7')+'maj7',g+'m7',g+'maj7'],`Över ${g} blir tonerna b7, 9 och 11.`)}]},
+{id:'th19',steg:3,namn:'Dominantens färger och tritonusbyte',sid:'45–47, 53',lek:'19, 57–69',text:['Tersen och septiman i ett 7-ackord ligger en tritonus isär. Den spänningen är det som drar hem.','Ett 7-ackord en tritonus bort har samma två toner, med ombytta roller. Därför kan Db7 ersätta G7 på väg till C.','b9, #9, b5 och #5 kan läggas till utan att draget försvinner. De ökar bara spänningen.'],
+ rutor:()=>['C','D','G','A','E'].map(g=>[g+'7',ton(g,'b5')+'7',`gemensamt: ${ton(g,'3')} och ${ton(g,'b7')}`]),spela:['Spela Dm7 – G7 – Cmaj7 och sedan Dm7 – Db7 – Cmaj7. Hör hur basen går ner i halvtoner.'],mom:'g15',
+ gen:[r=>{const g=valj(r,['C','D','G','A','E']),t=ton(g,'b5');return fraga(r,`Vilket är tritonusbytet för ${g}7?`,t+'7',[ton(g,'5'),ton(g,'4'),ton(g,'b7'),ton(g,'b3')].map(x=>x+'7'),`${t} ligger sex halvtoner från ${g}. Båda innehåller ${ton(g,'3')} och ${ton(g,'b7')}, oavsett hur de stavas.`)},
+  r=>{const g=valj(r,['C','D','G','A','E']);return fraga(r,`Vilka två toner bildar tritonus i ${g}7?`,`${ton(g,'3')} och ${ton(g,'b7')}`,[`${g} och ${ton(g,'5')}`,`${ton(g,'3')} och ${ton(g,'5')}`,`${ton(g,'5')} och ${ton(g,'b7')}`],`Ters och septima: ${ton(g,'3')} och ${ton(g,'b7')}.`)},
+  r=>{const g=valj(r,['C','D','G','A']),s=valj(r,['b9','#9','b5','#5']);return fraga(r,`Vilken ton är ${s} i ett ${g}7-ackord?`,ton(g,s),['b9','9','#9','b5','5','#5','13'].map(x=>ton(g,x)),`${s} från ${g} är ${ton(g,s)}.`)}]},
+{id:'th20',steg:3,namn:'Stämföring och måltoner',sid:'97–99',lek:'100–101',text:['God stämföring betyder att varje ton går kortast möjliga väg. Gemensamma toner ligger kvar.','I ii–V–I faller septiman i varje ackord till tersen i nästa. Träffar du de tonerna i ett solo hörs harmoniken utan komp.'],
+ rutor:()=>['C','F','G','D'].map(g=>{const a=ton(g,'2'),b=ton(g,'5');return[rad([a+'m7',b+'7',g+'maj7']),`${ton(a,'b7')} → ${ton(b,'3')}`,`${ton(b,'b7')} → ${ton(g,'3')}`]}),spela:['Spela bara måltonerna över Gm7 – C7 – Fmaj7: F till E, sedan Bb till A. Bygg fraser som landar där.'],mom:'g10',
+ gen:[r=>{const g=valj(r,['C','F','Bb','G','D']),a=ton(g,'2'),b=ton(g,'5');return fraga(r,`${a}m7 går till ${b}7. Vart rör sig septiman ${ton(a,'b7')}?`,ton(b,'3'),[ton(b,'5'),ton(b,'4'),ton(b,'6'),ton(b,'2')],`${ton(a,'b7')} faller en halvton till ${ton(b,'3')}, tersen i ${b}7.`)},
+  r=>{const g=valj(r,['C','F','Bb','G','D']),b=ton(g,'5');return fraga(r,`${b}7 går till ${g}maj7. Vart rör sig septiman ${ton(b,'b7')}?`,ton(g,'3'),[g,ton(g,'5'),ton(g,'2'),ton(g,'6')],`${ton(b,'b7')} faller en halvton till ${ton(g,'3')}, tersen i ${g}maj7.`)},
+  r=>{const g=valj(r,['C','G','D','F','A']),i=valj(r,[3,5]),a=['1','3','5'].map(s=>ton(g,s)),b=FORMEL[TYP3[i]].map(s=>ton(ton(g,String(i+1)),s)),gem=a.filter(x=>b.includes(x));return fraga(r,`Vilka toner är gemensamma för ${g} och ${diat3(g,i)}?`,gem.join(' och '),[...a.filter(x=>!gem.includes(x)),ton(g,'2')+' och '+ton(g,'4'),ton(g,'7'),ton(g,'2'),b.filter(x=>!gem.includes(x)).join(' och ')],`${g} är ${rad(a)} och ${diat3(g,i)} är ${rad(b)}.`)}]},
+];
+const TSTEG={1:'Grunden',2:'Skalor och färger',3:'Harmonik i rörelse'};
+/* Fördjupning i boken och kursen, i den ordning som passar årsmålen. Bara hänvisningar. */
+const FORDJUP=[
+ {id:'f1',namn:'Drop 2: maj7, dom7 och m7',sid:'112–184',lek:'121–125',nar:'Efter Septimackord. Börja med dessa tre, resten är uppslagsverk.'},
+ {id:'f2',namn:'ii–V–I-linjer och turnarounds',sid:'336–358',lek:'398–412',nar:'Efter ii–V–I i dur och moll.'},
+ {id:'f3',namn:'Septimackord som arpeggion',sid:'310–323',lek:'362–380',nar:"Efter Septimackord. Bra förberedelse för solot i Jump."},
+ {id:'f4',namn:'Basgångar',sid:'469–480',lek:'493–499',nar:'Efter Durskalans ackord.'},
+ {id:'f5',namn:'Regler för ackordbyten',sid:'45–58',lek:'57–69',nar:'Efter Dominantens färger och tritonusbyte.'},
+ {id:'f6',namn:'Reharmonisering',sid:'68–87',lek:'78–92',nar:'Efter Regler för ackordbyten. Pröva på en egen låt.'},
+ {id:'f7',namn:'Treklanger över bastoner och polyackord',sid:'59–67',lek:'71–77',nar:'Efter Sus- och slashackord.'},
+ {id:'f8',namn:'Dimskalorna',sid:'35, 275–278',lek:'42, 317–324',nar:'Efter Rätt skala till rätt ackord.'},
+ {id:'f9',namn:'Harmonisk och dubbelharmonisk dur',sid:'20–21',lek:'24–27',nar:'Efter Naturlig och harmonisk moll.'},
+ {id:'f10',namn:'Överlagring av treklanger och septimackord',sid:'367–386',lek:'418–429',nar:'Efter steg 3.'},
+ {id:'f11',namn:'Kvartvoicings',sid:'226–244',lek:'259–277',nar:'Efter Sus- och slashackord.'},
+ {id:'f12',namn:'Modal harmonik och modulering',sid:'88–102',lek:'93–105',nar:'Sist. Kräver att kyrkotonarterna sitter.'},
+];
+/* ============================================================
    TILLSTÅND – allt sparas i localStorage, inget skickas någonstans
    ============================================================ */
 const NYCKEL='ovning_v1', FORE='ovning_fore_import';
@@ -367,7 +515,7 @@ const instrAv=m=>F(m.f).instr;
 function dag(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function plusDag(s,n){const [a,b,c]=s.split('-').map(Number);return dag(new Date(a,b-1,c+n,12))}
 function visaDag(s){if(!s)return'';const [a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12).toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}).replace(/\.$/,'')}
-const grund=()=>({v:1,inst:{startPct:65,rena:3,steg:4,intervall:[7,21,56],las:null},mal:{gitarr:'',bas:'',trummor:''},fard:{},prel:{},profil:null,mom:{},pass:[],aktivt:null,byten:{nr:0,map:{},boost:[]},egen:{gitarr:'',bas:'',trummor:''},backup:null,metro:{bpm:90,lage:'alla'}});
+const grund=()=>({v:1,inst:{startPct:65,rena:3,steg:4,intervall:[7,21,56],las:null},mal:{gitarr:'',bas:'',trummor:''},fard:{},prel:{},profil:null,mom:{},pass:[],aktivt:null,byten:{nr:0,map:{},boost:[]},egen:{gitarr:'',bas:'',trummor:''},teori:{},fordjup:{},backup:null,metro:{bpm:90,lage:'alla'}});
 
 /* Tvättar data vid laddning och import så att en trasig eller främmande fil inte kan krascha appen */
 function tvatta(r){
@@ -389,6 +537,9 @@ function tvatta(r){
   const pa=p=>{p=obj(p);const instr=lst(p.instr).filter(x=>INSTR[x]);if(instr.length!==2||!dat(p.datum))return null;return{id:str(p.id,40),typ:p.typ==='B'?'B':'A',datum:p.datum,fokus:INSTR[p.fokus]?p.fokus:instr[0],instr,sek:num(p.sek,0,86400,0),not:str(p.not),poster:lst(p.poster).slice(0,40).map(post)}};
   g.pass=lst(r.pass).map(pa).filter(Boolean);
   const b=obj(r.byten);g.byten={nr:num(b.nr,0,1e6,0),map:{},boost:lst(b.boost).filter(x=>M(x))};for(const k in obj(b.map))if(M(k)&&(M(b.map[k])||b.map[k]==='egen'))g.byten.map[k]=b.map[k];
+  for(const t of TEORI){const o=obj(obj(r.teori)[t.id]);if(!obj(r.teori)[t.id])continue;
+    g.teori[t.id]={status:['ny','ovas','klar','sakrad'].includes(o.status)?o.status:'ny',steg:Math.round(num(o.steg,0,3,0)),nasta:dat(o.nasta),behar:!!o.behar,not:str(o.not),logg:lst(o.logg).slice(-100).map(q=>({d:dat(obj(q).d),ratt:Math.round(num(obj(q).ratt,0,10,0))}))}}
+  for(const f of FORDJUP)if(obj(r.fordjup)[f.id]===true)g.fordjup[f.id]=true;
   g.backup=dat(r.backup);const me=obj(r.metro);g.metro={bpm:Math.round(num(me.bpm,30,300,90)),lage:LAGEN[me.lage]?me.lage:'alla'};
   /* pågående pass: strikt kontroll, annars släpps det */
   const a=r.aktivt;
@@ -549,6 +700,24 @@ function planera(datum){
 function planDatum(){const s=S.pass[S.pass.length-1],t=dag();return s&&s.datum>=t?plusDag(s.datum,1):t}
 
 /* ============================================================
+   TEORI – samma princip som övningarna: godkänt prov, omprov en annan dag, sedan glesare repetition
+   ============================================================ */
+const T_ANTAL=10,T_KRAV=8;
+const tT=id=>TEORI.find(t=>t.id===id),tL=id=>S.teori[id]||{status:'ny',steg:0,nasta:null,behar:false,not:'',logg:[]};
+const tP=id=>S.teori[id]||(S.teori[id]={status:'ny',steg:0,nasta:null,behar:false,not:'',logg:[]});
+const tDags=(id,d)=>{const p=tL(id);return!p.behar&&['klar','sakrad'].includes(p.status)&&p.nasta<=d};
+const tKlar=id=>tL(id).behar||tL(id).status==='sakrad';
+function teoriNasta(d=dag()){return TEORI.filter(t=>tDags(t.id,d)).sort((a,b)=>tL(a.id).nasta<tL(b.id).nasta?-1:1)[0]||TEORI.find(t=>!tL(t.id).behar&&['ny','ovas'].includes(tL(t.id).status))||null}
+function byggProv(id,r=Math.random){const l=id==='mix'?TEORI.filter(t=>tL(t.id).logg.length||tL(t.id).behar):[tT(id)],ut=[],sett=new Set();
+  for(let n=0;ut.length<T_ANTAL&&n<400;n++){const t=l[(ut.length+Math.floor(n/40))%l.length],g=id==='mix'?valj(r,t.gen):t.gen[(ut.length+Math.floor(n/40))%t.gen.length],f=g(r);if(sett.has(f.q)&&n<300)continue;sett.add(f.q);ut.push({...f,lid:t.id})}return ut}
+function teoriUtfall(id,ratt,d){const p=tP(id),ok=ratt>=T_KRAV;p.logg.push({d,ratt});if(p.logg.length>100)p.logg.shift();
+  if(['ny','ovas'].includes(p.status)){p.status=ok?'klar':'ovas';p.steg=0;p.nasta=ok?plusDag(d,1):null}
+  else if(p.nasta<=d){if(ok){p.nasta=plusDag(d,S.inst.intervall[Math.min(p.steg,2)]);p.steg=Math.min(p.steg+1,3);p.status='sakrad'}else{p.status='ovas';p.steg=0;p.nasta=null}}
+  return ok}
+function tText(id){const p=tL(id),d=dag();if(p.behar)return'Kan redan, hoppas över';if(p.status==='sakrad')return p.nasta<=d?'Dags att repetera':'Säkrad. Repeteras '+visaDag(p.nasta);
+  if(p.status==='klar')return p.nasta<=d?'Dags för omprov':'Godkänd. Omprov tidigast '+visaDag(p.nasta);return p.status==='ovas'?'Påbörjad, senast '+p.logg[p.logg.length-1].ratt+' av '+T_ANTAL:'Inte påbörjad'}
+
+/* ============================================================
    PASSET – klockan bygger på tidsstämplar, inte på en räknare,
    så att den stämmer efter skärmlås och omladdning
    ============================================================ */
@@ -674,6 +843,7 @@ function vIdag(){
   h+=`<section class="tva tre">${Object.keys(INSTR).map(i=>{const fs=FARD.filter(f=>f.instr===i),satt=fs.filter(f=>niva(f.id)).length,kal=satt>=Math.ceil(fs.length/2);
     const klara=x=>x.krav.filter(klart).length,dm=DELMAL.filter(x=>x.instr===i&&klara(x)<x.krav.length).slice(0,3);
     return`<div class="kort"><h3>${chip(i)}</h3>${S.mal[i]?`<p><span class="dim">Årsmål:</span> ${esc(S.mal[i])}</p>`:''}${kal?(dm.length?`<div class="lista">${dm.map(x=>`<div style="display:grid;gap:8px"><span>${esc(x.text)}</span><div class="stapel" role="img" aria-label="${klara(x)} av ${x.krav.length} moment klara"><i style="width:${100*klara(x)/x.krav.length}%"></i></div><span class="liten dim">${klara(x)} av ${x.krav.length} moment klara</span></div>`).join('')}</div>`:'<p class="ok">Alla delmål klara. Dags att sätta nya.</p>'):`<p class="dim">Delmål visas när minst ${Math.ceil(fs.length/2)} av ${fs.length} färdigheter har en nivå. Nu: ${satt}.</p>`}</div>`}).join('')}</section>`;
+  const tn=teoriNasta();h+=`<section class="kort"><h2>Teori</h2><p>${tn?`Nästa: <b>${esc(tn.namn)}</b>. ${tText(tn.id)}.`:'Alla lektioner är klara.'} Tar cirka 10 minuter och kan göras utan instrument.</p><div>${kn('vy','Till teorin','','data-v="teori"')}</div></section>`;
   if(S.pass.length)h+=`<section class="kort"><h2>Logg</h2>${S.pass.slice().reverse().slice(0,20).map((x,i)=>`<details data-k="p${esc(x.id)}" ${oppna.has('p'+x.id)||i===0&&!oppna.has('-p'+x.id)?'open':''}><summary>Pass ${x.typ}, ${visaDag(x.datum)}. ${x.instr.map(k=>INSTR[k]).join(' och ')}, ${Math.round(x.sek/60)} min</summary>${loggLista(x.poster)}${x.not?`<p>${esc(x.not)}</p>`:''}</details>`).join('')}</section>`;
   return h}
 function loggLista(ps){return`<div class="lista">${ps.map(q=>`<div><b>${esc(namn(q))}</b><br><span class="dim liten">${UT[q.utfall]||''}${q.bpm?`, ${q.bpm} BPM`:''}${Object.keys(q.kval).length?'. '+Object.entries(q.kval).map(([k,v])=>`${KVAL[k]}: ${['','svagt','okej','bra'][v]}`).join(', '):''}</span>${q.not?`<br>${esc(q.not)}`:''}${q.stopp&&q.stopp.length&&q.mid?`<br><span class="liten varn">Brast: ${q.stopp.map(i=>stallen(M(q.mid))[i]?.[0]).filter(Boolean).map(esc).join(', ')}</span>`:''}${q.nast?`<br><span class="liten"><b>Nästa steg:</b> ${esc(q.nast)}${q.status==='sakrad'?'':` Tidigast ${visaDag(q.nasta)}.`}</span>`:''}</div>`).join('')||'<p class="dim">Inga övningar loggade.</p>'}</div>`}
@@ -754,6 +924,31 @@ function vMom(m){const p=lasP(m.id),b=mal(m.id);
   <div style="display:grid;gap:10px"><b>Länkar</b>${lankar(m.id,true)}<div class="tva"><input type="text" id="ln-${m.id}" placeholder="Namn, till exempel Beato lektion 12" aria-label="Länkens namn"><input type="url" id="lu-${m.id}" placeholder="https://" aria-label="Länkens adress" autocapitalize="off"></div><div>${kn('lankny','Lägg till länk','',`data-id="${m.id}"`)}</div></div>
   ${p.logg.length?`<div><b>Historik</b>${loggLista(p.logg.slice(-8).reverse().map(q=>({...q,not:(visaDag(q.d)+(q.not?': '+q.not:''))})))}</div>`:''}</div></details>`}
 
+let tv={lid:null,q:null}; // öppen lektion eller pågående prov
+const tRef=t=>`Beato Book 4.0, sidan ${t.sid}. Interaktiva kursen, lektion ${t.lek}.`;
+function vTeori(){if(tv.q)return tv.q.klar?vProvKlart():vProv();if(tv.lid)return vLektion(tT(tv.lid));
+  const n=teoriNasta(),d=dag(),mix=TEORI.filter(t=>tL(t.id).logg.length||tL(t.id).behar).length;
+  return`<div class="rad mellan"><h1>Teori</h1><span class="dim">${TEORI.filter(t=>tKlar(t.id)).length} av ${TEORI.length} lektioner klara</span></div>
+  <section class="kort">${n?`<span class="dim">Nästa teoripass, cirka 10 min</span><h2>${esc(n.namn)}</h2><p>${tText(n.id)}</p><div class="rad">${tDags(n.id,d)?kn('tprov','Starta provet','pri stor',`data-id="${n.id}"`)+kn('tl','Läs först','stor',`data-id="${n.id}"`):kn('tl','Öppna lektionen','pri stor',`data-id="${n.id}"`)+kn('tprov','Testa mig direkt','stor',`data-id="${n.id}"`)}</div>`:'<h2>Alla lektioner är klara</h2><p>Repetitionen kommer tillbaka av sig själv. Fortsätt med fördjupningen längre ner.</p>'}
+  ${mix>1?`<div>${kn('tprov','Blandat prov på det du läst','','data-id="mix"')}</div>`:''}</section>
+  ${Object.keys(TSTEG).map(s=>`<section class="kort"><h2>${TSTEG[s]}</h2><div class="lista">${TEORI.filter(t=>t.steg==s).map(t=>`<div class="post"><div><b>${tKlar(t.id)?'✓ ':''}${esc(t.namn)}</b><br><span class="liten ${tDags(t.id,d)?'varn':'dim'}">${tText(t.id)}</span></div>${kn('tl','Öppna','',`data-id="${t.id}" aria-label="Öppna ${esc(t.namn)}"`)}</div>`).join('')}</div></section>`).join('')}
+  <section class="kort"><h2>Fördjupning i din Beato-kurs</h2><p class="dim">Här hänvisar appen till boken och kursen. Bocka av när du har arbetat igenom ett område.</p><div class="lista">${FORDJUP.map(f=>`<div class="post"><div><b>${esc(f.namn)}</b><br><span class="dim liten">${esc(f.nar)}<br>${tRef(f)}</span></div>${kn('tford',S.fordjup[f.id]?'✓ Klar':'Klar','',`data-id="${f.id}" aria-pressed="${!!S.fordjup[f.id]}" aria-label="${esc(f.namn)} klar"`)}</div>`).join('')}</div></section>`}
+function vLektion(t){const p=tL(t.id),m=t.mom&&M(t.mom);
+  return`<div class="rad mellan"><h1>${esc(t.namn)}</h1>${kn('tlista','Alla lektioner')}</div><p class="dim">${TSTEG[t.steg]}. ${tText(t.id)}</p>
+  <section class="kort teori">${t.text.map(x=>`<p>${esc(x)}</p>`).join('')}<div class="ttab"><table><tbody>${t.rutor().map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+  <section class="kort teori"><h2>Gör det på instrumentet</h2>${t.spela.map(x=>`<p>${esc(x)}</p>`).join('')}${m?`<p class="dim">Hör ihop med övningen ${esc(m.namn)}.</p>`:''}</section>
+  <section class="kort"><h2>Testa dig</h2><p>${T_ANTAL} frågor. ${T_KRAV} rätt ger godkänt, och ett omprov en annan dag säkrar lektionen.</p><div class="rad">${kn('tprov','Starta provet','pri stor',`data-id="${t.id}"`)}${kn('tbehar',p.behar?'Ta med igen':'Kan redan','stor',`data-id="${t.id}" aria-pressed="${!!p.behar}"`)}</div>
+  ${p.logg.length?`<p class="dim">Senaste resultat: ${p.logg.slice(-5).reverse().map(l=>`${l.ratt} av ${T_ANTAL} (${visaDag(l.d)})`).join(', ')}</p>`:''}<p class="liten dim">Läs mer: ${tRef(t)}</p>
+  <label class="f">Anteckning<textarea data-n="tnot" data-id="${t.id}">${esc(p.not)}</textarea></label></section>`}
+function vProv(){const q=tv.q,f=q.fr[q.ix],sv=q.svar!==null;
+  return`<div class="rad mellan"><span class="dim">${q.lid==='mix'?'Blandat prov':esc(tT(q.lid).namn)}, fråga ${q.ix+1} av ${q.fr.length}</span>${kn('tavbryt','Avbryt')}</div>
+  <section class="kort"><h1 class="tq">${esc(f.q)}</h1><div class="talt">${f.alt.map((a,i)=>`<button class="kn stor${sv&&i===f.ratt?' ratt':sv&&i===q.svar?' felval':''}" data-a="tsvar" data-i="${i}" ${sv?'disabled':''}>${sv&&i===f.ratt?'✓ ':sv&&i===q.svar?'✗ ':''}${esc(a)}</button>`).join('')}</div>
+  ${sv?`<div class="not" role="status"><b class="${q.svar===f.ratt?'ok':'varn'}">${q.svar===f.ratt?'Rätt':'Inte riktigt'}</b><p>${esc(f.f)}</p></div><div>${kn('tnasta',q.ix+1<q.fr.length?'Nästa fråga':'Se resultatet','pri stor')}</div>`:''}</section>`}
+function vProvKlart(){const q=tv.q,mix=q.lid==='mix';
+  return`<h1>${q.ratt} av ${q.fr.length} rätt</h1><section class="kort"><h2>${mix?'Blandat prov':esc(tT(q.lid).namn)}</h2><p>${mix?'Blandade prov är ren repetition och ändrar inte lektionernas status.':q.ratt>=T_KRAV?tText(q.lid):`Inte godkänt än. Du behöver ${T_KRAV} rätt. Läs igenom det du missade och försök igen.`}</p>
+  <div class="rad">${mix?'':q.ratt>=T_KRAV?'':kn('tprov','Försök igen','pri stor',`data-id="${q.lid}"`)}${mix?'':kn('tl','Till lektionen','stor',`data-id="${q.lid}"`)}${kn('tlista','Alla lektioner','stor')}</div></section>
+  ${q.fel.length?`<section class="kort"><h2>Att repetera</h2><div class="lista">${q.fel.map(f=>`<div><b>${esc(f.q)}</b><br>Rätt svar: ${esc(f.alt[f.ratt])}<br><span class="dim liten">${esc(f.f)}</span></div>`).join('')}</div></section>`:''}`}
+
 function vMer(){const i=S.inst;let ang=false;try{ang=!!localStorage.getItem(FORE)}catch{}
   return`<h1>Mer</h1><section class="kort"><h2>Backup</h2><p>${S.backup?'Senast sparad '+visaDag(S.backup)+'.':'Ingen backup sparad än.'} Filen innehåller logg, nivåer, anteckningar och inställningar.</p>
   <div class="rad">${kn('export','Spara backup','pri stor')}${kn('dela','Dela till Filer','stor')}<label class="kn stor">Återställ från fil<input type="file" id="fil" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>${ang?kn('angra','Ångra senaste återställning','tunn'):''}</div>
@@ -763,7 +958,7 @@ function vMer(){const i=S.inst;let ang=false;try{ang=!!localStorage.getItem(FORE
   <p>Ett moment är säkrat när det håller på ett omtest en annan dag. Sedan kommer det tillbaka efter ${i.intervall.join(', ')} dagar.</p></section>
   <section class="kort"><h2>Varför så här?</h2><ul style="display:grid;gap:8px"><li><b>Rätta fel direkt.</b> I en studie på 17 pianister förklarade hanteringen av fel mer än övningstid och antal repetitioner.</li><li><b>Växla mellan övningar.</b> Har stöd, men musikstudierna är små och resultaten blandade.</li><li><b>Testa om en annan dag.</b> Spridd träning har bra stöd i motorisk inlärning, mindre i just musik.</li><li><b>Tempohöjning.</b> Vi hittade ingen studie som avgör vilket som är bäst på gitarr, så stegen går att ändra.</li></ul><p class="liten dim">Mer att läsa: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4989027/" target="_blank" rel="noopener" style="color:inherit">Carter och Grahn 2016</a>, <a href="https://cml.music.utexas.edu/online-resources/intelligent-music-practice" target="_blank" rel="noopener" style="color:inherit">University of Texas om övning</a>.</p></section>`}
 
-function rita(topp){const v={idag:vIdag,pass:vPass,moment:vMoment,mer:vMer,klart:vKlart}[vy];$('main').innerHTML=v();
+function rita(topp){const v={idag:vIdag,pass:vPass,moment:vMoment,mer:vMer,klart:vKlart,teori:vTeori}[vy];$('main').innerHTML=v();
   document.querySelectorAll('nav .kn').forEach(b=>b.dataset.v===vy?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(topp)scrollTo(0,0);metroUI();tick()}
 function tick(){const a=A(),k=$('#klocka');if(!a||!k)return;const t=fasTid(a),fk=fasMin(a)*60-t;let v=fk,u=a.fas===1?'Instrumentbyte':'Logg';
@@ -788,7 +983,12 @@ function nyaByten(){if(S.byten.nr!==S.pass.length)S.byten={nr:S.pass.length,map:
 function bytPlan(id,ny){nyaByten();const k=Object.keys(S.byten.map).find(x=>S.byten.map[x]===id);S.byten.map[k||id]=ny;spara()}
 
 const H={
- vy:e=>{vy=e.v;rita(true)},gapass:()=>{vy='pass';rita(true)},forbered:()=>{vy='pass';rita(true)},
+ vy:e=>{vy=e.v;rita(true)},
+ tl:e=>{vy='teori';tv={lid:e.id,q:null};rita(true)},tlista:()=>{tv={lid:null,q:null};rita(true)},tavbryt:()=>{tv.q=null;rita(true)},
+ tprov:e=>{vy='teori';tv={lid:e.id==='mix'?null:e.id,q:{lid:e.id,fr:byggProv(e.id),ix:0,svar:null,ratt:0,fel:[],klar:false}};rita(true)},
+ tsvar:e=>{const q=tv.q;if(!q||q.svar!==null)return;q.svar=+e.i;const f=q.fr[q.ix];if(q.svar===f.ratt)q.ratt++;else q.fel.push(f);rita()},
+ tnasta:()=>{const q=tv.q;if(!q||q.svar===null)return;if(q.ix+1<q.fr.length){q.ix++;q.svar=null}else{q.klar=true;if(q.lid!=='mix')teoriUtfall(q.lid,q.ratt,dag());spara()}rita(true)},
+ tbehar:e=>{const p=tP(e.id);p.behar=!p.behar;spara();rita()},tford:e=>{if(S.fordjup[e.id])delete S.fordjup[e.id];else S.fordjup[e.id]=true;spara();rita()},gapass:()=>{vy='pass';rita(true)},forbered:()=>{vy='pass';rita(true)},
  starta:()=>{ljud();startaPass()},paus:()=>{ljud();pausa()},nastafas:()=>nastaFas(),klar:()=>klarPass(),
  mstart:()=>T.pa?stoppa():starta(),tapp,bpmned:()=>andraBpm(S.metro.bpm-1),bpmupp:()=>andraBpm(S.metro.bpm+1),
  las:e=>{if(lasAktivt()===e.i)return;S.inst.las={instr:e.i,till:plusDag(dag(),56)};spara();rita()},lasupp:()=>{S.inst.las=null;spara();rita()},
@@ -831,7 +1031,7 @@ function fil(){const d=dag();return new File([JSON.stringify({...S,backup:d},nul
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)H[b.dataset.a]?.(b.dataset)});
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(!k)return;if(e.target.open){oppna.add(k);oppna.delete('-'+k)}else{oppna.delete(k);oppna.add('-'+k)}},true);
 document.addEventListener('input',e=>{const t=e.target,n=t.dataset?.n;
-  if(n==='egen'){nuIt(A()).namn=t.value;spara()}else if(n==='itnot'){const it=nuIt(A());it.ut.not=t.value;spara()}else if(n==='passnot'){A().not=t.value;spara()}else if(n==='mnot'){P(t.dataset.id).not=t.value;spara()}else if(n==='mal'){S.mal[t.dataset.i]=t.value;spara()}});
+  if(n==='egen'){nuIt(A()).namn=t.value;spara()}else if(n==='itnot'){const it=nuIt(A());it.ut.not=t.value;spara()}else if(n==='passnot'){A().not=t.value;spara()}else if(n==='tnot'){tP(t.dataset.id).not=t.value;spara()}else if(n==='mnot'){P(t.dataset.id).not=t.value;spara()}else if(n==='mal'){S.mal[t.dataset.i]=t.value;spara()}});
 document.addEventListener('change',async e=>{const t=e.target,n=t.dataset?.n;
   if(t.id==='lage'){S.metro.lage=t.value;spara()}
   else if(t.id==='fil'&&t.files[0]){try{vantande=tvatta(JSON.parse(await t.files[0].text()));const p=vantande.pass;dialog(`<h2>Återställ backup?</h2><p>Filen innehåller ${p.length} pass${p.length?`, senast ${visaDag(p[p.length-1].datum)}`:''}, och nivåer för ${Object.keys(vantande.fard).length} färdigheter.</p><p>Den ersätter det som finns i appen nu (${S.pass.length} pass). Du kan ångra under Mer.</p><div class="rad">${kn('importera','Återställ','pri')}${kn('stang','Avbryt')}</div>`)}catch(x){toast(x instanceof SyntaxError?'Filen gick inte att läsa.':x.message)}t.value=''}
