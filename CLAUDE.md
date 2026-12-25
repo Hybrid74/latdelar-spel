@@ -52,6 +52,11 @@ ingen kod med `index.html`. Reglerna ovan (Chromebook-layout, ljud av osv.) gäl
   nästa steg, `utfall()` sparar det. Omtestets nästa steg ska synas i nästa passförslag (`folj`).
 - Ackordmoment med `foljd:1` bedöms som hel följd: flyt, jämn rytm, byten.
 - Startprofilen läggs in **en gång** (`S.profil`), fyller bara tomma fält och är preliminär (`S.prel`).
+- **Övningens tempo (`it.bpm`) är alltid samma tal som metronomen.** All tempoändring går genom
+  `andraBpm()`, som också nollställer bedömningen. Omtestets krav ligger i `it.plan`: spelas det
+  långsammare får momentet aldrig säkras (`underTest`), och inte heller med brister (`brister`).
+- **"Behärskar redan" respekteras alltid** (`bort`). När tillämpningarna är slut ger `reserv()` en
+  svårare teknikövning och i sista hand en egen tillämpning (`typ:'egen'`), alltid sist i blocket.
 - `spara(true)` används i bakgrunden och får aldrig skriva över en annan fliks ändringar.
 - All data ligger i localStorage-nyckeln `ovning_v1`. Allt som läses in går genom `tvatta()`:
   lägg till nya fält där, annars försvinner de vid omladdning och import.
@@ -60,3 +65,5 @@ ingen kod med `index.html`. Reglerna ovan (Chromebook-layout, ljud av osv.) gäl
 - Låttempon med `cirka:1` är ungefärliga och ska stämmas av av användaren.
 - Tabbarnas toner ska ligga i den skala som anges i `tab.sk`. Kontrollera vid ändring.
 - Väntar till efter provpassen: greppbräda, låtsegment, uppspelning av övningar, statistik.
+- **Kör testerna före varje leverans:** `node --test tester/ovning.test.js tester/slump.test.js`
+  (kräver bara Node). `tester/backup-v1.2.json` är påhittad data och ska fortsätta gå att läsa in.
