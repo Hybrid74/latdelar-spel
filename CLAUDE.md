@@ -48,6 +48,8 @@ ingen kod med `index.html`. Reglerna ovan (Chromebook-layout, ljud av osv.) gäl
 - Vyer: Idag, Pass, Moment, Teori, Mer. Innehållet ligger i `FARD`, `MOMENT`, `DELMAL`, `TEORI` och `FORDJUP`.
 - **Teorin är egna texter.** Danne äger The Beato Book, men den är upphovsrättsskyddad och repot är
   publikt: hänvisa till sida och lektion, kopiera aldrig text, tabeller eller diagram därifrån.
+- Samma sak gäller PDF:en *3 Things To Practice*: övningarna om femmor och spridda treklanger är egna och
+  hänvisar bara till takter (`kurs`). Nya moment läggs sist i `MOMENT`, så att befintliga pass inte ändras.
 - Teorifrågornas svar räknas ut med `ton()`, `FORMEL` och `SKAL`, aldrig för hand. Två svar som klingar
   likadant får inte finnas i samma fråga (`klang`), utom i lektionen om enharmonik.
 - Teoripassen ligger utanför 60-minuterspasset och får inte ändra ett pågående pass.

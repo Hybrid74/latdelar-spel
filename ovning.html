@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#12110f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Övning v1.3 – gitarr, bas och trummor</title>
+<title>Övning v1.4 – gitarr, bas och trummor</title>
 <style>
 /* Personlig övningsapp. En självbärande fil: inga externa filer, ingen server.
    Fristående från elevspelet i index.html. */
@@ -116,6 +116,8 @@ const FARD=[
  {id:'g-tap',instr:'gitarr',namn:'Tapping',prov:'Tappa band 12, dra av till 5 och hamra 8 på ljusa E-strängen. Trioler i 70 BPM, fyra takter.',krav:['Alla tre toner är lika starka','Triolerna är jämna','Övriga strängar är tysta']},
  {id:'g-skala',instr:'gitarr',namn:'Skalor och måltoner på halsen',prov:'Välj ackordet D7. Hitta alla F# (3:an) och C (b7:an) mellan band 0 och 12, utan att räkna dig fram.',krav:['Du hittar tonerna inom ett par sekunder','Du klarar det på alla strängar','Du kan börja en fras på dem']},
  {id:'g-ack',instr:'gitarr',namn:'Ackordföljder med flyt',prov:'Kompa hela följden Gm7 – C9 – Fmaj7, en takt var, i 80 BPM. Åtta varv utan stopp.',krav:['Du kommer igenom alla varv utan att stanna','Rytmen är jämn genom varje byte','Bytena är smidiga och ackorden klingar']},
+ {id:'g-rytm',instr:'gitarr',namn:'Femmor och jämn underdelning',prov:'Spela fem jämna toner per slag på en enda ton. 60 BPM, åtta takter. Tänk stavelserna u-ni-ver-si-tet.',krav:['De fem tonerna är lika långa','Du landar på varje slag','Du skyndar inte de sista tonerna']},
+ {id:'g-spridd',instr:'gitarr',namn:'Spridda treklanger',prov:'Spela G, C och D som spridda treklanger: grundton, kvint och sedan ters en oktav upp. En ton i taget, trioler i 60 BPM.',krav:['Alla tre tonerna är rena','Du hittar nästa grepp i tid','Överhoppade strängar är tysta']},
 
  {id:'b-puls',instr:'bas',namn:'Puls och växlande fingrar',prov:'Spela raka åttondelar på A i 100 BPM i två minuter med växlande pek- och långfinger.',krav:['Tempot håller hela vägen','Pek- och långfinger låter lika','Handen är avspänd']},
  {id:'b-damp',instr:'bas',namn:'Dämpning och tonlängd',prov:'Spela fjärdedelar på A där varje ton är exakt en åttondel lång, tystnad däremellan. 90 BPM.',krav:['Tonen slutar lika tydligt som den börjar','Lösa strängar är tysta','Pulsen håller i tystnaden']},
@@ -341,6 +343,38 @@ const MOMENT=[
 {id:'t16',f:'t-hand',n:2,typ:'till',namn:'Jump: håll ihop med inspelningen',bpm:130,cirka:1,kv:['tajming','dynamik'],
  spela:['Välj åtta takter och kompa enkelt till inspelningen.','Spela in med Quick Rec på TD-9 och lyssna.'],
  krav:['Du ligger ihop med virveln på inspelningen','Du hör själv vad som ska bli bättre'],latt:'Bara fot och virvel.',svar:'Lägg till ett fill på två slag före nästa del.'},
+/* ---------- FEMMOR OCH SPRIDDA TREKLANGER ----------
+   Egna övningar. kurs hänvisar till takter i Dannes PDF, vars noter inte får kopieras hit. */
+{id:'g24',f:'g-rytm',n:1,typ:'teknik',namn:'Fem jämna toner per slag',bpm:80,kv:['tajming','flyt'],
+ spela:['Tänk u-ni-ver-si-tet, en stavelse per ton. Slaget är alltid u.','Växelslag: varannan etta blir ett uppslag. Låt den vara lika tydlig.'],
+ tab:{st:5,s:'3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7 3.7',sk:['A','mollpent']},
+ krav:['Alla fem är lika långa','Uppslag på slaget låter som nedslag'],latt:'Välj klickläget Kvintoler, så hörs alla fem.',svar:'Växla en takt sextondelar och en takt femmor.',kurs:'3 Things To Practice, takt 1–4'},
+{id:'g25',f:'g-rytm',n:2,typ:'teknik',namn:'Femmor som vänder i pentatoniken',bpm:90,kv:['tajming','renhet','flyt'],
+ spela:['Varje femma går upp och vänder. Nästa börjar en ton högre i skalan.','Spela figuren baklänges på vägen ner.'],
+ tab:{st:5,s:'3.5 3.7 2.5 3.7 3.5 3.7 2.5 2.8 2.5 3.7 2.5 2.8 1.5 2.8 2.5 2.8 1.5 1.8 1.5 2.8',sk:['A','mollpent']},
+ krav:['Första tonen i varje femma ligger på slaget','Strängbytena stör inte jämnheten'],latt:'En femma, sedan ett slags vila.',svar:'Klick bara på ettan.',kurs:'3 Things To Practice, takt 1–4'},
+{id:'g26',f:'g-rytm',n:3,typ:'teknik',namn:'Femmor genom Am7 och D',bpm:90,kv:['tajming','renhet','flyt'],
+ spela:['Första halvan beskriver Am7, andra halvan D över samma läge.','Lyssna efter F#, som ger den doriska färgen.'],
+ tab:{st:5,s:'4.7 3.5 2.5 2.8 1.5 1.8 1.5 2.8 2.5 3.5 4.7 3.7 2.5 2.7 1.5 1.7 1.5 2.7 2.5 3.7',sk:['A','dorisk']},
+ krav:['Ackordbytet hörs i linjen','Femmorna är jämna genom strängbytena'],latt:'Bara första halvan.',svar:'Flytta figuren till Bm7 och E utan att stanna.',kurs:'3 Things To Practice, takt 9–12'},
+{id:'g27',f:'g-rytm',n:2,typ:'till',namn:'Beatos arpeggion i femmor, en takt i taget',bpm:120,kv:['tajming','renhet','flyt'],
+ spela:['Öppna din PDF. Välj en takt ur Bb7 (takt 5–8) eller Bm11 (takt 9–12).','Loopa takten, och lägg sedan till första tonen i nästa.'],
+ krav:['Femmorna är jämna mot klicket','Bågarna i noterna spelas som legato'],latt:'Ett slag i taget.',svar:'Hela fyrtaktsfrasen utan stopp.',kurs:'3 Things To Practice, takt 5–12'},
+{id:'g28',f:'g-spridd',n:1,typ:'teknik',namn:'Spridda G, C och D',bpm:80,kv:['renhet','flyt'],
+ spela:['Grundton på mörka E, kvint på A och ters på G-strängen. D-strängen hoppas över.','Spela en ton i taget och låt dem klinga ihop.'],
+ tab:{st:3,s:'6.3 5.5 3.4 6.8 5.10 3.9 6.10 5.12 3.11 6.3 5.5 3.4',sk:['G','dur']},
+ krav:['D-strängen är tyst','Greppet flyttas utan hål'],latt:'Bara G och C, fyra gånger var.',svar:'Plocka tonerna samtidigt med hybrid picking.',kurs:'3 Things To Practice, takt 13–16'},
+{id:'g29',f:'g-spridd',n:2,typ:'teknik',namn:'Spridda treklanger genom G-dur',bpm:90,kv:['renhet','flyt','tajming'],
+ spela:['G – Am – Bm – C – D – Em – F#dim – G, en triol per ackord.','Säg ackordets namn när du slår grundtonen.'],
+ tab:{st:3,s:'6.3 5.5 3.4 6.5 5.7 3.5 6.7 5.9 3.7 6.8 5.10 3.9 6.10 5.12 3.11 6.12 5.14 3.12 6.14 5.15 3.14 6.15 5.17 3.16',sk:['G','dur']},
+ krav:['Dur och moll hörs tydligt på tersen','Positionsbytena hörs inte'],latt:'Bara de fyra första ackorden.',svar:'Gå i terser: G – Bm – Am – C och vidare.',kurs:'3 Things To Practice, takt 23–28'},
+{id:'g30',f:'g-spridd',n:3,typ:'teknik',namn:'Spridda omvändningar uppifrån och ner',bpm:90,kv:['renhet','flyt'],
+ spela:['Alla fyra figurerna är G-dur, med olika ton i basen: D, B, G, B.','Börja på ljusaste tonen och landa i basen.'],
+ tab:{st:3,s:'2.8 4.9 6.10 3.7 4.5 6.7 3.4 5.5 6.3 3.7 4.5 6.7',sk:['G','dur']},
+ krav:['Du vet vilken ackordton som ligger i basen','Inga överhoppade strängar klingar'],latt:'Två figurer i taget.',svar:'Gör samma sak med C-dur och växla mellan dem.',kurs:'3 Things To Practice, takt 19–22'},
+{id:'g31',f:'g-spridd',n:2,typ:'till',namn:'Spridda treklanger i en låt du kompar',kv:['flyt','renhet','byten'],
+ spela:['Ta fyra ackord ur Let It Be eller No Woman No Cry och spela dem som spridda treklanger.','Välj omvändningar så att basen rör sig så lite som möjligt.'],
+ krav:['Följden hålls ihop utan stopp','Bastonerna bildar en egen linje'],latt:'Två ackord, två takter var.',svar:'Växla mellan plockat komp och en kort melodi i toppen.',kurs:'3 Things To Practice, takt 21–22'},
 ];
 
 /* Delmål: klart när alla moment i "kräver" är säkrade (eller markerade som behärskade) */
@@ -349,6 +383,8 @@ const DELMAL=[
  {id:'dg2',instr:'gitarr',text:'Tapping och legato med jämn ton, två takter ur Jump',krav:['g7','g8','g18']},
  {id:'dg3',instr:'gitarr',text:'11, 13 och 9b5 i en ackordföljd utan stopp',krav:['g14','g15','g20']},
  {id:'dg4',instr:'gitarr',text:"Svåraste övergången i Livin' on a Prayer i måltempo",krav:['g6','g17']},
+ {id:'dg5',instr:'gitarr',text:'Jämna femmor i 90 BPM och en av Beatos arpeggiofraser',krav:['g24','g25','g27']},
+ {id:'dg6',instr:'gitarr',text:'Spridda treklanger genom hela durskalan och i en låt',krav:['g28','g29','g31']},
  {id:'db1',instr:'bas',text:'Stadig puls genom tysta takter och hela With or Without You',krav:['b1','b2','b13']},
  {id:'db2',instr:'bas',text:'Positionsbyten utan hål i pulsen',krav:['b7','b8','b14']},
  {id:'db3',instr:'bas',text:'Fingrar, plektrum, raking och slap i användbart skick',krav:['b10','b11','b12']},
@@ -560,7 +596,7 @@ function tvatta(r){
 function url(u){try{const x=new URL(/^[a-z]+:/i.test(u)?u:'https://'+u);return['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}}
 
 const ATG=['omtest','hoj','sakra','svar','normal','igen','sank','rikta','latt'];
-const LAGEN={alla:'Klick på alla slag',tva:'Klick på 2 och 4',ett:'Klick på ettan',tyst:'2 takter på, 2 av',atton:'Åttondelar',triol:'Trioler',sexton:'Sextondelar'};
+const LAGEN={alla:'Klick på alla slag',tva:'Klick på 2 och 4',ett:'Klick på ettan',tyst:'2 takter på, 2 av',atton:'Åttondelar',triol:'Trioler',kvintol:'Kvintoler',sexton:'Sextondelar'};
 let S,senast=null; // senast = det den här fliken själv skrev eller läste
 try{const r=localStorage.getItem(NYCKEL);senast=r;S=r?tvatta(JSON.parse(r)):grund()}catch(e){try{localStorage.setItem(NYCKEL+'_trasig',localStorage.getItem(NYCKEL)||'')}catch{}S=grund();setTimeout(()=>toast('Sparad data gick inte att läsa. Återställ från backup.'),300)}
 let sparVarn=false;
@@ -785,7 +821,7 @@ function schema(){const c=T.ctx;if(c.state!=='running'){T.nast=c.currentTime+.08
   while(T.nast<c.currentTime+.12){const n=T.slag%4,takt=Math.floor(T.slag/4),sp=60/S.metro.bpm,l=S.metro.lage;
     const hors=l==='tva'?n%2===1:l==='ett'?n===0:l==='tyst'?takt%4<2:true;
     if(hors)klick(T.nast,n===0?1500:1000,n===0?.7:.45);
-    const u={atton:2,triol:3,sexton:4}[l];if(u)for(let k=1;k<u;k++)klick(T.nast+sp*k/u,700,.16);
+    const u={atton:2,triol:3,sexton:4,kvintol:5}[l];if(u)for(let k=1;k<u;k++)klick(T.nast+sp*k/u,700,.16);
     const vid=(T.nast-c.currentTime)*1000;setTimeout(()=>{if(T.pa)document.querySelectorAll('.lampor i').forEach((e,i)=>e.classList.toggle('pa',i===n))},vid);
     T.slag++;T.nast+=sp}}
 function starta(){const c=ljud();if(!c){toast('Webbläsaren saknar stöd för ljud.');return}T.pa=true;T.brots=false;T.slag=0;T.nast=c.currentTime+.08;clearInterval(T.id);T.id=setInterval(schema,25);metroUI()}
