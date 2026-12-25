@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Övning v1.0 – gitarr, bas och trummor</title>
+<style>
+/* Personlig övningsapp. En självbärande fil: inga externa filer, ingen server.
+   Fristående från elevspelet i index.html. */
+:root{color-scheme:dark;--bg:#12110f;--yta:#1b1a17;--yta2:#26241f;--linje:#3a372f;--text:#f6f0e2;--dim:#b9b1a0;
+--accent:#ffb52e;--pa:#1a1200;--ok:#6fd58a;--varn:#ff9470;--gitarr:#e76624;--bas:#d28e05;--trummor:#338ced;
+--rub:"Avenir Next Condensed","DIN Condensed","Roboto Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(170px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--rub);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:44px}h2{font-size:30px}h3{font-size:23px}
+p{margin:0}ul{margin:0;padding-left:1.2em}
+main{max-width:1180px;margin:0 auto;padding:24px 20px;display:grid;gap:24px}
+.kort{background:var(--yta);border:1px solid var(--linje);border-radius:14px;padding:20px;display:grid;gap:14px;align-content:start;min-width:0}
+.rad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mellan{justify-content:space-between}
+.tva{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.dim{color:var(--dim)}.liten{font-size:16px}.ok{color:var(--ok)}.varn{color:var(--varn)}
+.kn{min-height:52px;padding:10px 20px;border-radius:12px;border:1px solid var(--linje);background:var(--yta2);font-weight:600;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.kn:disabled{opacity:.45;cursor:default}
+.kn.pri{background:var(--accent);border-color:var(--accent);color:var(--pa)}
+.kn.stor{min-height:68px;font-size:22px;padding:12px 28px}
+.kn[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.kn.tunn{background:none}
+.fält,input[type=text],input[type=url],input[type=number],input[type=date],select,textarea{width:100%;min-height:52px;background:var(--bg);border:1px solid #6b6557;border-radius:10px;padding:10px 14px}
+textarea{min-height:84px;resize:vertical}
+label.f{display:grid;gap:6px;font-size:16px;color:var(--dim)}label.f>*{color:var(--text);font-size:18px}
+.instr{display:inline-flex;align-items:center;gap:8px;font-weight:600}.instr::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--k)}
+.i-gitarr{--k:var(--gitarr)}.i-bas{--k:var(--bas)}.i-trummor{--k:var(--trummor)}
+.lista{display:grid;gap:0}.lista>*{border-top:1px solid var(--linje);padding:14px 0}.lista>*:first-child{border-top:0;padding-top:0}
+.post{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.min{font-family:var(--rub);font-size:22px;color:var(--dim);white-space:nowrap}
+.tab{overflow-x:auto;background:var(--bg);border-radius:10px;padding:14px;margin:0;font:600 19px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.grepp{display:flex;flex-wrap:wrap;gap:10px}.grepp div{background:var(--bg);border-radius:10px;padding:10px 16px;font:600 20px ui-monospace,Menlo,monospace}.grepp b{display:block;font-family:var(--rub);font-size:20px;color:var(--accent)}
+.stapel{height:10px;border-radius:5px;background:var(--yta2);overflow:hidden}.stapel i{display:block;height:100%;background:var(--accent)}
+.tre{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.kvarblock2{display:none}
+/* pass */
+.pass{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 330px;align-items:start}
+.sida{position:sticky;top:12px;display:grid;gap:14px}
+.klocka{font-family:var(--rub);font-size:112px;line-height:.95;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+.klocka.slut{color:var(--varn)}.klocka.paus{color:var(--dim)}
+.ovn h1{font-size:50px}.ovn .spela{font-size:23px;line-height:1.42;padding-left:1.2em;display:grid;gap:8px}
+.mal{border:2px solid var(--accent);border-radius:12px;padding:16px 18px}.mal ul{font-size:25px;line-height:1.35;font-weight:600;display:grid;gap:6px}
+.steg{display:flex;gap:6px}.steg i{flex:var(--v);height:8px;border-radius:4px;background:var(--yta2)}.steg i.gjord{background:var(--dim)}.steg i.nu{background:var(--accent)}
+.val{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.val .kn{padding:10px 6px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}.kv .val .kn{min-height:48px;font-size:16px}
+.not{background:var(--yta2);border-radius:12px;padding:14px 18px;display:grid;gap:10px}
+/* fast fot */
+.fot{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--yta);border-top:1px solid var(--linje);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.fot>div,.fot nav{max-width:1180px;margin:0 auto}
+.metro{display:flex;gap:8px;align-items:center;justify-content:center;padding-bottom:8px}
+.metro .kn{padding:8px 14px}.metro #mstart{min-width:124px}
+.bpm{font-family:var(--rub);font-size:36px;font-weight:700;min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.metro select{width:auto;max-width:190px}
+.lampor{display:flex;gap:6px}.lampor i{width:16px;height:16px;border-radius:50%;background:var(--yta2);border:1px solid #6b6557}.lampor i.pa{background:var(--accent);border-color:var(--accent)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav .kn{background:none;border-color:transparent}nav .kn[aria-current=page]{background:var(--yta2);border-color:var(--linje);color:var(--accent)}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:14px 22px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw}
+dialog{background:var(--yta);color:var(--text);border:1px solid var(--linje);border-radius:16px;padding:22px;width:min(680px,94vw);max-height:86vh;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog>div{display:grid;gap:16px}
+details>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:600}
+summary::before{content:"▸";color:var(--accent)}details[open]>summary::before{content:"▾"}summary::-webkit-details-marker{display:none}
+.fard{display:grid;gap:10px}.niv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.niv .kn{padding:8px 4px;font-size:16px}
+@media(max-width:900px){.pass{grid-template-columns:minmax(0,1fr)}.sida{top:0;order:-1;z-index:3}.sida .kort{padding:12px 16px;grid-template-columns:auto 1fr;align-items:center}.klocka{font-size:76px}.ovn h1{font-size:40px}.kvarblock{display:none}.kvarblock2{display:flex}}
+@media(max-width:620px){body{font-size:17px;padding-bottom:calc(190px + env(safe-area-inset-bottom))}h1{font-size:36px}main{padding:16px 12px}.sida .kort{grid-template-columns:1fr}.klocka{font-size:60px}
+.metro{gap:4px;flex-wrap:wrap}.metro .kn{padding:6px 10px;min-height:48px}.metro #mstart{min-width:90px}.lampor{display:none}.metro select{max-width:220px}.niv{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:1fr}nav .kn{padding:8px 4px}.ovn .spela{font-size:20px}.mal ul{font-size:21px}}
+</style>
+</head>
+<body>
+<main></main>
+<footer class="fot">
+<div class="metro" role="group" aria-label="Metronom">
+<button class="kn pri" id="mstart" data-a="mstart">▶ Start</button>
+<div class="lampor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<button class="kn" data-a="bpmned" aria-label="Sänk tempot med 1">−</button><span class="bpm" id="bpm" aria-label="BPM">90</span><button class="kn" data-a="bpmupp" aria-label="Höj tempot med 1">+</button>
+<button class="kn" data-a="tapp">Tap</button>
+<select id="lage" aria-label="Klickläge"></select>
+</div>
+<nav aria-label="Vyer"><button class="kn" data-a="vy" data-v="idag">Idag</button><button class="kn" data-a="vy" data-v="pass">Pass</button><button class="kn" data-a="vy" data-v="moment">Moment</button><button class="kn" data-a="vy" data-v="mer">Mer</button></nav>
+</footer>
+<dialog></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+/* ============================================================
+   INNEHÅLL
+   Färdighetsnivåer: null = osäker, 1 = grund, 2 = på väg, 3 = trygg, 4 = behärskar
+   Tab: varje tecken i s är ett steg, "sträng.band" + ev. teknik.
+   Sträng 1 = ljusast. sk = skala/ackord som tonerna kontrolleras mot i testet.
+   Teknik: b = helton-bend, h = hammer-on, p = pull-off, ~ = vibrato, t = tapping, S = slap, O = pop
+   ============================================================ */
+const INSTR={gitarr:'Elgitarr',bas:'Bas',trummor:'Trummor'};
+const NIVA={1:'Grund',2:'På väg',3:'Trygg',4:'Behärskar'};
+const KVAL={tajming:'Tajming',renhet:'Renhet',dynamik:'Dynamik',flyt:'Flyt'};
+
+const FARD=[
+ {id:'g-fras',instr:'gitarr',namn:'Frasering, bends och vibrato',prov:'Spela ett eget solo på cirka 20 sekunder över en blues i A. Ta med två bends och en lång ton med vibrato. Spela gärna in.',krav:['Varje bend når rätt ton direkt','Vibratot är jämnt och hörs tydligt','Fraserna andas, det finns pauser']},
+ {id:'g-byte',instr:'gitarr',namn:'Snabba strängbyten och plektrum',prov:'Spela A-mollpentatonik upp och ner i läge 5 med strikt växelslag. Sextondelar i 80 BPM, två varv.',krav:['Alla anslag hörs lika starkt','Inga bitoner vid strängbyte','Du landar på ettan']},
+ {id:'g-leg',instr:'gitarr',namn:'Legato och tapping',prov:'Spela 5–7–8 på ljusa E-strängen med bara ett anslag per varv. Trioler i 80 BPM, åtta varv.',krav:['Hammer-ons och pull-offs är lika starka som anslaget','Triolerna är jämna','Övriga strängar är tysta']},
+ {id:'g-skala',instr:'gitarr',namn:'Skalor och måltoner på halsen',prov:'Välj ackordet D7. Hitta alla F# (3:an) och C (b7:an) mellan band 0 och 12, utan att räkna dig fram.',krav:['Du hittar tonerna inom ett par sekunder','Du klarar det på alla strängar','Du kan börja en fras på dem']},
+ {id:'g-ack',instr:'gitarr',namn:'Färgackord och flyt i byten',prov:'Kompa Gm7 – C9 – Fmaj7, en takt var, i 80 BPM. Åtta varv utan stopp.',krav:['Rytmen fortsätter genom varje byte','Alla ackordtoner klingar','Handen flyttar i god tid']},
+
+ {id:'b-puls',instr:'bas',namn:'Puls och växlande fingrar',prov:'Spela raka åttondelar på A i 100 BPM i två minuter med växlande pek- och långfinger.',krav:['Tempot håller hela vägen','Pek- och långfinger låter lika','Handen är avspänd']},
+ {id:'b-damp',instr:'bas',namn:'Dämpning och tonlängd',prov:'Spela fjärdedelar på A där varje ton är exakt en åttondel lång, tystnad däremellan. 90 BPM.',krav:['Tonen slutar lika tydligt som den börjar','Lösa strängar är tysta','Pulsen håller i tystnaden']},
+ {id:'b-pos',instr:'bas',namn:'Positionsbyten och basgångar',prov:'Spela åttondelar på grundtonerna D – A – B – G, en takt var, i 100 BPM. Lägg in minst ett byte av läge på halsen.',krav:['Inget hål i pulsen vid bytet','Tonen klingar ända fram till bytet','Du tittar inte ner varje gång']},
+ {id:'b-tekn',instr:'bas',namn:'Plektrum, raking och slap',prov:'Spela samma enkla basgång på tre sätt: fingrar, plektrum och slap. En minut per sätt.',krav:['Ljudet är jämnt inom varje teknik','Pulsen är densamma','Du kan byta teknik utan att stanna']},
+
+ {id:'t-komp',instr:'trummor',namn:'Grundkomp och hi-hat',prov:'Spela åttondelar på hi-hat, bastrumma på 1 och 3, virvel på 2 och 4. 90 BPM i en minut.',krav:['Hi-haten stannar aldrig upp','Bastrumma och hi-hat träffar samtidigt','Tempot håller']},
+ {id:'t-puls',instr:'trummor',namn:'Puls och tajming',prov:'Kompa i 90 BPM med klickläget "2 takter på, 2 av". Fyra varv.',krav:['Du är tillsammans med klicket när det kommer tillbaka','Du skyndar inte i tystnaden','Kroppen är lugn']},
+ {id:'t-fill',instr:'trummor',namn:'Fills och återgång till ettan',prov:'Spela tre takter komp och en takt valfritt fill. Fyra varv i 80 BPM.',krav:['Crash och bastrumma landar på ettan','Fillet håller samma tempo som kompet','Kompet är stadigt direkt efter']},
+ {id:'t-hand',instr:'trummor',namn:'Händer och rudiment',prov:'Spela sextondelar HVHV på virveln i 70 BPM i en minut. Byt sedan till HHVV.',krav:['Höger och vänster låter lika','Stockarna studsar fritt','Inget glapp vid bytet']},
+];
+
+/* typ: teknik eller till (tillämpning). bpm = måltempo, utelämnas när tempo inte är relevant */
+const MOMENT=[
+/* ---------- ELGITARR ---------- */
+{id:'g1',f:'g-fras',n:1,typ:'teknik',namn:'Bend mot referenston',bpm:80,kv:['renhet','tajming'],
+ spela:['Spela måltonen först, bend sedan upp till exakt samma ton.','Håll bendet en hel fjärdedel innan du släpper.'],
+ tab:{st:2,s:'3.9 - 3.7b - 2.10 - 2.8b - 3.9 - 3.7b - 1.5 - 2.10 -',sk:['A','mollpent']},
+ krav:['Bendet når tonen, varken under eller över','Du når tonen i tid, inte efteråt'],latt:'Bend bara en halvton: jämför med bandet bredvid.',svar:'Börja i uppbänt läge (pre-bend) och släpp ner.',kurs:'Beato Ear Training'},
+{id:'g2',f:'g-fras',n:2,typ:'teknik',namn:'Vibrato i puls',bpm:80,kv:['renhet','tajming','dynamik'],
+ spela:['Låt varje ton klinga två slag.','Gör vibratot som jämna åttondelar mot klicket.'],
+ tab:{st:1,s:'3.7~ - 3.5~ - 2.8~ - 2.5~ -',sk:['A','mollpent']},
+ krav:['Varje svängning är lika bred','Tonen återvänder till rätt tonhöjd'],latt:'Använd ringfingret med stöd av de andra fingrarna, bara på tonen D.',svar:'Bend först upp en helton och lägg vibratot på den bända tonen.',kurs:'Quick Lessons Pro Guitar'},
+{id:'g3',f:'g-fras',n:3,typ:'teknik',namn:'Dur och moll i samma fras',bpm:90,kv:['flyt','renhet','dynamik'],
+ spela:['Frasen blandar durtersen C# och molltersen C över A7.','Spela den, svara sedan med en egen fras på lika många slag.'],
+ tab:{st:2,s:'3.6 3.7 2.5 - 2.8 2.7 2.5 - 3.7 3.5 3.6 - 4.7~ - - -',sk:['A','durmoll']},
+ krav:['Man hör skillnad på C och C#','Din svarsfras slutar på en ackordton'],latt:'Spela bara första takten och upprepa den.',svar:'Flytta frasen till D7 när ackordet byter.',kurs:'Quick Lessons Pro Guitar'},
+{id:'g4',f:'g-byte',n:1,typ:'teknik',namn:'Växelslag på en sträng',bpm:90,kv:['renhet','tajming'],
+ spela:['Strikt ner–upp genom hela övningen.','Små plektrumrörelser, axel och underarm avspända.'],
+ tab:{st:4,s:'1.5 1.7 1.8 1.7 1.5 1.7 1.8 1.7 2.5 2.6 2.8 2.6 2.5 2.6 2.8 2.6',sk:['A','moll']},
+ krav:['Upp- och nedslag låter lika','Vänster och höger hand träffar samtidigt'],latt:'Spela bara den ljusa E-strängen.',svar:'Accentuera var tredje ton utan att tappa pulsen.',kurs:'Quick Lessons Pro Guitar'},
+{id:'g5',f:'g-byte',n:2,typ:'teknik',namn:'Strängbyten i pentatoniken',bpm:100,kv:['renhet','tajming','flyt'],
+ spela:['Två toner per sträng, strikt växelslag.','Dämpa strängen du lämnar med höger handflata eller vänster pekfinger.'],
+ tab:{st:4,s:'1.8 1.5 2.8 2.5 3.7 3.5 4.7 4.5 3.5 3.7 2.5 2.8 1.5 1.8 1.5 2.8',sk:['A','mollpent']},
+ krav:['Inga två strängar klingar ihop','Bytet hörs inte i rytmen'],latt:'Öva bara bytet mellan de två ljusaste strängarna.',svar:'Hoppa över en sträng: ljusa E till G, B till D.',kurs:'Scale Matrix'},
+{id:'g6',f:'g-byte',n:3,typ:'teknik',namn:'Korta fartryck',bpm:120,kv:['renhet','tajming'],
+ spela:['En lång ton, sedan fyra snabba. Slappna av i handen på den långa tonen.','Starta varje ryck precis på slaget.'],
+ tab:{st:4,s:'1.5 - - - 1.5 1.7 1.8 1.7 1.5 - - - 1.8 1.7 1.5 1.7',sk:['A','moll']},
+ krav:['Rycket är lika rent som den långa tonen','Handen spänner sig inte'],latt:'Två snabba toner i stället för fyra.',svar:'Åtta snabba toner över två strängar.',kurs:'Quick Lessons Pro Guitar'},
+{id:'g7',f:'g-leg',n:1,typ:'teknik',namn:'Hammer-on och pull-off, jämn styrka',bpm:80,kv:['renhet','tajming','dynamik'],
+ spela:['Ett anslag, sedan gör vänsterhanden resten.','Dra av fingret lite neråt så att pull-offen klingar.'],
+ tab:{st:3,s:'1.5 1.7h 1.8h 1.7p 1.5p 1.7h 1.8h 1.7p 1.5p 1.7h 1.8h 1.7p',sk:['A','moll']},
+ krav:['Alla toner är lika starka','Triolerna är jämna'],latt:'Bara två toner: 5 och 7.',svar:'Flytta mönstret till G-strängen, band 4, 5 och 7.',kurs:'Quick Lessons Pro Guitar'},
+{id:'g8',f:'g-leg',n:2,typ:'teknik',namn:'Tapping med tre toner',bpm:90,kv:['renhet','tajming','flyt'],
+ spela:['Tappa med höger lång- eller pekfinger på band 12, dra av till 5 och hamra 8.','Dämpa de mörka strängarna med höger handflata.'],
+ tab:{st:3,s:'1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 1.12t 1.5p 1.8h 1.13t 1.5p 1.8h 1.13t 1.5p 1.8h 1.13t 1.5p 1.8h 1.13t 1.5p 1.8h',sk:['A','moll']},
+ krav:['Tappade och hamrade toner är lika starka','Lösa strängar är tysta'],latt:'En tretonsgrupp i taget, vila ett slag emellan.',svar:'Byt sträng varje slag utan paus.',kurs:'Arpeggio Masterclass'},
+{id:'g9',f:'g-leg',n:3,typ:'teknik',namn:'Legatolöpning över strängarna',bpm:100,kv:['flyt','renhet','tajming'],
+ spela:['Tre toner per sträng i A-dorisk. Ett anslag per sträng.','Första tonen på varje sträng hamnar på slaget.'],
+ tab:{st:3,s:'3.4 3.5h 3.7h 2.5 2.7h 2.8h 1.5 1.7h 1.8h 1.7p 1.5p 2.8',sk:['A','dorisk']},
+ krav:['Strängbytet hörs inte','Löpningen skyndar inte'],latt:'Bara två strängar.',svar:'Lägg till en tappad ton högst upp.',kurs:'Scale Matrix'},
+{id:'g10',f:'g-skala',n:1,typ:'teknik',namn:'3:or och 7:or i bluesackorden',kv:['flyt','renhet'],
+ spela:['A7 har C# och G, D7 har F# och C, E7 har G# och D.','Säg tonens namn högt och spela den på alla strängar upp till band 12.','Byt ackord var åttonde takt.'],
+ krav:['Du hittar varje ton inom två sekunder','Du klarar alla sex strängarna'],latt:'Bara A7, bara de tre ljusaste strängarna.',svar:'Byt ackord varannan takt.',kurs:'Beato Book Interactive'},
+{id:'g11',f:'g-skala',n:2,typ:'teknik',namn:'Mixolydisk med landning på 3:an',bpm:90,kv:['flyt','tajming'],
+ spela:['A-mixolydisk: A B C# D E F# G.','Spela löpningen och landa på C# precis på slag 3 i andra takten.'],
+ tab:{st:2,s:'4.7 3.4 3.6 3.7 2.5 2.7 2.8 1.5 2.8 2.7 2.5 3.7 3.6~ - - -',sk:['A','mixo']},
+ krav:['Landningen är exakt på slaget','Du hör skalans färg (G, inte G#)'],latt:'Spela bara andra takten.',svar:'Improvisera vägen dit, men landa på samma ställe.',kurs:'Scale Matrix'},
+{id:'g12',f:'g-skala',n:3,typ:'teknik',namn:'Dorisk och mollharmonisk i House of the Rising Sun',kv:['flyt','renhet'],
+ spela:['Över Am, C och F: A-moll. Över D: A-dorisk (F#). Över E7: A-mollharmonisk (G#).','Improvisera ett varv och träffa F# på D och G# på E7.'],
+ krav:['F# och G# kommer på rätt ackord','Fraserna hänger ihop över bytena'],latt:'Spela bara F# på D och G# på E7, vila i övrigt.',svar:'Bygg en fras som går genom D–F–E7 utan paus.',kurs:'Scale Matrix'},
+{id:'g13',f:'g-ack',n:1,typ:'teknik',namn:'Byten utan stopp',bpm:90,kv:['flyt','tajming'],
+ spela:['Am7 – D9 – Gmaj7, en takt var, åttondelskomp.','Flytta handen på sista upptakten och låt höger hand fortsätta.'],
+ grepp:[['Am7','5x555x'],['D9','x5455x'],['Gmaj7','3x443x']],
+ krav:['Höger hand stannar aldrig','Första slaget i varje takt klingar rent'],latt:'Två takter per ackord.',svar:'Två slag per ackord.',kurs:'Beato Book Interactive'},
+{id:'g14',f:'g-ack',n:2,typ:'teknik',namn:'11-ackord som ersätter dominanten',bpm:90,kv:['flyt','renhet'],
+ spela:['Spela Gm7 – C11 – C9 – Fmaj7, en takt var.','C11 spelas här som Bb/C, alltså utan ters.'],
+ grepp:[['Gm7','3x333x'],['C11','x3333x'],['C9','x3233x'],['Fmaj7','1x221x']],
+ krav:['Du hör hur C11 löser upp sig till C9','Inga strängar tystnar vid bytet'],latt:'Växla bara mellan C11 och C9.',svar:'Flytta hela följden till G: Am7 – D11 – D9 – Gmaj7.',kurs:'Beato Book Interactive'},
+{id:'g15',f:'g-ack',n:3,typ:'teknik',namn:'Ackorden 13 och 9b5 i en II–V–I',bpm:90,kv:['flyt','renhet','tajming'],
+ spela:['Gm7 – C13 – C9b5 – Fmaj7, en takt var.','Lyssna på ljusaste tonen: A i C13 går ner till Gb i C9b5.'],
+ grepp:[['Gm7','3x333x'],['C13','x32335'],['C9b5','x32332'],['Fmaj7','1x221x']],
+ krav:['Alla toner i C13 och C9b5 klingar','Rytmen håller genom de svåra bytena'],latt:'Växla bara mellan C13 och C9b5 i halvt tempo.',svar:'Två slag per ackord, och flytta sedan följden till G.',kurs:'Beato Book Interactive'},
+{id:'g16',f:'g-fras',n:1,typ:'till',namn:'Johnny B. Goode: tätare och renare',bpm:168,cirka:1,kv:['tajming','renhet','flyt'],
+ spela:['Välj de fyra takter i introt eller solot som känns minst säkra.','Loopa dem, och spela sedan in i och ut ur dem med fyra takter komp på varje sida.'],
+ krav:['Dubbelgreppen klingar jämnt','Övergången till kompet är i tid'],latt:'Två takter i stället för fyra.',svar:'Spela hela introt i ett svep.',kurs:null},
+{id:'g17',f:'g-byte',n:2,typ:'till',namn:"Livin' on a Prayer: svåraste övergången",bpm:122,cirka:1,kv:['renhet','tajming','flyt'],
+ spela:['Välj två takter i solot ur din tab eller lektion.','Ta med sista tonen före och första tonen efter, så att själva övergången övas.'],
+ krav:['Bends når rätt ton','Övergången håller samma tempo som resten'],latt:'En takt i taget.',svar:'Fyra takter utan stopp.',kurs:null},
+{id:'g18',f:'g-leg',n:2,typ:'till',namn:'Jump: två takter ur solot',bpm:130,cirka:1,kv:['renhet','flyt','tajming'],
+ spela:['Välj två takter ur solot, gärna tappingdelen.','Spela långsamt med rätt rytm innan du höjer.'],
+ krav:['Tappade och hamrade toner är lika starka','Övriga strängar är tysta','Rytmen känns igen'],latt:'Ett slag i taget, vila emellan.',svar:'Koppla ihop två segment à två takter.',kurs:null},
+{id:'g19',f:'g-ack',n:1,typ:'till',namn:'Highway to Hell: tajt riff',bpm:116,cirka:1,kv:['tajming','dynamik'],
+ spela:['Spela versriffet och lägg all vikt på pauserna.','Dämpa helt med båda händerna när riffet är tyst.'],
+ krav:['Pauserna är knäpptysta','Riffet sitter med klicket på 2 och 4'],latt:'Loopa bara första takten.',svar:'Klick bara på ettan.',kurs:null},
+{id:'g20',f:'g-ack',n:3,typ:'till',namn:'Färgackord i en egen låt',kv:['flyt','dynamik'],
+ spela:['Ta åtta takter ur en låt du kan där ett dominantackord löser upp sig (till exempel C7 till F).','Byt ut dominanten mot 11, 13 eller 9b5 och kompa vidare utan stopp.'],
+ krav:['Melodin krockar inte med ackordet','Rytmen håller i bytet'],latt:'Byt ut ett enda ackord, på ett ställe.',svar:'Använd två olika färger på samma dominant: först 13, sedan 9b5.',kurs:'Beato Book Interactive'},
+/* ---------- BAS ---------- */
+{id:'b1',f:'b-puls',n:1,typ:'teknik',namn:'Raka åttondelar, två fingrar',bpm:110,kv:['tajming','dynamik'],
+ spela:['Växla pek- och långfinger hela tiden, även vid strängbyte.','Fingret landar mot strängen under.'],
+ tab:{st:2,s:'4.5 4.5 4.5 4.5 3.5 3.5 3.5 3.5',sk:['A','mollpent']},
+ krav:['Man kan inte höra vilket finger som spelar','Pulsen är jämn i en hel minut'],latt:'Stanna på en sträng.',svar:'Klick bara på 2 och 4.'},
+{id:'b2',f:'b-puls',n:2,typ:'teknik',namn:'Åttondelar med inre klocka',bpm:110,kv:['tajming','flyt'],
+ spela:['Spela D – A – B – G, två takter var, i åttondelar.','Välj klickläget "2 takter på, 2 av".'],
+ krav:['Du är med klicket när det kommer tillbaka','Tempot sjunker inte i tysta takter'],latt:'Låt klicket gå hela tiden men bara på ettan.',svar:'Lägg in ett positionsbyte i de tysta takterna.'},
+{id:'b3',f:'b-puls',n:3,typ:'teknik',namn:'Sextondelsgrepp i groove',bpm:90,kv:['tajming','dynamik'],
+ spela:['Fyra sextondelar på ettan, luft på fyran.','Håll vänsterhanden lätt så att pauserna blir tysta.'],
+ tab:{st:4,s:'4.5 4.5 4.5 4.5 3.7 - 3.5 - 4.5 - 4.8 4.5 3.5 3.7 - -',sk:['A','mollpent']},
+ krav:['Sextondelarna är jämna','Pauserna är lika tajta som tonerna'],latt:'Bara första halvan.',svar:'Flytta mönstret till D utan att stanna.'},
+{id:'b4',f:'b-damp',n:1,typ:'teknik',namn:'Korta och långa toner',bpm:90,kv:['renhet','tajming'],
+ spela:['En takt korta toner, en takt långa.','Lyft vänsterfingret utan att släppa strängen för att stoppa tonen.'],
+ krav:['Tydlig skillnad mellan kort och lång','Inga strängar surrar i pauserna'],latt:'Fyra takter av varje.',svar:'Växla på varje slag.'},
+{id:'b5',f:'b-damp',n:2,typ:'teknik',namn:'Döda toner i groovet',bpm:95,kv:['renhet','tajming','dynamik'],
+ spela:['x = dämpad ton: vila två fingrar på strängen utan att trycka.','Döda toner är svagare än de riktiga.'],
+ tab:{st:4,s:'4.5 - 4.x 4.5 - 4.x 4.5 - 3.5 - 3.x 3.5 - 3.x 3.5 4.8',sk:['A','mollpent']},
+ krav:['De döda tonerna har ingen tonhöjd','Groovet lutar inte framåt'],latt:'En sträng i taget.',svar:'Spela samma sak med plektrum.'},
+{id:'b6',f:'b-damp',n:3,typ:'teknik',namn:'Dämpning vid strängbyte med oktaver',bpm:100,kv:['renhet','flyt'],
+ spela:['Växla grundton, kvint och oktav. Högertummen vilar på strängarna du inte använder.'],
+ tab:{st:2,s:'4.5 - 3.7 - 2.7 - 3.7 -',sk:['A','mollpent']},
+ krav:['Bara en ton klingar åt gången','Oktaven är lika stark som grundtonen'],latt:'Bara grundton och oktav.',svar:'Åttondelar utan pauser.'},
+{id:'b7',f:'b-pos',n:1,typ:'teknik',namn:'Positionsbyte utan hål',bpm:90,kv:['tajming','flyt'],
+ spela:['Fyra åttondelar i varje läge. Glid på sista åttondelen, lyft inte.','Titta på målbandet, inte på handen.'],
+ tab:{st:2,s:'4.5 4.5 4.5 4.5 4.10 4.10 4.10 4.10 3.7 3.7 3.7 3.7 4.5 4.5 4.5 4.5',sk:['A','mollpent']},
+ krav:['Pulsen är orörd genom bytet','Tonen klingar ända fram'],latt:'Byt bara varannan takt.',svar:'Spela bytet med blundande ögon.'},
+{id:'b8',f:'b-pos',n:2,typ:'teknik',namn:'Genomgångstoner mellan ackorden',bpm:100,kv:['flyt','tajming'],
+ spela:['Gå från G upp till C och tillbaka med skalans toner på sista slagen.'],
+ tab:{st:2,s:'4.3 - 4.3 - 4.3 4.5 4.7 - 3.3 - 3.3 - 3.3 3.2 3.0 -',sk:['G','dur']},
+ krav:['Nya grundtonen landar på ettan','Genomgångstonerna leder, de stör inte'],latt:'En enda genomgångston.',svar:'Hitta en egen väg varje varv.'},
+{id:'b9',f:'b-pos',n:3,typ:'teknik',namn:'Walking bass, två ackord',bpm:110,kv:['flyt','tajming'],
+ spela:['En ton per slag: en takt Am7, en takt D7.','Sikta alltid på nästa ackords grundton.'],
+ tab:{st:1,s:'4.5 4.8 3.7 4.8 3.5 2.4 2.7 2.4',sk:['A','dorisk']},
+ krav:['Alla toner är lika långa','Man hör ackordbytet utan att någon annan spelar'],latt:'Bara grundton och kvint.',svar:'Lägg en kromatisk ton före varje ny grundton.'},
+{id:'b10',f:'b-tekn',n:1,typ:'teknik',namn:'Plektrum med dämpad handflata',bpm:120,kv:['tajming','dynamik'],
+ spela:['Bara nedslag först, sedan växelslag. Handflatan vilar lätt vid stallet.'],
+ tab:{st:2,s:'4.0 4.0 4.0 4.0 4.0 4.0 4.3 4.5',sk:['E','mollpent']},
+ krav:['Ned- och uppslag låter lika','Tonen är kort men har tydlig tonhöjd'],latt:'Bara nedslag i lugnt tempo.',svar:'Accent på 2 och 4.'},
+{id:'b11',f:'b-tekn',n:2,typ:'teknik',namn:'Raking nedåt',bpm:80,kv:['renhet','tajming'],
+ spela:['Samma finger faller genom alla tre strängarna, från ljus till mörk.','Dämpa varje ton när nästa kommer.'],
+ tab:{st:3,s:'2.7 3.7 4.5 2.7 3.7 4.5 2.7 3.7 4.5 2.7 3.7 4.5',sk:['A','mollpent']},
+ krav:['Triolen är jämn','Tonerna klingar inte ihop'],latt:'Bara två strängar.',svar:'Växla en takt raking med en takt vanliga åttondelar.'},
+{id:'b12',f:'b-tekn',n:3,typ:'teknik',namn:'Slap och pop i oktaver',bpm:85,kv:['renhet','tajming','dynamik'],
+ spela:['S = tummen studsar mot strängen vid halsens slut. O = dra strängen lätt med pekfingret.','Rör från handleden, inte från armen.'],
+ tab:{st:4,s:'4.0S - - 4.0S 2.2O - 4.0S - 4.0S - - 4.0S 2.2O - 4.3S -',sk:['E','mollpent']},
+ krav:['Slaget ger en tydlig ton, inte bara smäll','Pop är inte starkare än slap'],latt:'Bara tummen på lös E-sträng.',svar:'Lägg in döda toner mellan slagen.'},
+{id:'b13',f:'b-puls',n:1,typ:'till',namn:'With or Without You: hela låten utan svaj',bpm:110,cirka:1,kv:['tajming','dynamik'],
+ spela:['Spela åttondelarna genom hela låten.','Bygg styrkan gradvis utan att öka tempot.'],
+ krav:['Tempot är detsamma i början och slutet','Dynamiken växer utan att tonen spricker'],latt:'Två minuter i stället för hela låten.',svar:'Byt läge på halsen i varje refräng utan hål i pulsen.'},
+{id:'b14',f:'b-pos',n:2,typ:'till',namn:"Livin' on a Prayer: basen genom ett läge till",bpm:122,cirka:1,kv:['tajming','flyt'],
+ spela:['Välj åtta takter där basen byter läge.','Spela till inspelningen och lyssna bara på pulsen genom bytet.'],
+ krav:['Inget hål vid bytet','Basen ligger ihop med bastrumman'],latt:'Bara grundtoner.',svar:'Spela vers och brygga i ett svep.'},
+{id:'b15',f:'b-damp',n:2,typ:'till',namn:'Highway to Hell: kliv in på rätt plats',bpm:116,cirka:1,kv:['tajming','renhet'],
+ spela:['Räkna igenom delen där basen är tyst och kom in exakt.','Dämpa alla strängar tills det är dags.'],
+ krav:['Första tonen kommer på slaget','Inget brus före insatsen'],latt:'Räkna högt.',svar:'Stäng av inspelningen under tystnaden och starta om vid insatsen.'},
+{id:'b16',f:'b-tekn',n:3,typ:'till',namn:'Egen slapgång över ett ackord',kv:['tajming','flyt'],
+ spela:['Bygg en tvåtaktsgång över E med högst fem toner.','Spela den i en minut utan att ändra något.'],
+ krav:['Gången är likadan varje varv','Den går att nynna'],latt:'Använd bara E och oktaven.',svar:'Byt till A i var fjärde varv.'},
+/* ---------- TRUMMOR ---------- */
+{id:'t1',f:'t-komp',n:1,typ:'teknik',namn:'Från fjärdedelar till åttondelar på hi-hat',bpm:90,kv:['tajming','flyt'],
+ spela:['Fyra takter hi-hat i fjärdedelar, sedan fyra i åttondelar.','Bastrumma och virvel ska inte ändras.'],
+ trum:{st:4,hh:'x-x-x-x-x-x-x-x-',sd:'----x-------x---',bd:'x-------x-------'},
+ krav:['Bastrumman ändras inte vid bytet','Hi-haten är jämn'],latt:'Bygg upp: hi-hat ensam, sedan bastrumma, sist virvel.',svar:'Byt varannan takt.'},
+{id:'t2',f:'t-komp',n:2,typ:'teknik',namn:'Bastrumma på synkoper',bpm:90,kv:['tajming','flyt'],
+ spela:['Lägg till bastrumma på "och" efter 2 och på 3.','Låt hi-haten styra, foten följer.'],
+ trum:{st:4,hh:'x-x-x-x-x-x-x-x-',sd:'----x-------x---',bd:'x-----x-x-------'},
+ krav:['Hi-haten påverkas inte av foten','Inga flams mellan hand och fot'],latt:'Utan virvel först.',svar:'Flytta sista bastrumman till "och" efter 3.'},
+{id:'t3',f:'t-komp',n:3,typ:'teknik',namn:'Shuffle',bpm:100,kv:['tajming','flyt','dynamik'],
+ spela:['Första och tredje triolen på hi-hat.','Backbeaten på 2 och 4 är starkast.'],
+ trum:{st:3,hh:'x-xx-xx-xx-x',sd:'---x-----x--',bd:'x-----x-----'},
+ krav:['Triolkänslan håller, den blir inte rak','Kompet studsar utan att skynda'],latt:'Bara hi-hat och virvel.',svar:'Spela på ride och trampa hi-hat på 2 och 4.'},
+{id:'t4',f:'t-puls',n:1,typ:'teknik',namn:'Komp med Scope på TD-9',bpm:90,kv:['tajming'],
+ spela:['Ställ in samma tempo på TD-9 och öppna Scope.','Kompa en minut och se om du ligger före eller efter klicket.'],
+ krav:['Slagen ligger samlat, inte utspritt','Du kan säga om du brukar ligga före eller efter'],latt:'Bara hi-hat och virvel.',svar:'Titta bort från skärmen och kontrollera efteråt.'},
+{id:'t5',f:'t-puls',n:2,typ:'teknik',namn:'Kompa genom tystnaden',bpm:95,kv:['tajming','flyt'],
+ spela:['Klickläge "2 takter på, 2 av".','Räkna underdelningen tyst: 1-och-2-och.'],
+ krav:['Du är tillsammans med klicket när det återkommer','Två minuter utan att tappa bort dig'],latt:'Klick bara på ettan.',svar:'Lägg ett kort fill i den tysta takten.'},
+{id:'t6',f:'t-puls',n:3,typ:'teknik',namn:'Klick på 2 och 4',bpm:110,kv:['tajming','dynamik'],
+ spela:['Klickläge "2 och 4". Lägg virveln exakt på klicket så att det försvinner.'],
+ krav:['Klicket göms av virveln','Du vet alltid var ettan är'],latt:'Bara virvel och fot.',svar:'Byt mellan rakt komp och shuffle utan stopp.'},
+{id:'t7',f:'t-fill',n:1,typ:'teknik',namn:'Fill på ett slag',bpm:85,kv:['tajming','flyt'],
+ spela:['Tre takter komp. I fjärde takten spelar du fyra sextondelar på virveln på slag 4.','Crash och bastrumma på nästa etta.'],
+ trum:{st:4,hh:'x-x-x-x-x-x-----',sd:'----x-------xxxx',bd:'x-------x-------'},
+ krav:['Crashen landar på ettan','Kompet är stadigt direkt efter'],latt:'Två åttondelar i stället för fyra sextondelar.',svar:'Fördela slagen: virvel, hög, mellan, golv.'},
+{id:'t8',f:'t-fill',n:2,typ:'teknik',namn:'Fill på två slag runt trummorna',bpm:90,kv:['tajming','flyt','dynamik'],
+ spela:['Slag 3: fyra på virvel. Slag 4: två på puka, två på golvpuka.','Behåll vänster fot på hi-hat i fjärdedelar.'],
+ trum:{st:4,hh:'x-x-x-x---------',sd:'----x---xxxx----',tt:'------------xx--',ft:'--------------xx',bd:'x---------------'},
+ krav:['Fillet skyndar inte','Flytten mellan trummorna hörs inte i rytmen'],latt:'Spela hela fillet på virveln.',svar:'Accent på första slaget på varje trumma.'},
+{id:'t9',f:'t-fill',n:3,typ:'teknik',namn:'Fills som börjar på olika slag',bpm:95,kv:['flyt','tajming'],
+ spela:['Varv 1: fill från slag 4. Varv 2: från slag 3. Varv 3: från slag 2. Varv 4: hela takten.'],
+ krav:['Varje varv är exakt fyra takter','Alla återgångar landar på ettan'],latt:'Bara slag 4 och slag 3.',svar:'Bestäm startslag först när takten börjar.'},
+{id:'t10',f:'t-hand',n:1,typ:'teknik',namn:'Enkel- och dubbelslag',bpm:80,kv:['renhet','dynamik'],
+ spela:['En takt HVHV, en takt HHVV. Låt stocken studsa på dubbelslaget.'],
+ trum:{st:4,hand:'HVHVHVHVHHVVHHVV',sd:'xxxxxxxxxxxxxxxx'},
+ krav:['Dubbelslagets andra ton är lika stark','Ingen paus vid bytet'],latt:'Åttondelar i stället för sextondelar.',svar:'Accent på varje slag.'},
+{id:'t11',f:'t-hand',n:2,typ:'teknik',namn:'Paradiddle med accent',bpm:85,kv:['dynamik','tajming'],
+ spela:['Accent på första slaget i varje grupp (X). Övriga slag låga, nära skinnet.'],
+ trum:{st:4,hand:'HVHHVHVVHVHHVHVV',sd:'XxxxXxxxXxxxXxxx'},
+ krav:['Stor skillnad på accent och övriga','Jämna sextondelar'],latt:'Utan accenter.',svar:'Höger hand på hi-hat, vänster på virvel.'},
+{id:'t12',f:'t-hand',n:3,typ:'teknik',namn:'Spökslag i kompet',bpm:85,kv:['dynamik','tajming'],
+ spela:['g = spökslag: knappt hörbart, stocken tre centimeter över skinnet.','Backbeaten ska vara mycket starkare.'],
+ trum:{st:4,hh:'x-x-x-x-x-x-x-x-',sd:'----X--g-g--X---',bd:'x-------x-x-----'},
+ krav:['Spökslagen hörs men tar inte plats','Backbeaten är oförändrad'],latt:'Ett enda spökslag.',svar:'Lägg till ett spökslag precis före fyran.'},
+{id:'t13',f:'t-komp',n:1,typ:'till',namn:'Highway to Hell: stadigt rockkomp',bpm:116,cirka:1,kv:['tajming','flyt'],
+ spela:['Kompa rakt till låten eller till klick i låtens tempo.','Hellre enkelt och stadigt än rätt i varje detalj.'],
+ krav:['Tempot håller hela versen och refrängen','Backbeaten är lika stark varje gång'],latt:'Hi-hat i fjärdedelar.',svar:'Lägg crash på första slaget i varje del.'},
+{id:'t14',f:'t-fill',n:1,typ:'till',namn:'Tillbaka in i kompet efter ett fill',bpm:100,kv:['tajming','flyt'],
+ spela:['Spela sju takter komp och en takt med fill, som i en riktig vers.','Lyssna på takten efter fillet: är den lika stadig?'],
+ krav:['Ettan efter fillet är exakt','Tempot är samma före och efter'],latt:'Lämna slag 4 tomt i stället för fill.',svar:'Olika fill varje gång.'},
+{id:'t15',f:'t-komp',n:2,typ:'till',namn:"Livin' on a Prayer: vers in i refräng",bpm:122,cirka:1,kv:['tajming','dynamik','flyt'],
+ spela:['Spela sista fyra takterna av bryggan och första fyra av refrängen.','Lyft dynamiken i refrängen, inte tempot.'],
+ krav:['Övergången håller tempot','Refrängen är tydligt starkare'],latt:'Hoppa över fillet.',svar:'Hela låten till inspelningen.'},
+{id:'t16',f:'t-hand',n:2,typ:'till',namn:'Jump: håll ihop med inspelningen',bpm:130,cirka:1,kv:['tajming','dynamik'],
+ spela:['Välj åtta takter och kompa enkelt till inspelningen.','Spela in med Quick Rec på TD-9 och lyssna.'],
+ krav:['Du ligger ihop med virveln på inspelningen','Du hör själv vad som ska bli bättre'],latt:'Bara fot och virvel.',svar:'Lägg till ett fill på två slag före nästa del.'},
+];
+
+/* Delmål: klart när alla moment i "kräver" är säkrade (eller markerade som behärskade) */
+const DELMAL=[
+ {id:'dg1',instr:'gitarr',text:'Rena strängbyten i pentatoniken i 100 BPM',krav:['g4','g5']},
+ {id:'dg2',instr:'gitarr',text:'Tapping och legato med jämn ton, två takter ur Jump',krav:['g7','g8','g18']},
+ {id:'dg3',instr:'gitarr',text:'11, 13 och 9b5 i en ackordföljd utan stopp',krav:['g14','g15','g20']},
+ {id:'dg4',instr:'gitarr',text:"Svåraste övergången i Livin' on a Prayer i måltempo",krav:['g6','g17']},
+ {id:'db1',instr:'bas',text:'Stadig puls genom tysta takter och hela With or Without You',krav:['b1','b2','b13']},
+ {id:'db2',instr:'bas',text:'Positionsbyten utan hål i pulsen',krav:['b7','b8','b14']},
+ {id:'db3',instr:'bas',text:'Fingrar, plektrum, raking och slap i användbart skick',krav:['b10','b11','b12']},
+ {id:'dt1',instr:'trummor',text:'Komp med hi-hat i åttondelar genom Highway to Hell',krav:['t1','t13']},
+ {id:'dt2',instr:'trummor',text:'Fill och tillbaka på ettan utan att tappa pulsen',krav:['t7','t14','t8']},
+ {id:'dt3',instr:'trummor',text:"Vers till refräng i Livin' on a Prayer i tempo",krav:['t2','t5','t15']},
+];
+/* ============================================================
+   TILLSTÅND – allt sparas i localStorage, inget skickas någonstans
+   ============================================================ */
+const NYCKEL='ovning_v1', FORE='ovning_fore_import';
+const PLAN={block:25,byte:5,logg:5}; // minuter: 25 + 5 + 25 + 5 = 60
+const $=(s,r=document)=>r.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const klam=(v,a,b)=>Math.min(b,Math.max(a,v));
+const M=id=>MOMENT.find(m=>m.id===id), F=id=>FARD.find(f=>f.id===id);
+const instrAv=m=>F(m.f).instr;
+function dag(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function plusDag(s,n){const [a,b,c]=s.split('-').map(Number);return dag(new Date(a,b-1,c+n,12))}
+function visaDag(s){if(!s)return'';const [a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c,12).toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}).replace(/\.$/,'')}
+const grund=()=>({v:1,inst:{startPct:65,rena:3,steg:4,intervall:[7,21,56],las:null},mal:{gitarr:'',bas:'',trummor:''},fard:{},mom:{},pass:[],aktivt:null,byten:{nr:0,map:{}},backup:null,metro:{bpm:90,lage:'alla'}});
+
+/* Tvättar data vid laddning och import så att en trasig eller främmande fil inte kan krascha appen */
+function tvatta(r){
+  if(!r||typeof r!=='object'||r.v!==1)throw Error('Filen är inte en backup från övningsappen.');
+  const g=grund(),str=(x,n=2000)=>typeof x==='string'?x.slice(0,n):'',num=(x,a,b,d)=>typeof x==='number'&&isFinite(x)?klam(x,a,b):d;
+  const dat=x=>/^\d{4}-\d\d-\d\d$/.test(x)?x:null, obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{}, lst=x=>Array.isArray(x)?x:[];
+  const i=obj(r.inst);
+  g.inst.startPct=num(i.startPct,30,100,65);g.inst.rena=Math.round(num(i.rena,1,10,3));g.inst.steg=Math.round(num(i.steg,1,20,4));
+  if(Array.isArray(i.intervall)&&i.intervall.length===3)g.inst.intervall=i.intervall.map((x,k)=>Math.round(num(x,1,365,[7,21,56][k])));
+  if(i.las&&INSTR[i.las.instr]&&dat(i.las.till))g.inst.las={instr:i.las.instr,till:i.las.till};
+  for(const k in INSTR)g.mal[k]=str(obj(r.mal)[k],500);
+  for(const f of FARD){const n=obj(r.fard)[f.id];if([1,2,3,4].includes(n))g.fard[f.id]=n}
+  const kv=o=>{const u={};for(const k in KVAL)if([1,2,3].includes(obj(o)[k]))u[k]=o[k];return u};
+  const post=p=>{p=obj(p);return{mid:M(p.mid)?p.mid:null,fid:F(p.fid)?p.fid:null,typ:['traning','omtest','prov'].includes(p.typ)?p.typ:'traning',utfall:str(p.utfall,20),bpm:num(p.bpm,20,300,null),ny:num(p.ny,20,300,null),kval:kv(p.kval),not:str(p.not),variant:['latt','svar'].includes(p.variant)?p.variant:'normal',nasta:dat(p.nasta),status:str(p.status,20),d:dat(p.d)}};
+  const mo=o=>{o=obj(o);return{bpm:num(o.bpm,20,300,null),mal:num(o.mal,20,300,null),test:num(o.test,20,300,null),status:['ny','ovas','vantar','sakrad'].includes(o.status)?o.status:'ny',redo:!!o.redo,steg:Math.round(num(o.steg,0,9,0)),nasta:dat(o.nasta),variant:['latt','svar'].includes(o.variant)?o.variant:'normal',behar:!!o.behar,not:str(o.not),lankar:lst(o.lankar).slice(0,30).map(l=>({n:str(l?.n,120),u:url(str(l?.u,600))})).filter(l=>l.u),logg:lst(o.logg).slice(-200).map(post)}};
+  for(const m of MOMENT)if(obj(r.mom)[m.id])g.mom[m.id]=mo(r.mom[m.id]);
+  const pa=p=>{p=obj(p);const instr=lst(p.instr).filter(x=>INSTR[x]);if(instr.length!==2||!dat(p.datum))return null;return{id:str(p.id,40),typ:p.typ==='B'?'B':'A',datum:p.datum,fokus:INSTR[p.fokus]?p.fokus:instr[0],instr,sek:num(p.sek,0,86400,0),not:str(p.not),poster:lst(p.poster).slice(0,40).map(post)}};
+  g.pass=lst(r.pass).map(pa).filter(Boolean);
+  const b=obj(r.byten);g.byten={nr:num(b.nr,0,1e6,0),map:{}};for(const k in obj(b.map))if(M(k)&&M(b.map[k]))g.byten.map[k]=b.map[k];
+  g.backup=dat(r.backup);const me=obj(r.metro);g.metro={bpm:Math.round(num(me.bpm,30,260,90)),lage:LAGEN[me.lage]?me.lage:'alla'};
+  /* pågående pass: strikt kontroll, annars släpps det */
+  const a=r.aktivt;
+  if(a&&INSTR[a.instr?.[0]]&&INSTR[a.instr?.[1]]&&dat(a.datum)&&Array.isArray(a.block)&&a.block.length===2){
+    const it=x=>{x=obj(x);const ok=x.typ==='prov'?F(x.fid):M(x.mid);if(!ok)return null;const u=obj(x.ut);
+      return{typ:['omtest','prov','teknik','till'].includes(x.typ)?x.typ:'teknik',mid:M(x.mid)?x.mid:null,fid:F(x.fid)?x.fid:null,min:num(x.min,1,25,8),
+        rena:Math.round(num(x.rena,0,20,0)),bpm:num(x.bpm,20,300,null),ut:{val:['hoj','behall','sank','ok','inte','p1','p2','p3'].includes(u.val)?u.val:null,kval:kv(u.kval),not:str(u.not),atg:['sank','behall','latt'].includes(u.atg)?u.atg:'sank'},sparad:!!x.sparad,fore:x.fore?(x.typ==='prov'?{fard:[1,2,3,4].includes(x.fore.fard)?x.fore.fard:null}:mo(x.fore)):null,post:x.post?post(x.post):null}};
+    const bl=a.block.map(b=>lst(b).map(it).filter(Boolean));
+    if(bl.every(b=>b.length))g.aktivt={id:str(a.id,40),typ:a.typ==='B'?'B':'A',datum:a.datum,fokus:INSTR[a.fokus]?a.fokus:a.instr[0],instr:[a.instr[0],a.instr[1]],block:bl,
+      fas:Math.round(num(a.fas,0,3,0)),ix:0,ack:num(a.ack,0,1e6,0),tot:num(a.tot,0,1e6,0),sedan:num(a.sedan,0,1e15,null),itemStart:num(a.itemStart,0,1e6,0),itemTid:num(a.itemTid,0,1e5,0),sett:num(a.sett,0,1e15,Date.now()),not:str(a.not)};
+    if(g.aktivt&&(g.aktivt.fas===0||g.aktivt.fas===2))g.aktivt.ix=Math.round(num(a.ix,0,g.aktivt.block[g.aktivt.fas/2].length-1,0));
+  }
+  return g;
+}
+function url(u){try{const x=new URL(/^[a-z]+:/i.test(u)?u:'https://'+u);return['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}}
+
+const LAGEN={alla:'Klick på alla slag',tva:'Klick på 2 och 4',ett:'Klick på ettan',tyst:'2 takter på, 2 av',atton:'Åttondelar',triol:'Trioler',sexton:'Sextondelar'};
+let S;
+try{const r=localStorage.getItem(NYCKEL);S=r?tvatta(JSON.parse(r)):grund()}catch(e){try{localStorage.setItem(NYCKEL+'_trasig',localStorage.getItem(NYCKEL)||'')}catch{}S=grund();setTimeout(()=>toast('Sparad data gick inte att läsa. Återställ från backup.'),300)}
+let sparVarn=false;
+function spara(){try{localStorage.setItem(NYCKEL,JSON.stringify(S));sparVarn=false;return true}catch{if(!sparVarn)toast('Kunde inte spara i webbläsaren. Ta en backup nu.');sparVarn=true;return false}}
+
+/* ============================================================
+   PROGRESSION
+   ============================================================ */
+function P(id){ // momentets läge, skapas vid första användning
+  if(!S.mom[id])S.mom[id]={bpm:null,mal:null,test:null,status:'ny',redo:false,steg:0,nasta:null,variant:'normal',behar:false,not:'',lankar:[],logg:[]};
+  return S.mom[id]}
+const lasP=id=>S.mom[id]||{status:'ny',variant:'normal',logg:[],lankar:[],not:'',nasta:null,behar:false,steg:0};
+const mal=id=>M(id).bpm?(lasP(id).mal||M(id).bpm):null;
+const arbets=id=>mal(id)?(lasP(id).bpm||Math.max(30,Math.round(mal(id)*S.inst.startPct/100))):null;
+const niva=fid=>S.fard[fid]||null;
+const klart=id=>{const p=lasP(id);return p.behar||p.status==='sakrad'};
+const bort=id=>lasP(id).behar||niva(M(id).f)===4;
+
+/* Räknar fram nytt läge efter ett utfall. p muteras. Returnerar loggposten. */
+function utfall(it,d){
+  const u=it.ut;
+  if(it.typ==='prov'){const n={p3:3,p2:2,p1:1}[u.val];S.fard[it.fid]=n;return{mid:null,fid:it.fid,typ:'prov',utfall:u.val,bpm:null,ny:null,kval:{},not:u.not,variant:'normal',nasta:null,status:'',d}}
+  const p=P(it.mid),m=mal(it.mid),st=S.inst.steg,b=it.bpm;
+  const post={mid:it.mid,fid:null,typ:it.typ==='omtest'?'omtest':'traning',utfall:u.val,bpm:b,ny:null,kval:u.kval,not:u.not,variant:p.variant,d};
+  if(it.typ==='omtest'){
+    if(u.val==='ok'){
+      const svart=m?b>=m:true;
+      if(p.variant==='latt'&&(p.redo||svart&&m)){p.variant='normal';p.redo=false;p.status='ovas';if(m)p.bpm=Math.round(m*.85);p.nasta=plusDag(d,3)}
+      else if(p.status==='sakrad'||p.redo&&svart){p.nasta=plusDag(d,S.inst.intervall[Math.min(p.steg,2)]);p.steg=Math.min(p.steg+1,3);p.status='sakrad';p.redo=false;if(m)p.bpm=m}
+      else{p.status='ovas';if(m)p.bpm=Math.max(b,Math.min(m,Math.max(p.bpm||0,b+st)));p.nasta=plusDag(d,3)}
+    }else{
+      p.redo=false;p.steg=0;p.status='ovas';p.nasta=plusDag(d,1);
+      if(m)p.bpm=u.atg==='sank'?Math.max(30,b-st):b;
+      if(u.atg==='latt')p.variant=p.variant==='svar'?'normal':'latt';
+      post.utfall='inte-'+u.atg;
+    }
+  }else{
+    p.test=b;p.nasta=plusDag(d,1);p.redo=false;p.steg=0;
+    if(u.val==='hoj'){if(m&&b<m)p.bpm=Math.min(m,b+st);else{p.bpm=b;p.redo=true}p.status='vantar'}
+    else if(u.val==='behall'){p.bpm=b;p.status='vantar'}
+    else{if(m)p.bpm=Math.max(30,b-st);else p.variant=p.variant==='svar'?'normal':'latt';p.status='ovas'}
+  }
+  post.ny=p.bpm;post.nasta=p.nasta;post.status=p.status;
+  p.logg.push({...post});if(p.logg.length>200)p.logg.shift();
+  return post;
+}
+function lagesText(id){const p=lasP(id);
+  if(p.behar)return'Behärskar redan, hoppas över';
+  if(p.status==='sakrad')return'Säkrat. Kommer tillbaka '+visaDag(p.nasta);
+  if(p.status==='vantar')return'Väntar på omtest, tidigast '+visaDag(p.nasta);
+  if(p.status==='ovas')return'Övas'+(p.nasta&&p.nasta>dag()?', tillbaka '+visaDag(p.nasta):'');
+  return'Inte påbörjat'}
+
+/* ============================================================
+   PLANERING
+   ============================================================ */
+function lasAktivt(d=dag()){const l=S.inst.las;return l&&l.till>=d?l.instr:null}
+function nastaTyp(){return S.pass.length&&S.pass[S.pass.length-1].typ==='A'?'B':'A'}
+function instrumentFor(typ,d){
+  const alla=Object.keys(INSTR),las=lasAktivt(d);
+  if(typ==='B'){const a=S.pass[S.pass.length-1],fok=las||a.fokus,rest=alla.filter(i=>i!==fok&&!a.instr.includes(i));
+    return{fokus:fok,instr:[fok,rest[0]||alla.find(i=>i!==fok)]}}
+  const omg=S.pass.filter(p=>p.typ==='B').length,fok=las||alla[omg%3],andra=alla.filter(i=>i!==fok);
+  return{fokus:fok,instr:[fok,andra[omg%2]]}}
+function malNiva(m){const n=niva(m.f)||2; // osäker nivå räknas som "på väg" tills provet är gjort
+  for(let k=n;k<=3;k++)if(MOMENT.some(x=>x.f===m.f&&x.n===k&&x.typ===m.typ&&!klart(x.id)))return k;return n}
+function rang(m,d){const p=lasP(m.id),av=Math.abs(m.n-malNiva(m));let s=av*30;
+  if(p.status==='ovas')s-=14;if(p.status==='vantar')s-=6;if(p.nasta&&p.nasta>d)s+=20;
+  const sist=p.logg.length?p.logg[p.logg.length-1].d:null;if(sist)s+=Math.max(0,8-Math.min(8,Math.round((new Date(d)-new Date(sist))/864e5)));
+  const u=niva(m.f);if(u&&u<3)s-=4;return s+MOMENT.indexOf(m)/100}
+function valjbara(instr,typ){return MOMENT.filter(m=>instrAv(m)===instr&&m.typ===typ&&!bort(m.id)&&lasP(m.id).status!=='sakrad')}
+function blockFor(instr,d,forsta){
+  const items=[],tagna=new Set(),lagg=(typ,o,min)=>{items.push({typ,mid:null,fid:null,...o,min})};
+  const test=MOMENT.filter(m=>instrAv(m)===instr&&!bort(m.id)&&['vantar','sakrad'].includes(lasP(m.id).status)&&lasP(m.id).nasta<=d)
+    .sort((a,b)=>(lasP(b.id).redo-lasP(a.id).redo)||(a.typ==='till')-(b.typ==='till')||(lasP(a.id).nasta<lasP(b.id).nasta?-1:1))[0];
+  const osaker=FARD.find(f=>f.instr===instr&&!niva(f.id));
+  let kvar=PLAN.block;
+  if(test){lagg('omtest',{mid:test.id},4);tagna.add(test.id);kvar-=4}
+  else if(osaker){lagg('prov',{fid:osaker.id},4);kvar-=4}
+  const tek=valjbara(instr,'teknik').filter(m=>!tagna.has(m.id)).sort((a,b)=>rang(a,d)-rang(b,d));
+  const t1=tek[0],t2=tek.find(m=>t1&&m.f!==t1.f)||tek[1];
+  const till=valjbara(instr,'till').filter(m=>!tagna.has(m.id)).sort((a,b)=>rang(a,d)-rang(b,d))[0]||MOMENT.find(m=>instrAv(m)===instr&&m.typ==='till');
+  const tm=8;kvar-=tm;
+  if(t1&&t2){const h=Math.ceil(kvar/2);lagg('teknik',{mid:t1.id},h);lagg('teknik',{mid:t2.id},kvar-h);kvar=0}
+  else if(t1){lagg('teknik',{mid:t1.id},kvar);kvar=0}
+  lagg('till',{mid:till.id},tm+kvar);
+  return items}
+function planera(datum){
+  const typ=nastaTyp(),d=datum||dag(),i=instrumentFor(typ,d),nr=S.pass.length;
+  const block=i.instr.map((x,k)=>blockFor(x,d,k===0));
+  if(S.byten.nr===nr)for(const b of block)for(const it of b){const n=S.byten.map[it.mid];
+    if(n&&it.typ!=='omtest'&&!bort(n)&&!b.some(x=>x.mid===n))it.mid=n}
+  return{typ,...i,block,datum:d}}
+/* Nästa pass visas som det blir tidigast dagen efter senaste passet */
+function planDatum(){const s=S.pass[S.pass.length-1],t=dag();return s&&s.datum>=t?plusDag(s.datum,1):t}
+
+/* ============================================================
+   PASSET – klockan bygger på tidsstämplar, inte på en räknare,
+   så att den stämmer efter skärmlås och omladdning
+   ============================================================ */
+const A=()=>S.aktivt;
+const fasMin=a=>[PLAN.block,PLAN.byte,PLAN.block,PLAN.logg][a.fas];
+const fasTid=(a,nu=Date.now())=>a.ack+(a.sedan?Math.max(0,nu-a.sedan)/1000:0);
+const arBlock=a=>a.fas===0||a.fas===2;
+const nuIt=a=>arBlock(a)?a.block[a.fas/2][a.ix]:null;
+function startaPass(){
+  const p=planera(dag());
+  S.aktivt={id:String(Date.now()),typ:p.typ,datum:dag(),fokus:p.fokus,instr:p.instr,fas:0,ix:0,ack:0,tot:0,sedan:Date.now(),itemStart:0,itemTid:0,sett:Date.now(),not:'',
+    block:p.block.map(b=>b.map(i=>nyIt(i)))};
+  gaItem(0);vy='pass';vaken();rita(true)}
+function nyIt(i){const it={typ:i.typ,mid:i.mid,fid:i.fid,min:i.min,rena:0,bpm:null,ut:{val:null,kval:{},not:'',atg:'sank'},sparad:false,fore:null,post:null};
+  if(i.mid&&mal(i.mid)){const p=lasP(i.mid);it.bpm=i.typ==='omtest'?(p.status==='sakrad'?mal(i.mid):p.test||arbets(i.mid)):arbets(i.mid)}return it}
+/* Kvarvarande blocktid delas på övningarna som är kvar */
+function gaItem(ix){const a=A();a.ix=ix;const b=a.block[a.fas/2],t=fasTid(a),kvar=Math.max(0,fasMin(a)*60-t),sum=b.slice(ix).reduce((s,x)=>s+x.min,0);
+  a.itemStart=t;a.itemTid=kvar*b[ix].min/sum;pipt=false;const it=b[ix];if(it.mid&&!it.sparad&&!lasP(it.mid).logg.length&&mal(it.mid))it.bpm=it.bpm||arbets(it.mid);
+  if(it.bpm)sattBpm(it.bpm);spara()}
+function sparaIt(it){ // kan göras om: ett ändrat utfall ersätter det förra
+  if(it.typ==='prov'){if(it.sparad)aterstall(it);it.fore={fard:S.fard[it.fid]||null}}
+  else{if(it.sparad)aterstall(it);it.fore=JSON.parse(JSON.stringify(P(it.mid)))}
+  it.post=utfall(it,A().datum);it.sparad=true;spara()}
+function aterstall(it){if(!it.fore)return;if(it.typ==='prov'){if(it.fore.fard)S.fard[it.fid]=it.fore.fard;else delete S.fard[it.fid]}
+  else{const p=S.mom[it.mid],{not,lankar,behar,mal:mt}=p;S.mom[it.mid]={...JSON.parse(JSON.stringify(it.fore)),not,lankar,behar,mal:mt}}it.sparad=false;it.post=null}
+function nastaFas(){const a=A(),t=fasTid(a);a.tot+=t;a.ack=0;if(a.sedan)a.sedan=Date.now();a.fas=Math.min(3,a.fas+1);a.ix=0;pipt=false;
+  if(a.fas===2){const b=a.block[1];b.forEach((it,i)=>{if(!it.sparad&&it.typ!=='prov'){const ny=nyIt(it);it.bpm=ny.bpm}});gaItem(0)}
+  if(!arBlock(a))stoppa();spara();rita(true)}
+function vidare(){const a=A(),b=a.block[a.fas/2];if(a.ix<b.length-1){gaItem(a.ix+1);rita(true)}else nastaFas()}
+function pausa(){const a=A();if(a.sedan){a.ack=fasTid(a);a.sedan=null;stoppa()}else{a.sedan=Date.now();vaken()}spara();rita()}
+function klarPass(){const a=A();S.pass.push({id:a.id,typ:a.typ,datum:a.datum,fokus:a.fokus,instr:a.instr,sek:Math.round(a.tot+fasTid(a)),not:a.not,poster:a.block.flat().filter(i=>i.sparad).map(i=>i.post)});
+  S.aktivt=null;S.byten={nr:S.pass.length,map:{}};stoppa();slapp();spara();vy='klart';rita(true)}
+
+let las=null;
+async function vaken(){try{if('wakeLock'in navigator&&A()?.sedan&&!las){las=await navigator.wakeLock.request('screen');las.addEventListener('release',()=>las=null)}}catch{}}
+function slapp(){try{las?.release()}catch{}las=null}
+document.addEventListener('visibilitychange',()=>{const a=A();
+  if(document.hidden){if(a){a.sett=Date.now();spara()}if(T.pa){stoppa();T.brots=true}}
+  else{if(T.brots){T.brots=false;toast('Metronomen stannade när skärmen låstes. Tryck Start.')}aterkomst();vaken();if(vy!=='pass')rita();tick()}});
+addEventListener('pagehide',()=>{if(A()){A().sett=Date.now();spara()}});
+/* Längre bortavaro än 10 minuter: låt användaren dra av tiden */
+let borta=0;
+function aterkomst(){const a=A();if(!a||!a.sedan)return;const g=(Date.now()-a.sett)/1000;if(g>600){borta=g;if(vy==='pass')rita()}a.sett=Date.now()}
+
+/* ============================================================
+   METRONOM – Web Audio med schemaläggning i förväg
+   ============================================================ */
+const T={ctx:null,pa:false,slag:0,nast:0,id:null,brots:false};
+let tappar=[];
+function ljud(){if(!T.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;T.ctx=new C();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}}
+  if(T.ctx.state!=='running')T.ctx.resume().catch(()=>{});return T.ctx}
+function klick(t,f,v){const o=T.ctx.createOscillator(),g=T.ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(T.ctx.destination);o.start(t);o.stop(t+.06)}
+function schema(){const c=T.ctx;if(c.state!=='running'){T.nast=c.currentTime+.08;return}if(T.nast<c.currentTime-.2)T.nast=c.currentTime+.05;
+  while(T.nast<c.currentTime+.12){const n=T.slag%4,takt=Math.floor(T.slag/4),sp=60/S.metro.bpm,l=S.metro.lage;
+    const hors=l==='tva'?n%2===1:l==='ett'?n===0:l==='tyst'?takt%4<2:true;
+    if(hors)klick(T.nast,n===0?1500:1000,n===0?.7:.45);
+    const u={atton:2,triol:3,sexton:4}[l];if(u)for(let k=1;k<u;k++)klick(T.nast+sp*k/u,700,.16);
+    const vid=(T.nast-c.currentTime)*1000;setTimeout(()=>{if(T.pa)document.querySelectorAll('.lampor i').forEach((e,i)=>e.classList.toggle('pa',i===n))},vid);
+    T.slag++;T.nast+=sp}}
+function starta(){const c=ljud();if(!c){toast('Webbläsaren saknar stöd för ljud.');return}T.pa=true;T.brots=false;T.slag=0;T.nast=c.currentTime+.08;clearInterval(T.id);T.id=setInterval(schema,25);metroUI()}
+function stoppa(){T.pa=false;clearInterval(T.id);metroUI()}
+function sattBpm(b){S.metro.bpm=klam(Math.round(b),30,260);metroUI()}
+function andraBpm(b){sattBpm(b);const it=A()&&vy==='pass'?nuIt(A()):null;
+  if(it&&it.bpm&&!it.sparad&&it.typ!=='omtest'&&it.bpm!==S.metro.bpm){it.bpm=S.metro.bpm;it.rena=0;if(it.ut.val==='hoj')it.ut.val=null;rita()}spara()}
+function tapp(){ljud();const n=performance.now();if(tappar.length&&n-tappar[tappar.length-1]>2000)tappar=[];tappar.push(n);if(tappar.length>6)tappar.shift();
+  if(tappar.length>1)andraBpm(60000*(tappar.length-1)/(n-tappar[0]))}
+function pip(){if(T.ctx&&T.ctx.state==='running')[0,.18,.36].forEach(x=>klick(T.ctx.currentTime+x,1900,.6))}
+function metroUI(){const b=$('#bpm'),s=$('#mstart');if(!b)return;b.textContent=S.metro.bpm;s.textContent=T.pa?'■ Stopp':'▶ Start';s.setAttribute('aria-pressed',T.pa);$('#lage').value=S.metro.lage;if(!T.pa)document.querySelectorAll('.lampor i').forEach(e=>e.classList.remove('pa'))}
+
+/* ============================================================
+   VYER
+   ============================================================ */
+let vy='idag',pipt=false,oppna=new Set(),mi='gitarr';
+const chip=i=>`<span class="instr i-${i}">${INSTR[i]}</span>`;
+const kn=(act,txt,c='',d='')=>`<button class="kn ${c}" data-a="${act}" ${d}>${txt}</button>`;
+const TYPN={omtest:'Omtest',prov:'Spelprov',teknik:'Teknik',till:'Tillämpning'};
+const UT={hoj:'Höj',behall:'Behåll',sank:'Sänk',ok:'Omtest godkänt','inte-sank':'Höll inte, sänkt','inte-behall':'Höll inte, behållet','inte-latt':'Höll inte, lättare variant',p1:'Prov: Grund',p2:'Prov: På väg',p3:'Prov: Trygg'};
+const namn=i=>i.fid?F(i.fid).namn:M(i.mid)?.namn||'';
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+function tabText(t,instr){const str=instr==='bas'?['G','D','A','E']:['e','B','G','D','A','E'],tk=t.s.trim().split(/\s+/),w=tk.map(x=>x==='-'?0:x.split('.')[1].length);
+  const b=Math.max(2,...w)+1,per=t.st*4;
+  return str.map((n,r)=>n+'|'+tk.map((x,i)=>{let c='';if(x!=='-'){const[q,v]=x.split('.');if(+q===r+1)c=v}return c.padEnd(b,'-')+((i+1)%per===0?'|':'')}).join('')).join('\n')+
+  '\n  '+tk.map((x,i)=>(i%t.st===0?String(Math.floor(i/t.st)%4+1):' ').padEnd(b,' ')+((i+1)%per===0?' ':'')).join('')}
+function trumText(t){const r={hand:'   ',hh:'HH ',sd:'VI ',tt:'PU ',ft:'GP ',bd:'BT '};
+  return Object.keys(r).filter(k=>t[k]).map(k=>r[k]+'|'+t[k].match(new RegExp(`.{${t.st}}`,'g')).map(g=>[...g].join(' ')+' ').join('|')+'|').join('\n')+'\n    '+[1,2,3,4].map(n=>String(n).padEnd(t.st*2+1)).join('')}
+function visuellt(m){const i=instrAv(m);let h='';
+  if(m.tab)h+=`<pre class="tab" tabindex="0" aria-label="Tabulatur">${tabText(m.tab,i)}</pre>`;
+  if(m.trum)h+=`<pre class="tab" tabindex="0" aria-label="Trumnotation">${trumText(m.trum)}</pre><p class="liten dim">${m.trum.hand?'H = höger, V = vänster. ':''}HH hi-hat, VI virvel, ${m.trum.tt?'PU hängpuka, GP golvpuka, ':''}BT bastrumma. X = accent.</p>`;
+  if(m.grepp)h+=`<div class="grepp">${m.grepp.map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join('')}</div><p class="liten dim">Band från mörk till ljus sträng. x = spelas inte.</p>`;
+  if(m.tab&&/[bhp~tSO](\s|$)/.test(m.tab.s))h+=`<p class="liten dim">${[['b','bend en helton'],['h','hammer-on'],['p','pull-off'],['~','vibrato'],['t','tapping'],['S','slap'],['O','pop']].filter(x=>m.tab.s.split(' ').some(k=>/\d./.test(k)&&k.endsWith(x[0]))).map(x=>x.join(' = ')).join(', ')}</p>`;
+  return h}
+function lankar(id,ta){return lasP(id).lankar.map((l,i)=>`<div class="rad"><a class="kn" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(l.n||l.u)} ↗</a>${ta?kn('lankbort','Ta bort','tunn',`data-id="${id}" data-i="${i}"`):''}</div>`).join('')}
+
+function planLista(p,byt){return p.block.map((b,k)=>`<div class="kort"><div class="rad mellan"><h3>${chip(p.instr[k])}</h3><span class="min">25 min${p.instr[k]===p.fokus?' · fokus':''}</span></div><div class="lista">${b.map(i=>`<div class="post"><div><span class="dim liten">${TYPN[i.typ]} · ${i.min} min</span><br><b>${esc(namn(i))}</b>${i.typ!=='prov'&&mal(i.mid)?`<br><span class="dim liten">${nyIt(i).bpm} BPM, mål ${M(i.mid).cirka&&!lasP(i.mid).mal?'cirka ':''}${mal(i.mid)}</span>`:''}</div>${byt?(i.typ==='prov'?kn('provbort','Sätt nivå','',`data-f="${i.fid}"`):i.typ==='omtest'?'':kn('byt','Byt','',`data-id="${i.mid}" aria-label="Byt ${esc(namn(i))}"`)):''}</div>`).join('')}</div></div>`).join('')}
+
+function vIdag(){
+  const d=planDatum(),t=dag(),p=planera(d),sist=S.pass[S.pass.length-1],a=A();
+  const parA=nastaTyp()==='B'?sist:null,upp=MOMENT.filter(m=>['vantar','sakrad'].includes(lasP(m.id).status)&&!bort(m.id)).sort((x,y)=>lasP(x.id).nasta<lasP(y.id).nasta?-1:1);
+  const las=lasAktivt(),noll=FARD.every(f=>!niva(f.id));
+  let h=`<div class="rad mellan"><h1>Idag</h1><span class="dim">${S.pass.length} pass sparade</span></div>`;
+  if(a)h+=`<section class="kort"><h2>Pass ${a.typ} pågår</h2><p>${a.sedan?'Klockan går.':'Pausat.'} ${arBlock(a)?esc(namn(nuIt(a))):a.fas===1?'Instrumentbyte':'Logg'}</p><div>${kn('gapass','Fortsätt passet','pri stor')}</div></section>`;
+  else h+=`<section class="tva"><div class="kort"><span class="dim">Veckans pass A</span><h2>${parA?'Klart '+visaDag(parA.datum):'Nästa pass'}</h2><div class="rad">${(parA||p).instr.map(chip).join('')}</div>${parA?`<p class="dim">${parA.poster.length} övningar loggade</p>`:kn('forbered','Granska och starta pass A','pri stor')}</div>
+   <div class="kort"><span class="dim">Veckans pass B</span><h2>${parA?'Nästa pass':'Efter pass A'}</h2>${parA?`<div class="rad">${p.instr.map(chip).join('')}</div>${p.block.flat().some(i=>i.typ==='omtest')?'<p>Börjar med omtest från tidigare pass.</p>':''}${d>t?`<p class="dim">Omtest gäller tidigast ${visaDag(d)}. Kör helst passet då.</p>`:''}${kn('forbered','Granska och starta pass B','pri stor')}`:`<p class="dim">Innehållet bestäms av hur pass A går. ${INSTR[p.fokus]} är med i båda passen.</p>`}</div></section>`;
+  if(noll)h+=`<section class="not"><b>Din nivå är inte inlagd än</b><p>Appen börjar med korta spelprov. Du kan också sätta nivån själv.</p><div>${kn('vy','Sätt nivå','','data-v="moment"')}</div></section>`;
+  h+=`<section class="tva"><div class="kort"><h2>Att följa upp</h2>${upp.length?`<div class="lista">${upp.slice(0,6).map(m=>`<div><b>${esc(m.namn)}</b><br><span class="liten ${lasP(m.id).nasta<=t?'varn':'dim'}">${INSTR[instrAv(m)]}. ${lasP(m.id).nasta<=t?'Dags för omtest':lagesText(m.id)}</span></div>`).join('')}</div>`:'<p class="dim">Efter första passet ser du här vad som ska testas om.</p>'}</div>
+  <div class="kort"><h2>Fokusinstrument</h2><p>${las?`${INSTR[las]} är låst till och med ${visaDag(S.inst.las.till)}.`:`Roterar varje vecka. Nu: ${INSTR[p.fokus]}.`}</p>
+  <div class="val">${Object.keys(INSTR).map(i=>kn('las',INSTR[i],'',`data-i="${i}" aria-pressed="${las===i}"`)).join('')}</div>${las?kn('lasupp','Lås upp och rotera','tunn'):'<p class="liten dim">Tryck på ett instrument för att låsa det i åtta veckor. Datumet ändrar du under Mer.</p>'}</div></section>`;
+  h+=`<section class="tva tre">${Object.keys(INSTR).map(i=>{const fs=FARD.filter(f=>f.instr===i),satt=fs.filter(f=>niva(f.id)).length,kal=satt>=Math.ceil(fs.length/2);
+    const klara=x=>x.krav.filter(klart).length,dm=DELMAL.filter(x=>x.instr===i&&klara(x)<x.krav.length).slice(0,3);
+    return`<div class="kort"><h3>${chip(i)}</h3>${S.mal[i]?`<p><span class="dim">Årsmål:</span> ${esc(S.mal[i])}</p>`:''}${kal?(dm.length?`<div class="lista">${dm.map(x=>`<div style="display:grid;gap:8px"><span>${esc(x.text)}</span><div class="stapel" role="img" aria-label="${klara(x)} av ${x.krav.length} moment klara"><i style="width:${100*klara(x)/x.krav.length}%"></i></div><span class="liten dim">${klara(x)} av ${x.krav.length} moment klara</span></div>`).join('')}</div>`:'<p class="ok">Alla delmål klara. Dags att sätta nya.</p>'):`<p class="dim">Delmål visas när minst ${Math.ceil(fs.length/2)} av ${fs.length} färdigheter har en nivå. Nu: ${satt}.</p>`}</div>`}).join('')}</section>`;
+  if(S.pass.length)h+=`<section class="kort"><h2>Logg</h2>${S.pass.slice().reverse().slice(0,20).map((x,i)=>`<details data-k="p${esc(x.id)}" ${oppna.has('p'+x.id)||i===0&&!oppna.has('-p'+x.id)?'open':''}><summary>Pass ${x.typ}, ${visaDag(x.datum)}. ${x.instr.map(k=>INSTR[k]).join(' och ')}, ${Math.round(x.sek/60)} min</summary>${loggLista(x.poster)}${x.not?`<p>${esc(x.not)}</p>`:''}</details>`).join('')}</section>`;
+  return h}
+function loggLista(ps){return`<div class="lista">${ps.map(q=>`<div><b>${esc(namn(q))}</b><br><span class="dim liten">${UT[q.utfall]||''}${q.bpm?`, ${q.bpm} BPM`:''}${q.ny&&q.ny!==q.bpm?`, nästa gång ${q.ny}`:''}${Object.keys(q.kval).length?'. '+Object.entries(q.kval).map(([k,v])=>`${KVAL[k]}: ${['','svagt','okej','bra'][v]}`).join(', '):''}</span>${q.not?`<br>${esc(q.not)}`:''}${q.nasta?`<br><span class="liten">${q.status==='sakrad'?'Säkrat. Tillbaka':q.status==='vantar'?'Omtest':'Tillbaka'} ${visaDag(q.nasta)}</span>`:''}</div>`).join('')||'<p class="dim">Inga övningar loggade.</p>'}</div>`}
+
+function vForbered(){const p=planera(dag()),d=planDatum();
+  return`<div class="rad mellan"><h1>Pass ${p.typ}</h1><span class="dim">60 min</span></div>
+  ${p.typ==='B'&&d>dag()?`<div class="not"><b>Du körde pass A idag</b><p>Startar du nu blir det inget omtest. Vänta till ${visaDag(d)} om du vill testa om.</p></div>`:''}
+  <section class="tva">${planLista(p,true)}</section><p class="dim">25 min ${INSTR[p.instr[0]].toLowerCase()}, 5 min byte, 25 min ${INSTR[p.instr[1]].toLowerCase()}, 5 min logg.</p>
+  <div class="rad">${kn('starta','Starta passet','pri stor')}${kn('vy','Tillbaka','stor','data-v="idag"')}</div>`}
+
+function vPass(){const a=A();if(!a)return vForbered();
+  const faser=['Block 1','Byte','Block 2','Logg'];
+  const klo=`<aside class="sida"><div class="kort"><div id="klocka" class="klocka" role="timer"></div><div style="display:grid;gap:10px"><p id="undert" class="dim liten" style="text-align:center"></p>${kn('paus',a.sedan?'Pausa':'Återuppta',a.sedan?'':'pri')}</div></div>
+   <div class="kort kvarblock"><b>${faser[a.fas]}</b>${arBlock(a)?`<div class="lista liten">${a.block[a.fas/2].map((i,k)=>`<div class="${k===a.ix?'':'dim'}">${i.sparad?'✓ ':''}${esc(namn(i))}</div>`).join('')}</div>`:''}${kn('avsluta','Avsluta i förtid','tunn')}</div></aside>`;
+  const steg=`<div class="steg" role="img" aria-label="${faser[a.fas]}, del ${a.fas+1} av 4">${[25,5,25,5].map((v,i)=>`<i style="--v:${v}" class="${i<a.fas?'gjord':i===a.fas?'nu':''}"></i>`).join('')}</div>`;
+  const bv=borta?`<div class="not"><b>Du var borta i ${Math.round(borta/60)} minuter</b><div class="rad">${kn('draav','Dra av den tiden','pri')}${kn('behalltid','Räkna med den')}</div></div>`:'';
+  let h='';
+  if(a.fas===1)h=`<div class="kort ovn"><h1>Byt till ${INSTR[a.instr[1]].toLowerCase()}</h1><ul class="spela"><li>Sträck på axlar, armar och händer.</li>${{gitarr:'<li>Stäm gitarren och ställ in ljudet.</li>',bas:'<li>Stäm basen och kontrollera volymen.</li>',trummor:'<li>Starta TD-9 och justera stolen. Ställ in Scope om du vill se tajmingen.</li>'}[a.instr[1]]}</ul><p class="dim">Först: ${esc(namn(a.block[1][0]))}</p><div>${kn('nastafas','Starta block 2','pri stor')}</div></div>`;
+  else if(a.fas===3)h=`<div class="kort"><h1>Logg</h1>${a.block.flat().some(i=>!i.sparad)?`<p class="dim">${a.block.flat().filter(i=>!i.sparad).length} övningar hoppades över.</p>`:''}${loggLista(a.block.flat().filter(i=>i.sparad).map(i=>i.post))}<label class="f">Vad tar du med dig till nästa pass?<textarea data-n="passnot">${esc(a.not)}</textarea></label><div>${kn('klar','Spara passet','pri stor')}</div></div>`;
+  else h=vOvning(a,nuIt(a));
+  return`${steg}${bv}<div class="pass"><div style="display:grid;gap:20px;min-width:0">${h}</div>${klo}</div><div class="rad kvarblock2">${kn('avsluta','Avsluta i förtid','tunn')}</div>`}
+
+function vOvning(a,it){
+  const prov=it.typ==='prov',m=prov?null:M(it.mid),f=prov?F(it.fid):F(m.f),p=prov?null:lasP(m.id),om=it.typ==='omtest',v=prov?'normal':p.variant;
+  let h=`<div class="kort ovn"><div class="rad mellan">${chip(f.instr)}<span class="dim">${TYPN[it.typ]}${prov?'':' · '+esc(f.namn)}</span></div><h1>${esc(prov?f.namn:m.namn)}</h1>`;
+  if(om)h+=`<p>Spela momentet kallt, utan uppvärmning på det. Håller kvaliteten${it.bpm?` i ${it.bpm} BPM`:''}?</p>`;
+  if(prov)h+=`<ul class="spela"><li>${esc(f.prov)}</li></ul>`;
+  else{if(v!=='normal')h+=`<div class="not"><b>${v==='latt'?'Lättare variant':'Svårare variant'}</b><p style="font-size:22px">${esc(m[v])}</p></div>`;h+=`<ul class="spela">${m.spela.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${visuellt(m)}`}
+  h+=`<div class="mal"><p class="dim">Så låter det när det är bra</p><ul>${(prov?f:m).krav.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  if(!prov&&!om){h+=`<div class="val" role="group" aria-label="Svårighet">${[['latt','Lättare'],['normal','Som planerat'],['svar','Svårare']].map(x=>kn('variant',x[1],'',`data-v="${x[0]}" aria-pressed="${v===x[0]}"`)).join('')}</div>
+    <div class="rad">${kn('bytpass','Byt övning')}${kn('beharpass','Behärskar redan')}</div>`}
+  const kurs=m?.kurs;if(!prov&&(kurs||p.lankar.length||p.not))h+=`<div class="rad">${lankar(m.id)}</div>${kurs?`<p class="liten dim">Passar ihop med Rick Beato: ${esc(kurs)}. Klistra in din egen lektionslänk under Moment.</p>`:''}${p.not?`<p class="liten">Din anteckning: ${esc(p.not)}</p>`:''}`;
+  h+='</div>';
+  /* bedömning */
+  const u=it.ut;h+=`<div class="kort"><h2>Hur gick det?</h2>`;
+  if(prov)h+=`<div class="val">${[['p1','Inte än'],['p2','Nästan'],['p3','Satt direkt']].map(x=>kn('ut',x[1],'',`data-v="${x[0]}" aria-pressed="${u.val===x[0]}"`)).join('')}</div>${u.val?`<p>Nivån sätts till <b>${NIVA[+u.val[1]]}</b>. Du kan ändra den under Moment.</p>`:''}`;
+  else if(om){h+=`<div class="val" style="grid-template-columns:1fr 1fr">${kn('ut','Håller','',`data-v="ok" aria-pressed="${u.val==='ok'}"`)}${kn('ut','Håller inte','',`data-v="inte" aria-pressed="${u.val==='inte'}"`)}</div>`;
+    if(u.val==='inte')h+=`<p>Förslag: ${it.bpm?`sänk till ${Math.max(30,it.bpm-S.inst.steg)} BPM och`:''} testa igen nästa pass.</p><div class="val">${[...(it.bpm?[['sank','Sänk tempot']]:[]),['behall','Behåll'],['latt','Lättare variant']].map(x=>kn('atg',x[1],'',`data-v="${x[0]}" aria-pressed="${u.atg===x[0]}"`)).join('')}</div>`}
+  else{if(it.bpm)h+=`<div class="rad mellan"><p><b id="nubpm">${it.bpm}</b> BPM, mål ${m.cirka&&!p.mal?'cirka ':''}${mal(m.id)}</p></div>`;
+    h+=`<div class="rad"><button class="kn stor" data-a="ren" style="flex:1">Ren repetition · <span id="rena">${it.rena} av ${S.inst.rena}</span></button>${kn('miss','Miss, börja om','stor')}</div>`;
+    const redo=it.rena>=S.inst.rena,topp=it.bpm&&it.bpm>=mal(m.id);
+    if(redo)h+=`<p class="ok"><b>${S.inst.rena} rena i rad.</b> ${it.bpm&&!topp?`Förslag: höj till ${Math.min(mal(m.id),it.bpm+S.inst.steg)} BPM.`:'Målet är nått. Välj Höj, så testas momentet om nästa pass.'}</p>${it.bpm&&!topp?kn('hojnu',`Höj nu och fortsätt i ${Math.min(mal(m.id),it.bpm+S.inst.steg)} BPM`,'pri'):''}`;
+    h+=`<div class="val">${[['hoj',topp||!it.bpm?'Höj: mål nått':'Höj'],['behall','Behåll'],['sank',it.bpm?'Sänk':'Gör lättare']].map(x=>kn('ut',x[1],'',`data-v="${x[0]}" aria-pressed="${u.val===x[0]}"`)).join('')}</div>`}
+  if(!prov)h+=m.kv.map(k=>`<div class="kv"><span>${KVAL[k]}</span><div class="val">${['Svagt','Okej','Bra'].map((t,i)=>kn('kval',t,'',`data-k="${k}" data-v="${i+1}" aria-pressed="${u.kval[k]===i+1}" aria-label="${KVAL[k]}: ${t}"`)).join('')}</div></div>`).join('');
+  h+=`<label class="f">Vad begränsade dig?<textarea data-n="itnot" placeholder="Till exempel: ringfingret kommer sent">${esc(u.not)}</textarea></label>
+   <div class="rad">${a.ix>0?kn('bak','Tillbaka','stor'):''}${kn('sparait','Spara och gå vidare','pri stor',u.val?'':'disabled')}${kn('hoppa','Hoppa över','stor tunn')}</div></div>`;
+  return h}
+
+function vKlart(){const x=S.pass[S.pass.length-1],p=planera(planDatum());
+  return`<h1>Pass ${x.typ} är sparat</h1><section class="tva"><div class="kort"><h2>Det här loggades</h2>${loggLista(x.poster)}</div><div class="kort"><h2>Nästa: pass ${p.typ}</h2><p class="dim">Tidigast ${visaDag(planDatum())}, anpassat efter dagens resultat.</p><div class="lista">${p.block.map((b,i)=>`<div>${chip(p.instr[i])}<ul>${b.map(q=>`<li>${q.typ==='omtest'||q.typ==='prov'?TYPN[q.typ]+': ':''}${esc(namn(q))}${q.mid&&mal(q.mid)?`, ${nyIt(q).bpm} BPM`:''}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
+  <section class="kort"><h2>Ta en backup</h2><p>Safari kan radera sparad data om du inte öppnar appen på en vecka.</p><div class="rad">${kn('export','Spara backup','pri stor')}${kn('vy','Till Idag','stor','data-v="idag"')}</div></section>`}
+
+function vMoment(){
+  return`<h1>Moment</h1><div class="val">${Object.keys(INSTR).map(i=>kn('mi',INSTR[i],'',`data-i="${i}" aria-pressed="${mi===i}"`)).join('')}</div>
+  ${FARD.filter(f=>f.instr===mi).map(f=>{const alla=MOMENT.filter(m=>m.f===f.id),n=niva(f.id),pa=n&&n<3&&alla.filter(m=>m.n===n&&m.typ==='teknik').every(m=>klart(m.id));
+   return`<section class="kort"><h2>${esc(f.namn)}</h2><div class="niv" role="group" aria-label="Nivå">${[[0,'Osäker'],...Object.entries(NIVA)].map(x=>kn('niva',x[1],'',`data-f="${f.id}" data-v="${x[0]}" aria-pressed="${(n||0)==x[0]}"`)).join('')}</div>
+   ${n===4?'<p class="dim">Hoppas över i passförslagen.</p>':!n?'<p class="dim">Ett spelprov läggs in i ett kommande pass.</p>':''}${pa?`<div class="not"><b>Alla teknikmoment på nivån är klara</b><div>${kn('niva','Höj till '+NIVA[n+1],'pri',`data-f="${f.id}" data-v="${n+1}"`)}</div></div>`:''}
+   <div class="lista">${alla.map(vMom).join('')}</div></section>`}).join('')}`}
+function vMom(m){const p=lasP(m.id),b=mal(m.id);
+  return`<details data-k="${m.id}" ${oppna.has(m.id)?'open':''}><summary><span>${esc(m.namn)}<br><span class="dim liten" style="font-weight:400">${NIVA[m.n]}, ${TYPN[m.typ].toLowerCase()}${b?`, ${arbets(m.id)} av ${m.cirka&&!p.mal?'cirka ':''}${b} BPM`:''}. ${lagesText(m.id)}</span></span></summary>
+  <div style="display:grid;gap:16px;padding:8px 0 16px"><ul>${m.spela.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${visuellt(m)}<div><b>Kvalitet</b><ul>${m.krav.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <p class="liten"><b>Lättare:</b> ${esc(m.latt)}<br><b>Svårare:</b> ${esc(m.svar)}</p>${m.kurs?`<p class="liten dim">Passar ihop med Rick Beato: ${esc(m.kurs)}.</p>`:''}
+  <div class="rad">${kn('behar',p.behar?'Ta med i passen igen':'Behärskar redan','',`data-id="${m.id}" aria-pressed="${!!p.behar}"`)}</div>
+  ${b?`<div class="tva"><label class="f">Tempo nu (BPM)<input type="number" inputmode="numeric" min="30" max="300" value="${arbets(m.id)}" data-n="mbpm" data-id="${m.id}"></label><label class="f">Måltempo (BPM)${m.cirka&&!p.mal?', ungefärligt: stäm av':''}<input type="number" inputmode="numeric" min="30" max="300" value="${b}" data-n="mmal" data-id="${m.id}"></label></div>`:''}
+  <label class="f">Anteckning<textarea data-n="mnot" data-id="${m.id}">${esc(p.not)}</textarea></label>
+  <div style="display:grid;gap:10px"><b>Länkar</b>${lankar(m.id,true)}<div class="tva"><input type="text" id="ln-${m.id}" placeholder="Namn, till exempel Beato lektion 12" aria-label="Länkens namn"><input type="url" id="lu-${m.id}" placeholder="https://" aria-label="Länkens adress" autocapitalize="off"></div><div>${kn('lankny','Lägg till länk','',`data-id="${m.id}"`)}</div></div>
+  ${p.logg.length?`<div><b>Historik</b>${loggLista(p.logg.slice(-8).reverse().map(q=>({...q,not:(visaDag(q.d)+(q.not?': '+q.not:''))})))}</div>`:''}</div></details>`}
+
+function vMer(){const i=S.inst;let ang=false;try{ang=!!localStorage.getItem(FORE)}catch{}
+  return`<h1>Mer</h1><section class="kort"><h2>Backup</h2><p>${S.backup?'Senast sparad '+visaDag(S.backup)+'.':'Ingen backup sparad än.'} Filen innehåller logg, nivåer, anteckningar och inställningar.</p>
+  <div class="rad">${kn('export','Spara backup','pri stor')}${kn('dela','Dela till Filer','stor')}<label class="kn stor">Återställ från fil<input type="file" id="fil" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>${ang?kn('angra','Ångra senaste återställning','tunn'):''}</div>
+  <p class="liten dim">Loggen ligger bara i den här webbläsaren. En ikon på hemskärmen har egen lagring: ta backup innan du byter och återställ där.</p></section>
+  <section class="kort"><h2>Årsmål</h2>${Object.keys(INSTR).map(k=>`<label class="f">${INSTR[k]}<input type="text" data-n="mal" data-i="${k}" value="${esc(S.mal[k])}"></label>`).join('')}</section>
+  <section class="kort"><h2>Progression</h2><div class="tva"><label class="f">Starttempo, procent av målet<input type="number" min="30" max="100" data-n="startPct" value="${i.startPct}"></label><label class="f">Rena repetitioner i rad<input type="number" min="1" max="10" data-n="rena" value="${i.rena}"></label><label class="f">Tempohöjning i BPM<input type="number" min="1" max="20" data-n="steg" value="${i.steg}"></label>${i.las?`<label class="f">${INSTR[i.las.instr]} låst till och med<input type="date" data-n="lastill" value="${i.las.till}"></label>`:''}</div>
+  <p>Ett moment är säkrat när det håller på ett omtest en annan dag. Sedan kommer det tillbaka efter ${i.intervall.join(', ')} dagar.</p></section>
+  <section class="kort"><h2>Varför så här?</h2><ul style="display:grid;gap:8px"><li><b>Rätta fel direkt.</b> I en studie på 17 pianister förklarade hanteringen av fel mer än övningstid och antal repetitioner.</li><li><b>Växla mellan övningar.</b> Har stöd, men musikstudierna är små och resultaten blandade.</li><li><b>Testa om en annan dag.</b> Spridd träning har bra stöd i motorisk inlärning, mindre i just musik.</li><li><b>Tempohöjning.</b> Vi hittade ingen studie som avgör vilket som är bäst på gitarr, så stegen går att ändra.</li></ul><p class="liten dim">Mer att läsa: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4989027/" target="_blank" rel="noopener" style="color:inherit">Carter och Grahn 2016</a>, <a href="https://cml.music.utexas.edu/online-resources/intelligent-music-practice" target="_blank" rel="noopener" style="color:inherit">University of Texas om övning</a>.</p></section>`}
+
+function rita(topp){const v={idag:vIdag,pass:vPass,moment:vMoment,mer:vMer,klart:vKlart}[vy];$('main').innerHTML=v();
+  document.querySelectorAll('nav .kn').forEach(b=>b.dataset.v===vy?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(topp)scrollTo(0,0);metroUI();tick()}
+function tick(){const a=A(),k=$('#klocka');if(!a||!k)return;const t=fasTid(a),fk=fasMin(a)*60-t;let v=fk,u=a.fas===1?'Instrumentbyte':'Logg';
+  if(arBlock(a)){v=Math.min(a.itemTid-(t-a.itemStart),fk);u='Blocket: '+mmss(fk)+' kvar'}
+  k.textContent=mmss(v);k.classList.toggle('slut',v<=0);k.classList.toggle('paus',!a.sedan);
+  $('#undert').textContent=!a.sedan?'Pausat. '+u:v<=0?(arBlock(a)?'Tiden är slut. Spara och gå vidare.':'Dags att gå vidare.'):u;
+  if(v<=0&&a.sedan&&!pipt){pipt=true;pip()}else if(v>0)pipt=false}
+setInterval(()=>{const a=A();if(a&&!document.hidden){if(a.sedan&&Date.now()-a.sett>5000){aterkomst();spara()}}tick()},500);
+
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)}
+function dialog(h){const d=$('dialog');d.innerHTML=`<div>${h}</div>`;if(!d.open)d.showModal()}
+const stang=()=>$('dialog').open&&$('dialog').close();
+
+/* ============================================================
+   HÄNDELSER
+   ============================================================ */
+function bytDialog(id,iPass){const m=M(id),b=iPass?A().block[A().fas/2]:planera(dag()).block.find(x=>x.some(i=>i.mid===id)),i=instrAv(m);
+  const l=valjbara(i,m.typ).filter(x=>!b.some(q=>q.mid===x.id)).sort((x,y)=>rang(x,dag())-rang(y,dag()));
+  dialog(`<h2>Byt ut ${esc(m.namn)}</h2>${kn('behardia','Behärskar redan, föreslå annat','',`data-id="${id}" data-p="${iPass?1:0}"`)}<div class="lista">${l.map(x=>`<div class="post"><div><b>${esc(x.namn)}</b><br><span class="dim liten">${esc(F(x.f).namn)}, ${NIVA[x.n].toLowerCase()}</span></div>${kn('valj','Välj','pri',`data-id="${id}" data-ny="${x.id}" data-p="${iPass?1:0}"`)}</div>`).join('')||'<p class="dim">Inga fler moment av den här typen.</p>'}</div>${kn('stang','Avbryt')}`)}
+function bytI(id,ny){const a=A(),b=a.block[a.fas/2],g=b[a.ix];if(g.sparad)aterstall(g);b[a.ix]=nyIt({typ:g.typ,mid:ny,min:g.min});if(b[a.ix].bpm)sattBpm(b[a.ix].bpm);spara()}
+function bytPlan(id,ny){if(S.byten.nr!==S.pass.length)S.byten={nr:S.pass.length,map:{}};const k=Object.keys(S.byten.map).find(x=>S.byten.map[x]===id);S.byten.map[k||id]=ny;spara()}
+
+const H={
+ vy:e=>{vy=e.v;rita(true)},gapass:()=>{vy='pass';rita(true)},forbered:()=>{vy='pass';rita(true)},
+ starta:()=>{ljud();startaPass()},paus:()=>{ljud();pausa()},nastafas:()=>nastaFas(),klar:()=>klarPass(),
+ mstart:()=>T.pa?stoppa():starta(),tapp,bpmned:()=>andraBpm(S.metro.bpm-1),bpmupp:()=>andraBpm(S.metro.bpm+1),
+ las:e=>{if(lasAktivt()===e.i)return;S.inst.las={instr:e.i,till:plusDag(dag(),56)};spara();rita()},lasupp:()=>{S.inst.las=null;spara();rita()},
+ byt:e=>bytDialog(e.id,false),bytpass:()=>bytDialog(nuIt(A()).mid,true),stang,
+ valj:e=>{e.p==='1'?bytI(e.id,e.ny):bytPlan(e.id,e.ny);stang();rita()},
+ behardia:e=>{stang();if(e.p==='1')H.beharpass();else{P(e.id).behar=true;spara();rita();toast('Hoppas över i kommande pass.')}},
+ beharpass:()=>{const a=A(),b=a.block[a.fas/2],it=b[a.ix],m=M(it.mid);if(it.sparad)aterstall(it);P(m.id).behar=true;
+   const n=valjbara(instrAv(m),m.typ).filter(x=>!b.some(q=>q.mid===x.id)).sort((x,y)=>rang(x,dag())-rang(y,dag()))[0];
+   if(n){bytI(m.id,n.id);toast('Hoppas över framöver. Ny övning: '+n.namn);rita()}else{spara();toast('Hoppas över framöver.');vidare()}},
+ provbort:e=>dialog(`<h2>${esc(F(e.f).namn)}</h2><p>Sätt nivån själv så hoppas spelprovet över.</p><div class="niv" style="grid-template-columns:1fr 1fr">${Object.entries(NIVA).map(x=>kn('niva',x[1],'',`data-f="${e.f}" data-v="${x[0]}"`)).join('')}</div>${kn('stang','Avbryt')}`),
+ niva:e=>{const v=+e.v;if(v)S.fard[e.f]=v;else delete S.fard[e.f];spara();stang();rita()},mi:e=>{mi=e.i;rita()},
+ behar:e=>{const p=P(e.id);p.behar=!p.behar;spara();rita()},
+ variant:e=>{const it=nuIt(A()),p=P(it.mid);if(e.v===p.variant)return;const d=(e.v==='latt'?-2:0)-(p.variant==='latt'?-2:0);p.variant=e.v;it.rena=0;if(it.bpm&&d){it.bpm=klam(it.bpm+S.inst.steg*d,30,mal(it.mid));sattBpm(it.bpm)}spara();rita()},
+ ren:()=>{const it=nuIt(A());it.rena=Math.min(S.inst.rena,it.rena+1);if(it.rena>=S.inst.rena&&!it.ut.val)it.ut.val='hoj';spara();rita()},
+ miss:()=>{const it=nuIt(A());it.rena=0;if(it.ut.val==='hoj')it.ut.val=null;spara();rita()},
+ hojnu:()=>{const it=nuIt(A());it.bpm=Math.min(mal(it.mid),it.bpm+S.inst.steg);it.rena=0;it.ut.val=null;sattBpm(it.bpm);spara();rita()},
+ ut:e=>{const it=nuIt(A());it.ut.val=e.v;if(e.v==='inte'&&!it.bpm&&it.ut.atg==='sank')it.ut.atg='latt';spara();rita()},
+ atg:e=>{nuIt(A()).ut.atg=e.v;spara();rita()},kval:e=>{const k=nuIt(A()).ut.kval;k[e.k]=+e.v;spara();rita()},
+ sparait:()=>{const it=nuIt(A());if(!it.ut.val)return;sparaIt(it);const q=it.post;toast(it.typ==='prov'?'Nivå sparad: '+NIVA[S.fard[it.fid]]:q.status==='sakrad'?'Säkrat. Kommer tillbaka '+visaDag(q.nasta):q.typ==='omtest'?`${q.utfall==='ok'?'Godkänt':'Justerat'}. ${q.ny?q.ny+' BPM. ':''}Kommer tillbaka ${visaDag(q.nasta)}`:'Sparat');vidare()},
+ hoppa:()=>{const it=nuIt(A());if(it.sparad)aterstall(it);vidare()},bak:()=>{gaItem(A().ix-1);rita(true)},
+ draav:()=>{const a=A();if(a.sedan)a.sedan=Math.min(Date.now(),a.sedan+borta*1000);borta=0;spara();rita()},behalltid:()=>{borta=0;rita()},
+ avsluta:()=>dialog(`<h2>Avsluta passet?</h2><p>Du kan spara det du har gjort eller kasta hela passet.</p><div class="rad">${kn('tilllogg','Gå till loggen','pri')}${kn('kasta','Kasta passet')}${kn('stang','Fortsätt öva')}</div>`),
+ tilllogg:()=>{stang();const a=A();a.tot+=fasTid(a);a.ack=0;if(a.sedan)a.sedan=Date.now();a.fas=3;a.ix=0;stoppa();spara();rita(true)},
+ kasta:()=>{stang();A().block.flat().reverse().forEach(i=>i.sparad&&aterstall(i));S.aktivt=null;stoppa();slapp();spara();vy='idag';rita(true);toast('Passet kastades.')},
+ lankny:e=>{const u=url($('#lu-'+e.id).value.trim()),n=$('#ln-'+e.id).value.trim();if(!u||!$('#lu-'+e.id).value.trim()){toast('Skriv en adress som börjar med https://');return}P(e.id).lankar.push({n:n.slice(0,120),u});spara();rita()},
+ lankbort:e=>{P(e.id).lankar.splice(+e.i,1);spara();rita()},
+ export:()=>{const u=URL.createObjectURL(fil()),l=document.createElement('a');l.href=u;l.download=fil().name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);S.backup=dag();spara();if(vy==='mer')rita();toast('Backup skapad. Kontrollera att den ligger i Hämtade filer.')},
+ dela:async()=>{const f=fil();if(!navigator.canShare?.({files:[f]})){H.export();return}try{await navigator.share({files:[f]});S.backup=dag();spara();rita()}catch(e){if(e.name!=='AbortError')H.export()}},
+ importera:()=>{try{localStorage.setItem(FORE,JSON.stringify(S))}catch{}S=vantande;vantande=null;stoppa();spara();stang();vy='idag';rita(true);toast('Backupen är återställd.')},
+ angra:()=>{try{S=tvatta(JSON.parse(localStorage.getItem(FORE)));localStorage.removeItem(FORE);spara();vy='idag';rita(true);toast('Återställningen är ångrad.')}catch{toast('Det gick inte att ångra.')}},
+ profil:()=>{Object.assign(S.fard,vantande.fard);for(const k in INSTR)if(vantande.mal[k])S.mal[k]=vantande.mal[k];if(vantande.las)S.inst.las=vantande.las;vantande=null;spara();stang();rita(true);toast('Startnivån är inlagd.')},
+};
+let vantande=null;
+function fil(){const d=dag();return new File([JSON.stringify({...S,backup:d},null,1)],`ovning-backup-${d}.json`,{type:'application/json'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)H[b.dataset.a]?.(b.dataset)});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(!k)return;if(e.target.open){oppna.add(k);oppna.delete('-'+k)}else{oppna.delete(k);oppna.add('-'+k)}},true);
+document.addEventListener('input',e=>{const t=e.target,n=t.dataset?.n;
+  if(n==='itnot'){const it=nuIt(A());it.ut.not=t.value;spara()}else if(n==='passnot'){A().not=t.value;spara()}else if(n==='mnot'){P(t.dataset.id).not=t.value;spara()}else if(n==='mal'){S.mal[t.dataset.i]=t.value;spara()}});
+document.addEventListener('change',async e=>{const t=e.target,n=t.dataset?.n;
+  if(t.id==='lage'){S.metro.lage=t.value;spara()}
+  else if(t.id==='fil'&&t.files[0]){try{vantande=tvatta(JSON.parse(await t.files[0].text()));const p=vantande.pass;dialog(`<h2>Återställ backup?</h2><p>Filen innehåller ${p.length} pass${p.length?`, senast ${visaDag(p[p.length-1].datum)}`:''}, och nivåer för ${Object.keys(vantande.fard).length} färdigheter.</p><p>Den ersätter det som finns i appen nu (${S.pass.length} pass). Du kan ångra under Mer.</p><div class="rad">${kn('importera','Återställ','pri')}${kn('stang','Avbryt')}</div>`)}catch(x){toast(x instanceof SyntaxError?'Filen gick inte att läsa.':x.message)}t.value=''}
+  else if(['mbpm','mmal','startPct','rena','steg'].includes(n)){const g=[+t.min,+t.max],v=Math.round(+t.value);if(!v||v<g[0]||v>g[1]){toast(`Ange ett tal mellan ${g[0]} och ${g[1]}.`);rita();return}
+    if(n==='mbpm')P(t.dataset.id).bpm=v;else if(n==='mmal')P(t.dataset.id).mal=v;else S.inst[n]=v;spara();rita()}
+  else if(n==='lastill'&&t.value){S.inst.las.till=t.value;spara();rita()}});
+
+/* Personlig startnivå kan följa med i adressens #-del. Den delen skickas aldrig till servern. */
+function lasProfil(){const m=location.hash.match(/^#profil=([\w-]+)$/);if(!m)return;
+  try{const r=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+    const g=tvatta({v:1,fard:r.fard,mal:r.mal,inst:{las:INSTR[r.fokus]?{instr:r.fokus,till:plusDag(dag(),7*klam(+r.veckor||4,1,52))}:null}});vantande={fard:g.fard,mal:g.mal,las:g.inst.las};
+    dialog(`<h2>Lägg in din startnivå?</h2><ul>${FARD.map(f=>`<li>${INSTR[f.instr]}, ${esc(f.namn.toLowerCase())}: <b>${g.fard[f.id]?NIVA[g.fard[f.id]]:'spelprov'}</b></li>`).join('')}</ul>${g.inst.las?`<p>${INSTR[g.inst.las.instr]} blir fokusinstrument till och med ${visaDag(g.inst.las.till)}.</p>`:''}<p class="dim">Allt går att ändra under Moment.</p><div class="rad">${kn('profil','Lägg in','pri')}${kn('stang','Avbryt')}</div>`)
+  }catch{toast('Startlänken gick inte att läsa.')}
+  history.replaceState(null,'',location.pathname+location.search)}
+
+$('#lage').innerHTML=Object.entries(LAGEN).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+try{navigator.storage?.persist?.().catch(()=>{})}catch{}
+if(A()){vy='pass';aterkomst();vaken()}
+rita();lasProfil();addEventListener('hashchange',lasProfil);
+</script>
+</body>
+</html>
