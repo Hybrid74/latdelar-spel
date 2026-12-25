@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#12110f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Övning v1.1 – gitarr, bas och trummor</title>
+<title>Övning v1.2 – gitarr, bas och trummor</title>
 <style>
 /* Personlig övningsapp. En självbärande fil: inga externa filer, ingen server.
    Fristående från elevspelet i index.html. */
@@ -547,10 +547,12 @@ function startaPass(){
   gaItem(0);vy='pass';vaken();rita(true)}
 function nyIt(i){const it={typ:i.typ,mid:i.mid,fid:i.fid,min:i.min,rena:0,bpm:null,ut:{val:null,kval:{},not:'',stopp:[],atg:null},sparad:false,fore:null,post:null};
   if(i.mid&&mal(i.mid)){const p=lasP(i.mid);it.bpm=i.typ==='omtest'?(p.status==='sakrad'?mal(i.mid):p.test||arbets(i.mid)):arbets(i.mid)}it.plan=it.bpm;return it}
+/* Spelprovets tempo står i provtexten, så att text och metronom aldrig kan skilja sig */
+const provBpm=fid=>+(F(fid).prov.match(/(\d+) BPM/)||[])[1]||null;
 /* Kvarvarande blocktid delas på övningarna som är kvar */
 function gaItem(ix){const a=A();a.ix=ix;const b=a.block[a.fas/2],t=fasTid(a),kvar=Math.max(0,fasMin(a)*60-t),sum=b.slice(ix).reduce((s,x)=>s+x.min,0);
   a.itemStart=t;a.itemTid=kvar*b[ix].min/sum;pipt=false;const it=b[ix];if(it.mid&&!it.sparad&&!lasP(it.mid).logg.length&&mal(it.mid))it.bpm=it.bpm||arbets(it.mid);
-  if(it.bpm)sattBpm(it.bpm);spara()}
+  const tempo=it.bpm||it.fid&&provBpm(it.fid);if(tempo)sattBpm(tempo);spara()}
 function sparaIt(it){ // kan göras om: ett ändrat utfall ersätter det förra
   if(it.typ==='prov'){if(it.sparad)aterstall(it);it.fore={fard:S.fard[it.fid]||null,prel:!!S.prel[it.fid]}}
   else{if(it.sparad)aterstall(it);it.fore=JSON.parse(JSON.stringify(P(it.mid)))}
