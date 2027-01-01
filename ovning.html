@@ -7,9 +7,14 @@
 <meta name="theme-color" content="#12110f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Övning v1.4 – gitarr, bas och trummor</title>
+<meta name="apple-mobile-web-app-title" content="Övning">
+<link rel="manifest" href="ovning.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="ovning-192.png">
+<link rel="apple-touch-icon" href="ovning-180.png">
+<title>Övning v1.5 – gitarr, bas och trummor</title>
 <style>
-/* Personlig övningsapp. En självbärande fil: inga externa filer, ingen server.
+/* Personlig övningsapp. Filen fungerar helt på egen hand. Manifest, ikoner och ovning-sw.js
+   behövs bara för att kunna installera appen och köra den offline från webbadressen.
    Fristående från elevspelet i index.html. */
 :root{color-scheme:dark;--bg:#12110f;--yta:#1b1a17;--yta2:#26241f;--linje:#3a372f;--text:#f6f0e2;--dim:#b9b1a0;
 --accent:#ffb52e;--pa:#1a1200;--ok:#6fd58a;--varn:#ff9470;--gitarr:#e76624;--bas:#d28e05;--trummor:#338ced;
@@ -985,10 +990,32 @@ function vProvKlart(){const q=tv.q,mix=q.lid==='mix';
   <div class="rad">${mix?'':q.ratt>=T_KRAV?'':kn('tprov','Försök igen','pri stor',`data-id="${q.lid}"`)}${mix?'':kn('tl','Till lektionen','stor',`data-id="${q.lid}"`)}${kn('tlista','Alla lektioner','stor')}</div></section>
   ${q.fel.length?`<section class="kort"><h2>Att repetera</h2><div class="lista">${q.fel.map(f=>`<div><b>${esc(f.q)}</b><br>Rätt svar: ${esc(f.alt[f.ratt])}<br><span class="dim liten">${esc(f.f)}</span></div>`).join('')}</div></section>`:''}`}
 
+/* ============================================================
+   INSTALLATION – samma app på alla plattformar
+   ============================================================ */
+let erbjud=null; // webbläsarens egen installationsruta, när den finns (Chrome, Edge, Android)
+const paWebben=()=>/^https?:$/.test(location.protocol||'');
+const installerad=()=>!!navigator.standalone||!!window.matchMedia?.('(display-mode: standalone)').matches;
+function plattform(){const u=navigator.userAgent||'',mac=/Macintosh/.test(u);
+  if(/iPhone|iPad/.test(u)||mac&&navigator.maxTouchPoints>1)return'ios';if(/Android/.test(u))return'android';
+  return mac&&/Safari\//.test(u)&&!/Chrom|Edg|Firefox/.test(u)?'macsafari':/Firefox/.test(u)?'firefox':'dator'}
+const STEG={ios:'Tryck på Dela i Safari och välj Lägg till på hemskärmen.',android:'Öppna webbläsarens meny och välj Installera app eller Lägg till på startskärmen.',macsafari:'Välj Arkiv i menyraden och sedan Lägg till i Dock.',firefox:'Firefox på dator kan oftast inte installera webbappar. Öppna sidan i Chrome eller Edge, eller ladda ner filen här nedanför.',dator:'Klicka på installationsikonen i adressfältet, eller öppna webbläsarens meny och välj Installera.'};
+function vInstall(){const w=paWebben();
+  return`<section class="kort"><h2>Installera eller ladda ner</h2>${!w?'<p>Du kör den nedladdade filen. Den uppdateras inte av sig själv.</p>':installerad()?'<p class="ok">Appen är installerad på den här enheten och fungerar utan nät.</p>':`<p>Som installerad app får den en egen ikon, öppnas i helskärm och fungerar utan nät.</p>${erbjud?`<div>${kn('installera','Installera appen','pri stor')}</div>`:`<p><b>Så här gör du:</b> ${STEG[plattform()]}</p>`}`}
+  ${w&&!installerad()?'<p><b>Har du redan loggat pass?</b> Spara en backup först. Den installerade appen kan ha egen lagring, och då återställer du filen där.</p>':''}
+  ${w&&plattform()!=='ios'?`<details data-k="filen" ${oppna.has('filen')?'open':''}><summary>Ladda ner som fil till dator</summary><p>En enda fil som du öppnar i valfri webbläsare på Mac, Windows, Linux eller Chromebook. Loggen sparas separat från webbadressen.</p><div style="padding-top:12px">${kn('hamta','Ladda ner ovning.html')}</div></details>`:''}
+  <p class="liten dim">Loggen synkas inte mellan enheter. Flytta den med Spara backup och Återställ från fil.</p></section>`}
+function sparaFil(b,n){const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=n;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();erbjud=e;if(vy==='mer')rita()});
+addEventListener('appinstalled',()=>{erbjud=null;toast('Appen är installerad.');if(vy==='mer')rita()});
+/* Begränsad till ovning.html, så att elevspelet på samma adress aldrig påverkas */
+if(paWebben()&&navigator.serviceWorker)navigator.serviceWorker.register('ovning-sw.js',{scope:'ovning.html'}).catch(()=>{});
+
 function vMer(){const i=S.inst;let ang=false;try{ang=!!localStorage.getItem(FORE)}catch{}
   return`<h1>Mer</h1><section class="kort"><h2>Backup</h2><p>${S.backup?'Senast sparad '+visaDag(S.backup)+'.':'Ingen backup sparad än.'} Filen innehåller logg, nivåer, anteckningar och inställningar.</p>
-  <div class="rad">${kn('export','Spara backup','pri stor')}${kn('dela','Dela till Filer','stor')}<label class="kn stor">Återställ från fil<input type="file" id="fil" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>${ang?kn('angra','Ångra senaste återställning','tunn'):''}</div>
-  <p class="liten dim">Loggen ligger bara i den här webbläsaren. En ikon på hemskärmen har egen lagring: ta backup innan du byter och återställ där.</p></section>
+  <div class="rad">${kn('export','Spara backup','pri stor')}${kn('dela','Dela backup','stor')}<label class="kn stor">Återställ från fil<input type="file" id="fil" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label>${ang?kn('angra','Ångra senaste återställning','tunn'):''}</div>
+  <p class="liten dim">Loggen ligger bara i den här webbläsaren.</p></section>
+  ${vInstall()}
   <section class="kort"><h2>Årsmål</h2>${Object.keys(INSTR).map(k=>`<label class="f">${INSTR[k]}<input type="text" data-n="mal" data-i="${k}" value="${esc(S.mal[k])}"></label>`).join('')}</section>
   <section class="kort"><h2>Progression</h2><div class="tva"><label class="f">Starttempo, procent av målet<input type="number" min="30" max="100" data-n="startPct" value="${i.startPct}"></label><label class="f">Rena repetitioner i rad<input type="number" min="1" max="10" data-n="rena" value="${i.rena}"></label><label class="f">Tempohöjning i BPM<input type="number" min="1" max="20" data-n="steg" value="${i.steg}"></label>${i.las?`<label class="f">${INSTR[i.las.instr]} låst till och med<input type="date" data-n="lastill" value="${i.las.till}"></label>`:''}</div>
   <p>Ett moment är säkrat när det håller på ett omtest en annan dag. Sedan kommer det tillbaka efter ${i.intervall.join(', ')} dagar.</p></section>
@@ -1055,8 +1082,11 @@ const H={
  kasta:()=>{stang();A().block.flat().reverse().forEach(i=>i.sparad&&aterstall(i));S.aktivt=null;stoppa();slapp();spara();vy='idag';rita(true);toast('Passet kastades.')},
  lankny:e=>{const u=url($('#lu-'+e.id).value.trim()),n=$('#ln-'+e.id).value.trim();if(!u||!$('#lu-'+e.id).value.trim()){toast('Skriv en adress som börjar med https://');return}P(e.id).lankar.push({n:n.slice(0,120),u});spara();rita()},
  lankbort:e=>{P(e.id).lankar.splice(+e.i,1);spara();rita()},
- export:()=>{const u=URL.createObjectURL(fil()),l=document.createElement('a');l.href=u;l.download=fil().name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);S.backup=dag();spara();if(vy==='mer')rita();toast('Backup skapad. Kontrollera att den ligger i Hämtade filer.')},
- dela:async()=>{const f=fil();if(!navigator.canShare?.({files:[f]})){H.export();return}try{await navigator.share({files:[f]});S.backup=dag();spara();rita()}catch(e){if(e.name!=='AbortError')H.export()}},
+ export:()=>{const f=fil();if(installerad()&&plattform()==='ios'&&navigator.canShare?.({files:[f]}))return H.dela();
+   sparaFil(f,f.name);S.backup=dag();spara();if(vy==='mer')rita();toast('Backup skapad. Kontrollera att den ligger bland dina hämtade filer.')},
+ dela:async()=>{const f=fil();if(!navigator.canShare?.({files:[f]})){H.export();return}try{await navigator.share({files:[f]});S.backup=dag();spara();rita()}catch(e){if(e.name!=='AbortError'){sparaFil(f,f.name);S.backup=dag();spara();rita()}}},
+ installera:async()=>{const e=erbjud;if(!e)return;erbjud=null;try{await e.prompt()}catch{}rita()},
+ hamta:async()=>{try{const r=await fetch('ovning.html');if(!r.ok)throw 0;sparaFil(new Blob([await r.text()],{type:'text/html'}),'ovning.html');toast('Filen är hämtad. Öppna den i webbläsaren.')}catch{toast('Det gick inte att hämta filen. Kontrollera nätet.')}},
  importera:()=>{try{localStorage.setItem(FORE,JSON.stringify(S))}catch{}S=vantande;vantande=null;rensaPass();stoppa();spara();stang();vy='idag';rita(true);toast('Backupen är återställd.')},
  angra:()=>{try{S=tvatta(JSON.parse(localStorage.getItem(FORE)));localStorage.removeItem(FORE);spara();vy='idag';rita(true);toast('Återställningen är ångrad.')}catch{toast('Det gick inte att ångra.')}},
  /* Läggs in en enda gång och fyller bara det som är tomt */
