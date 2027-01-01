@@ -74,3 +74,6 @@ ingen kod med `index.html`. Reglerna ovan (Chromebook-layout, ljud av osv.) gäl
 - Väntar till efter provpassen: greppbräda, låtsegment, uppspelning av övningar, statistik.
 - **Kör testerna före varje leverans:** `node --test tester/*.test.js`
   (kräver bara Node). `tester/backup-v1.2.json` är påhittad data och ska fortsätta gå att läsa in.
+- **Installerbar (PWA) och nedladdningsbar.** `ovning.html` ska alltid fungera ensam, även från `file://`.
+  `ovning.webmanifest`, `ovning-sw.js` och `ovning-*.png` ger bara installation och offline. Service workern
+  har scope `ovning.html` och får aldrig utvidgas, eftersom elevspelet ligger i samma mapp.

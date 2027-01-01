@@ -1,0 +1,17 @@
+{
+  "id": "ovning.html",
+  "name": "Övning – gitarr, bas och trummor",
+  "short_name": "Övning",
+  "description": "Övningspass, metronom och musikteori för gitarr, bas och trummor.",
+  "lang": "sv",
+  "start_url": "ovning.html",
+  "scope": "ovning.html",
+  "display": "standalone",
+  "background_color": "#12110f",
+  "theme_color": "#12110f",
+  "icons": [
+    { "src": "ovning-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ovning-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ovning-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
